@@ -2,6 +2,8 @@
 
 **Ali Reza Motavalli** · 15 December 2026 · Independent research preprint
 
+[Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
+
 The numerical theorem concerns the ring of effective Kontsevich–Zagier periods inside the complex numbers, before inverting the Tate period. It gives an element-wise bound on factorization lengths and proves primality of the prime logarithms, odd zeta values from ζ(3) onwards and the double zeta value $\sum_{0<r<s}r^{-3}s^{-5}$. The two presentations give prime-ideal and factorization laws for the algebras described in the paper.
 
 ## Proof and verification
@@ -16,6 +18,8 @@ The full statement is `PeriodQuestion.numericalResults` and its proof is `Period
 The proof uses Lean 4.34.1 and the [pinned arithmetic tensor geometry development](https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c). The central input identifies a period locus with a Mumford–Tate torsor for a specified class of systems. The selected build uses 299 assembly declarations extracted from the upstream sources and nine documented edits. The archive contains source code, patches, checks and build records. External dependencies and compiled objects are excluded.
 
 Kernel replay covered the local modules with compiled imports. This is a local verification record. It does not establish a separate clean rebuild of the entire dependency graph, Comparator verification of the monodromy theorem or external peer review. The group arguments in Sections 4–6 are a separate exposition of results reached by a matrix argument in Lean.
+
+The [proof revision cited in the PDF](https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7) records the source, archive and upstream diff. To typeset the article, install DejaVu Sans Mono and run `tectonic Effective-Periods.tex`.
 
 ## Contributions
 
