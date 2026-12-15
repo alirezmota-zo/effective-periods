@@ -1,0 +1,7 @@
+HodgeSpan.lean:53:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeSpan.lean:71:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeSpan.lean:72:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeSpan.lean:76:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'PeriodFactor.Numbers.HodgeSpan.mt_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.Block.spans_of_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.Block.spans_of_system' depends on axioms: [propext, Classical.choice, Quot.sound]

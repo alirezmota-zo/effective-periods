@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.Observed.tate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.Observed.names' depends on axioms: [propext, Classical.choice, Quot.sound]

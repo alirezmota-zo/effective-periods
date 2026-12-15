@@ -1,0 +1,2 @@
+'NumericalBridge.Projectors.poly_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Projectors.nilpotent_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+{
+  "repository": "openai/math",
+  "commit": "2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+  "direct_source_files": 5,
+  "source_blobs_matched": 10,
+  "direct_closed_signatures": 13,
+  "named_assembly_nodes": 299,
+  "named_assembly_edges": 587,
+  "named_assembly_argument_occurrences": 600,
+  "scope": "Direct source statements and explicit @...assembled references. No kernel check or transitive proof verification."
+}

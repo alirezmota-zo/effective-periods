@@ -1,0 +1,5 @@
+ArithmeticTower.lean:7:5: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.NumericalBridge.Frame` because this `open` occurs inside `namespace NumericalBridge`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.NumericalBridge.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+'NumericalBridge.Inventory.cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Marked.install' depends on axioms: [propext, Classical.choice, Quot.sound]

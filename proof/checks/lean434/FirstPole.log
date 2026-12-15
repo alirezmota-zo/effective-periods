@@ -1,0 +1,4 @@
+FirstPole.lean:47:6: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+FirstPole.lean:47:16: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+FirstPole.lean:47:29: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+FirstPole.lean:51:6: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead

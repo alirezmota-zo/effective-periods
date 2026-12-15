@@ -1,0 +1,2 @@
+'NumericalBridge.Depth.Ordinary.isODE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.numerical_segment' depends on axioms: [propext, Classical.choice, Quot.sound]

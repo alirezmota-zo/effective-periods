@@ -1,0 +1,12 @@
+'NumericalBridge.Segment.Lines.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.Lines.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.Lines.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.finite_of_geometry
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (C : NumericalBridge.Upstream.Core p) (L : NumericalBridge.Segment.Lines p) : NumericalBridge.FiniteSource p
+'NumericalBridge.finite_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.hasFiniteSource_of_geometry :
+  (∃ p, NumericalBridge.Upstream.Core p ∧ NumericalBridge.Segment.Lines p) → NumericalBridge.HasFiniteSource
+'NumericalBridge.hasFiniteSource_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]

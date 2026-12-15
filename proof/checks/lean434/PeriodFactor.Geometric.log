@@ -1,0 +1,2 @@
+PeriodFactor/Geometric.lean:29:8: warning: `MeasureTheory.integral_countable'` has been deprecated: Use `MeasureTheory.integral_countable` instead
+PeriodFactor/Geometric.lean:30:21: warning: `MeasureTheory.integral_countable'` has been deprecated: Use `MeasureTheory.integral_countable` instead

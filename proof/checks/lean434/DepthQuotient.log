@@ -1,0 +1,7 @@
+DepthQuotient.lean:19:79: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DepthQuotient.lean:19:79: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+DepthQuotient.lean:33:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

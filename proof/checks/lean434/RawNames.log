@@ -1,0 +1,27 @@
+RawNames.lean:17:15: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+PeriodFactor.Numbers.raw_names
+  (h0 :
+    ↑PeriodFactor.Numbers.logTwo ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 0)
+  (h2 :
+    ↑PeriodFactor.Numbers.zetaThree ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 2)
+  (h7 :
+    ↑PeriodFactor.Numbers.zeta35 ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 7) :
+  ∃ D,
+    ↑PeriodFactor.Numbers.logTwo ∈ D.B 0 ∧
+      ↑PeriodFactor.Numbers.zetaThree ∈ D.B 2 ∧ ↑PeriodFactor.Numbers.zeta35 ∈ D.B 7
+PeriodFactor.Numbers.raw_named_picks
+  (h0 :
+    ↑PeriodFactor.Numbers.logTwo ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 0)
+  (h2 :
+    ↑PeriodFactor.Numbers.zetaThree ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 2)
+  (h7 :
+    ↑PeriodFactor.Numbers.zeta35 ∉
+      PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw false) 7) :
+  ∃ D, PeriodFactor.Numbers.Named (D.picks ⋯)
+'PeriodFactor.Numbers.raw_names_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.raw_named_picks' depends on axioms: [propext, Classical.choice, Quot.sound]

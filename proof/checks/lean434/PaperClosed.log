@@ -1,0 +1,18 @@
+NumericalBridge.paper : NumericalBridge.Paper
+'NumericalBridge.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+def NumericalBridge.Paper : Prop :=
+PeriodFactor.Numbers.Target ∧
+  NumericalBridge.Simultaneous.Statement ∧
+    NumericalBridge.Simultaneous.JointLaw ∧
+      PeriodFactor.Numbers.BoundedPeriods ∧
+        ∀ (J : Ideal ↥(Algebra.adjoin PeriodFactor.Numbers.k (Set.range NumericalBridge.Simultaneous.value))),
+          J.IsPrime →
+            (Ideal.map
+                (Algebra.adjoin PeriodFactor.Numbers.k (Set.range NumericalBridge.Simultaneous.value)).val.toRingHom
+                J).IsPrime
+def PeriodFactor.Numbers.BoundedPeriods : Prop :=
+∃ D,
+  ∀ (a : ↥PeriodFactor.Numbers.P),
+    a ≠ 0 →
+      PeriodFactor.FactorBound a (D.deg a) ∧
+        (¬IsUnit a → ∃ l, l.prod = a ∧ (∀ b ∈ l, Irreducible b) ∧ l.length ≤ D.deg a)

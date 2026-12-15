@@ -1,0 +1,2 @@
+'NumericalBridge.simultaneous_of_finite_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.simultaneous_prime_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]

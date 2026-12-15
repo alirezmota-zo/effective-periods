@@ -1,0 +1,12 @@
+@NumericalBridge.source_of_core_paths : ∀
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT},
+  NumericalBridge.Upstream.Core p → NumericalBridge.PathsIn p → NumericalBridge.HasFiniteSource
+'NumericalBridge.source_of_core_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.paper_of_core_paths : ∀
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT},
+  NumericalBridge.Upstream.Core p → NumericalBridge.PathsIn p → NumericalBridge.Paper
+'NumericalBridge.paper_of_core_paths' depends on axioms: [propext, Classical.choice, Quot.sound]

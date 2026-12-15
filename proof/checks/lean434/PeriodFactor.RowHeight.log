@@ -1,0 +1,4 @@
+PeriodFactor/RowHeight.lean:22:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/RowHeight.lean:74:4: warning: Unused tactic linter: `change B.d (l i) (y i) = 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

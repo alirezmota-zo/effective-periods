@@ -1,0 +1,18 @@
+NumericalBridge.Bounds.Input.factorization
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (H : NumericalBridge.Bounds.Input p) (a : ↥PeriodFactor.Numbers.P) (ha : a ≠ 0) :
+  ∃ d, PeriodFactor.FactorBound a d ∧ (¬IsUnit a → ∃ l, l.prod = a ∧ (∀ b ∈ l, Irreducible b) ∧ l.length ≤ d)
+NumericalBridge.Bounds.Input.bounded
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (H : NumericalBridge.Bounds.Input p) : PeriodFactor.Numbers.BoundedPeriods
+NumericalBridge.bounded_of_finite_source (h : NumericalBridge.HasFiniteSource) : PeriodFactor.Numbers.BoundedPeriods
+NumericalBridge.bounded_factorization (h : NumericalBridge.HasFiniteSource) (a : ↥PeriodFactor.Numbers.P) :
+  a ≠ 0 → ∃ d, PeriodFactor.FactorBound a d ∧ (¬IsUnit a → ∃ l, l.prod = a ∧ (∀ b ∈ l, Irreducible b) ∧ l.length ≤ d)
+'NumericalBridge.Bounds.Input.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Bounds.Input.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.bounded_of_finite_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.bounded_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]

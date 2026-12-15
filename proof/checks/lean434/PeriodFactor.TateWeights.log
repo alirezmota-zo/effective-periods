@@ -1,0 +1,2 @@
+PeriodFactor/TateWeights.lean:119:11: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/TateWeights.lean:119:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

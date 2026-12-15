@@ -1,0 +1,29 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
+@@ -70,13 +70,25 @@
+     ((X.shiftETX (SFT.forget _) p h).toLinearMap.baseChange _).toAddMonoidHom
+   cross h := Et.toBiAdd (tensorPair _ (Cell.crossET p h))
+ 
++private lemma shiftSquare {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
++    {A B C D : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [AddCommGroup D]
++    [Module R A] [Module R B] [Module R C] [Module R D]
++    [Module S A] [Module S B] [Module T C] [Module T D]
++    (q : B →ₗ[R] D) (s : A →ₗ[S] B) (t : C →ₗ[T] D) (r : A →ₗ[R] C)
++    (h : ∀ x, q (s x) = t (r x)) (x : A) :
++    q.toAddMonoidHom (s.toAddMonoidHom x) =
++      t.toAddMonoidHom (r.toAddMonoidHom x) := h x
++
+ lemma pay_morph : Morph (periodsZOps p) (periodsOps p)
+     (fun L _ _ => (pay L).toAddMonoidHom) where
+   res h g f x := by
+     change pay _ (tensorCoeff (pushPC h _ g) _) = _
+     rw [pushPC, tensorCoeff_comp, pay_lower]
+     exact congrArg (tensorCoeff (BT.lower h)) (pay_along g f x)
+-  shift h x := pay_shift h x
++  shift {L X s j i} h x :=
++    shiftSquare (pay L) ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange _)
++      ((X.shiftETX (SFT.forget _) p h).toLinearMap.baseChange _) (pay L)
++      (pay_shift (p := p) (L := L) (X := X) h) x
+   cross h x y := pay_cross h x y
+ 
+ lemma periods_bijective (L X i) (n : ℕ) :

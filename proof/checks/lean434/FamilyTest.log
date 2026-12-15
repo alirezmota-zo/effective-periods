@@ -1,0 +1,33 @@
+NumericalBridge.FrameFamily.exact_capture.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) : F.captured = PeriodFactor.Numbers.P
+NumericalBridge.FrameFamily.prime_log.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (L : NumericalBridge.Member p NumericalBridge.logBlock) :
+  Prime PeriodFactor.Numbers.logTwo
+NumericalBridge.FrameFamily.prime_three.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p)
+  (Z : NumericalBridge.Member p !![↑(PeriodFactor.Numbers.tau ^ 3), 0; ↑PeriodFactor.Numbers.zetaThree, 1])
+  (h : Transcendental ℚ (riemannZeta 3)) : Prime PeriodFactor.Numbers.zetaThree
+NumericalBridge.FrameFamily.primes_odd.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (L : NumericalBridge.Member p NumericalBridge.logBlock)
+  (C : NumericalBridge.Member p PeriodFactor.Numbers.blockEight)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent) :
+  Prime PeriodFactor.Numbers.zetaThree ∧
+    Prime PeriodFactor.Numbers.zeta35 ∧ Prime PeriodFactor.Numbers.logTwo ∧ Prime PeriodFactor.Numbers.zetaFive
+NumericalBridge.FrameFamily.primes_free.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (L : NumericalBridge.Member p NumericalBridge.logBlock)
+  (C : NumericalBridge.Member p PeriodFactor.Numbers.blockEight)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.FreeGenerators) :
+  Prime PeriodFactor.Numbers.zetaThree ∧
+    Prime PeriodFactor.Numbers.zeta35 ∧ Prime PeriodFactor.Numbers.logTwo ∧ Prime PeriodFactor.Numbers.zetaFive
+NumericalBridge.FrameFamily.length.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (C : NumericalBridge.Member p PeriodFactor.Numbers.blockEight)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.FreeGenerators) (W : PeriodFactor.Numbers.TateWeights) :
+  PeriodFactor.Numbers.TwentyTwo
+'NumericalBridge.FrameFamily.primes_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FrameFamily.length' depends on axioms: [propext, Classical.choice, Quot.sound]

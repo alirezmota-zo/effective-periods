@@ -1,0 +1,6 @@
+PeriodFactor/GradedPart.lean:38:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/GradedPart.lean:38:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/GradedPart.lean:40:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/GradedPart.lean:43:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/GradedPart.lean:119:32: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+PeriodFactor/GradedPart.lean:124:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

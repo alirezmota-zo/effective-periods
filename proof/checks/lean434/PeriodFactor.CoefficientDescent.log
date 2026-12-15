@@ -1,0 +1,5 @@
+PeriodFactor/CoefficientDescent.lean:30:8: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+PeriodFactor/CoefficientDescent.lean:31:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/CoefficientDescent.lean:33:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/CoefficientDescent.lean:35:62: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/CoefficientDescent.lean:42:8: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead

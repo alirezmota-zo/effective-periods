@@ -1,0 +1,11 @@
+PeriodFactor.Numbers.GeometricBlocks.resolves {I : Type} {A : PeriodFactor.Numbers.Blocks I}
+  (D : PeriodFactor.Numbers.GeometricBlocks A) :
+  ∃ T,
+    (∀ (i : I) (a : ↥PeriodFactor.Numbers.P), Polynomial.eval 2 ((T i).H a) = (A.F i) a) ∧
+      Nonempty PeriodFactor.Numbers.TateWeights ∧
+        (PeriodFactor.Numbers.MatrixPaths (T D.base) fun i => (T i).H) ∧
+          PeriodFactor.Numbers.ThreeResponses (T D.base) fun i => (T i).H
+PeriodFactor.Numbers.target_of_geometric_existence :
+  PeriodFactor.Numbers.GeometricExistence → PeriodFactor.Numbers.Target
+'PeriodFactor.Numbers.GeometricBlocks.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.target_of_geometric_existence' depends on axioms: [propext, Classical.choice, Quot.sound]

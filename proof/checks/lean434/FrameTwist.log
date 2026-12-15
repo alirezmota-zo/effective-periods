@@ -1,0 +1,5 @@
+'NumericalBridge.Frame.Base.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Base.directed_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Includes.cut_directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Base.local_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Base.recover' depends on axioms: [propext, Classical.choice, Quot.sound]

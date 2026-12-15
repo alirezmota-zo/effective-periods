@@ -1,0 +1,16 @@
+TowerPoints.lean:80:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+NumericalBridge.PointTower.covers.{u, u_1} {ι : Type u_1} {A B : Matrix ι ι ℂ} {Y : ℕ → Type u}
+  (T : NumericalBridge.PointTower Y) {n : ℕ} {q v : Y n → Matrix ι ι PeriodFactor.Numbers.k}
+  (h : NumericalBridge.DenseEuler.Covers A B q v) :
+  NumericalBridge.DenseEuler.Covers A B (fun i => q (↑i n)) fun i => v (↑i n)
+'NumericalBridge.PointTower.eval_surjective' depends on axioms: [Classical.choice]
+'NumericalBridge.PointTower.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.DenseEuler.covers_of_closed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.CoordinateTower.covers' depends on axioms: [propext, Classical.choice, Quot.sound]

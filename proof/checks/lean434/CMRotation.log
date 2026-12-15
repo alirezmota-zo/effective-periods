@@ -1,0 +1,3 @@
+'PeriodFactor.Numbers.OrbitRead.cmJ_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.OrbitRead.cmJ_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.OrbitRead.rotations_of_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+PeriodFactor/OrbitDegree.lean:2:0: warning: 
+'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Complex.Basic
+PeriodFactor/OrbitDegree.lean:49:30: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead

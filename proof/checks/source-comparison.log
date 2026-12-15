@@ -1,0 +1,49 @@
+43 direct upstream files match pinned Git blobs.
+{
+  "repository": "openai/math",
+  "commit": "2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+  "direct_source_files": 5,
+  "source_blobs_matched": 10,
+  "direct_closed_signatures": 13,
+  "named_assembly_nodes": 299,
+  "named_assembly_edges": 587,
+  "named_assembly_argument_occurrences": 600,
+  "scope": "Direct source statements and explicit @...assembled references. No kernel check or transitive proof verification."
+}
+Both assembly application files match the generated versions.
+IDENTICAL structure FiniteSource ( Bridges/FiniteSource -> FiniteSource
+IDENTICAL def HasFiniteSource : Bridges/FiniteSource -> FiniteSource
+IDENTICAL def effective ( Bridges/FrameFamily -> FrameFamily
+IDENTICAL def Models ( Bridges/TypeMT -> TypeMT
+IDENTICAL def UnitKummer ( Bridges/UnitTarget -> UnitTarget
+IDENTICAL structure SegmentMatrix ( Bridges/BettiRows -> BettiRows
+IDENTICAL def entryRow ( Bridges/BettiRows -> BettiRows
+IDENTICAL def Represented ( Bridges/BettiRows -> BettiRows
+IDENTICAL abbrev bettiSpace ( Bridges/BettiTransfer -> PathStatements
+IDENTICAL def unitWord ( Bridges/NormalizedSegments -> NormalizedSegments
+IDENTICAL def allowedEnds ( Bridges/NormalizedSegments -> NormalizedSegments
+IDENTICAL def segmentsAt ( PeriodFactor/HarmonicFrame -> PeriodFactor/HarmonicFrame
+IDENTICAL def lowerWeights ( PeriodFactor/HarmonicChoice -> PeriodFactor/HarmonicChoice
+IDENTICAL def raw ( Bridges/RawGenerators -> RawGenerators
+IDENTICAL def mzvTerm ( PeriodFactor/Multiple -> PeriodFactor/Multiple
+IDENTICAL def mzv ( PeriodFactor/Multiple -> PeriodFactor/Multiple
+IDENTICAL abbrev k := PeriodFactor/Numbers -> PeriodFactor/Numbers
+IDENTICAL inductive Semi ( PeriodFactor/Numbers -> PeriodFactor/Numbers
+IDENTICAL def generators : PeriodFactor/Numbers -> PeriodFactor/Numbers
+IDENTICAL def P : PeriodFactor/Numbers -> PeriodFactor/Numbers
+IDENTICAL def tau : PeriodFactor/Numbers -> PeriodFactor/Numbers
+IDENTICAL def segmentKernel  PeriodFactor/Segment -> PeriodFactor/Segment
+IDENTICAL def segmentValue  PeriodFactor/Segment -> PeriodFactor/Segment
+IDENTICAL def simplex  PeriodFactor/Simplex -> PeriodFactor/Simplex
+IDENTICAL def flat ( PeriodFactor/RightMatrix -> PeriodFactor/RightMatrix
+IDENTICAL def numerical : Bridges/assoc/KZCanonical -> KZCanonical
+IDENTICAL def regular : Bridges/assoc/KZCanonical -> KZCanonical
+IDENTICAL def ordinary : Bridges/assoc/KZCanonical -> KZCanonical
+IDENTICAL def value : Bridges/assoc/KZCanonical -> KZCanonical
+IDENTICAL def adapted ( Bridges/assoc/KZNumerical -> KZNumerical
+IDENTICAL def gen  Bridges/assoc/KZBridge -> KZBridge
+IDENTICAL def column  Bridges/assoc/KZBridge -> KZBridge
+IDENTICAL def matrix  Bridges/assoc/KZBridge -> KZBridge
+33 declaration blocks match up to whitespace. The original Target hash matches.
+This is a textual source check. It does not verify proof terms.
+3,061 original source blobs for the reduced route match the recorded Git tree.

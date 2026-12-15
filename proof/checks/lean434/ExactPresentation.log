@@ -1,0 +1,5 @@
+NumericalBridge.ExactPresentation.both (h : NumericalBridge.HasFiniteSource) : NumericalBridge.ExactPresentation.Joint
+NumericalBridge.ExactPresentation.paper (h : NumericalBridge.HasFiniteSource) :
+  NumericalBridge.Paper ∧ NumericalBridge.ExactPresentation.Joint
+'NumericalBridge.ExactPresentation.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.ExactPresentation.paper' depends on axioms: [propext, Classical.choice, Quot.sound]

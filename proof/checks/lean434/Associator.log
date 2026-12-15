@@ -1,0 +1,4 @@
+NumericalBridge.Depth.ShuffleSeed.of_realizes {A : List Bool → ℂ}
+  (h : OAI.NumberTheory.Transcendence.Curves.IsShuffle A) (zero : A [false] = 0)
+  (r : NumericalBridge.Depth.Realizes A) : NumericalBridge.Depth.ShuffleSeed A
+'NumericalBridge.Depth.ShuffleSeed.of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]

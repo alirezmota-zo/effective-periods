@@ -1,0 +1,3 @@
+PeriodFactor/HarmonicLogs.lean:43:19: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+PeriodFactor/HarmonicLogs.lean:51:8: warning: `Set.insert_diff_singleton` has been deprecated: Use `Set.insert_sdiff_singleton` instead
+PeriodFactor/HarmonicLogs.lean:53:8: warning: `Set.insert_diff_singleton` has been deprecated: Use `Set.insert_sdiff_singleton` instead

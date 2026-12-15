@@ -1,0 +1,20 @@
+--- a/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
++++ b/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
+@@ -128,7 +128,7 @@
+     eventually_isUnit hN] with p h₁ h₂ hp
+   let g : R →+* ℤ_[p.val] := IsLocalization.Away.lift N (show IsUnit ((Int.castRingHom _) N) from hp)
+   let D := C.baseChange g
+-  let b := C.cart g
++  let b : D.Cart g C := C.cart g
+   obtain ⟨ua,e',he⟩ := h₁ g D b D.aff b.aff
+   obtain ⟨ui,_⟩ := h₂ g D b D.inv b.inv
+   let u := (algebraMap ℚ ℚ_[p.val]).comp f
+@@ -136,7 +136,7 @@
+   have ub : (algebraMap ℤ_[p.val] ℚ_[p.val]).comp g = u :=
+     IsLocalization.ringHom_ext (.powers N) (Subsingleton.elim _ _)
+   refine exists_modelℓ e p (b.beacon b₀) ua ui e'
+-    (c.factor a _ rfl) (c.factor b _ ub) ?_ (fun j => agrees a b c rfl ub (he j))
++    (c.factor a _ rfl) (c.factor b _ ub) ?_ (fun j => agrees (J := Cube (Fin S.n)) (W := Cube.baseCell (Fin S.n)) a b c rfl ub (he j))
+   rw [← ha, NcfLine.Cart.beacon_factor, NcfLine.Cart.beacon_factor]
+ 
+ end MarkerSpread

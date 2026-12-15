@@ -1,0 +1,1 @@
+PeriodFactor/ExpUnique.lean:24:12: warning: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead

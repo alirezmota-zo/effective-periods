@@ -1,0 +1,14 @@
+DenseEuler.lean:95:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+NumericalBridge.DenseEuler.response_mem.{u_1, u_2, u_3} {ι : Type u_1} {J : Type u_2} {I : Type u_3} [Fintype J]
+  [Fintype ι] [DecidableEq ι] (w : ι → ℕ) (x y : J → ι) {q v : Matrix ι ι ℂ}
+  {u z : I → Matrix ι ι PeriodFactor.Numbers.k} (h : NumericalBridge.DenseEuler.Covers q v u z) :
+  (fun j => NumericalBridge.EulerGap.response w q v (x j) (y j)) ∈
+    Submodule.span ℂ (Set.range fun i j => ↑(NumericalBridge.EulerGap.response w (u i) (z i) (x j) (y j)))
+'NumericalBridge.DenseEuler.response_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+PeriodFactor/Criterion.lean:38:7: warning: `isAlgebraic_nat` has been deprecated: Use `isAlgebraic_natCast` instead
+PeriodFactor/Criterion.lean:115:4: warning: Unused tactic linter: `change f y = m / n` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

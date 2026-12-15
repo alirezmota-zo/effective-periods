@@ -1,0 +1,14 @@
+HodgeProjectors.lean:59:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeProjectors.lean:61:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:67:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeProjectors.lean:70:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeProjectors.lean:71:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:71:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:72:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:75:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeProjectors.lean:75:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:76:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:90:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+HodgeProjectors.lean:94:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+HodgeProjectors.lean:117:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'NumericalBridge.Projectors.hodge_split' depends on axioms: [propext, Classical.choice, Quot.sound]

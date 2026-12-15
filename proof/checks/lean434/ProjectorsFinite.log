@@ -1,0 +1,9 @@
+ProjectorsFinite.lean:38:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ProjectorsFinite.lean:40:39: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ProjectorsFinite.lean:44:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ProjectorsFinite.lean:46:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ProjectorsFinite.lean:61:8: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+ProjectorsFinite.lean:61:43: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+ProjectorsFinite.lean:104:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ProjectorsFinite.lean:106:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'NumericalBridge.Projectors.Split.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]

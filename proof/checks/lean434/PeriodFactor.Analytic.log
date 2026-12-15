@@ -1,0 +1,1 @@
+PeriodFactor/Analytic.lean:118:13: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead

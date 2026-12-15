@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.algebraic_as_unit_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.log_as_unit_segments' depends on axioms: [propext, Classical.choice, Quot.sound]

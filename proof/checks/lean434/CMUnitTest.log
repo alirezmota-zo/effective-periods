@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.CMPairs.unitTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMPairs.target_unit_test' depends on axioms: [propext, Classical.choice, Quot.sound]

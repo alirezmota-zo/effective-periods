@@ -1,0 +1,19 @@
+NumericalBridge.exact_family :
+  OAI.NumberTheory.Transcendence.MixedTate.Hoffman.generators = PeriodFactor.Numbers.Strict.full
+'NumericalBridge.exact_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.strict_from_source (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.FreeGenerators) :
+  AlgebraicIndependent PeriodFactor.Numbers.k PeriodFactor.Numbers.Strict.full
+'NumericalBridge.strict_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.block_from_source (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.FreeGenerators) :
+  Nonempty PeriodFactor.Numbers.EightBlock
+'NumericalBridge.block_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.four_from_source (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent)
+  (T : PeriodFactor.Numbers.TernaryCover)
+  (L : PeriodFactor.Numbers.PairCover PeriodFactor.Numbers.tau PeriodFactor.Numbers.logTwo)
+  (R : PeriodFactor.Numbers.HasRealPair PeriodFactor.Numbers.tau PeriodFactor.Numbers.logTwo) :
+  Prime PeriodFactor.Numbers.zetaThree ∧
+    Prime PeriodFactor.Numbers.zeta35 ∧ Prime PeriodFactor.Numbers.logTwo ∧ Prime PeriodFactor.Numbers.zetaFive
+'NumericalBridge.four_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.corner_from_source (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent)
+  (V : PeriodFactor.Numbers.PieceCover) : Prime PeriodFactor.Numbers.zeta35
+'NumericalBridge.corner_from_source' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'NumericalBridge.TriangularDescent.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.TriangularDescent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]

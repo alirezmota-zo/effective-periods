@@ -1,0 +1,13 @@
+PeriodFactor.Numbers.NumericalComparisons.resolves {I : Type} {A : PeriodFactor.Numbers.Blocks I}
+  (C : PeriodFactor.Numbers.NumericalComparisons A) :
+  ∃ T,
+    (∀ (i : I) (a : ↥PeriodFactor.Numbers.P), Polynomial.eval 2 ((T i).H a) = (A.F i) a) ∧
+      Nonempty PeriodFactor.Numbers.TateWeights ∧
+        (PeriodFactor.Numbers.MatrixPaths (T C.base) fun i => (T i).H) ∧
+          PeriodFactor.Numbers.ThreeResponses (T C.base) fun i => (T i).H
+def PeriodFactor.Numbers.HasNumericalComparisons : Prop :=
+∃ I A, Nonempty (PeriodFactor.Numbers.NumericalComparisons A)
+PeriodFactor.Numbers.target_of_finite_comparisons :
+  PeriodFactor.Numbers.HasNumericalComparisons → PeriodFactor.Numbers.Target
+'PeriodFactor.Numbers.NumericalComparisons.resolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.target_of_finite_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

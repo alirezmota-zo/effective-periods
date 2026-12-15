@@ -1,0 +1,9 @@
+PeriodFactor/Stages.lean:27:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PeriodFactor/Stages.lean:32:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead

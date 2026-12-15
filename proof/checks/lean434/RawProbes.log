@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.selected_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.RawProbes.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

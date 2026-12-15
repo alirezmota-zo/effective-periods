@@ -1,0 +1,6 @@
+NumericalBridge.Depth.SourcePath.tri
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (B : NumericalBridge.Depth.SourcePath p) (F : NumericalBridge.FrameFamily p) : p NumericalBridge.Depth.triangle.toSys
+'NumericalBridge.Depth.SourcePath.tri' depends on axioms: [propext, Classical.choice, Quot.sound]

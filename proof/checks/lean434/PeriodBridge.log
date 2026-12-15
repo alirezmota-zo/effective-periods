@@ -1,0 +1,6 @@
+NumericalBridge.exact_real (r : ℝ) : NumericalBridge.Up.realPeriod r ↔ PeriodFactor.Numbers.KZ.IsRealPeriod r
+'NumericalBridge.exact_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.exact_ring : OAI.NumberTheory.Transcendence.KZ.periodRing = PeriodFactor.Numbers.P
+'NumericalBridge.exact_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.exact_membership (z : ℂ) : z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ z ∈ PeriodFactor.Numbers.P
+'NumericalBridge.exact_membership' depends on axioms: [propext, Classical.choice, Quot.sound]

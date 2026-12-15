@@ -1,0 +1,2 @@
+'NumericalBridge.EulerGap.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.EulerGap.separates' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'NumericalBridge.Depth.Ordinary.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.all_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.adapted_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.numerical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.numerical_base' depends on axioms: [propext, Classical.choice, Quot.sound]

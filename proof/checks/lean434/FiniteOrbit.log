@@ -1,0 +1,10 @@
+PeriodFactor.Numbers.IntegralRows.orbit_finite {I : Type}
+  {F : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] ↥PeriodFactor.Numbers.P}
+  (R : PeriodFactor.Numbers.IntegralRows F) (a : ↥PeriodFactor.Numbers.P) :
+  FiniteDimensional PeriodFactor.Numbers.k
+    ↥(Submodule.span PeriodFactor.Numbers.k (Set.range fun l => PeriodFactor.Numbers.act2 F l a))
+PeriodFactor.Numbers.IntegralRows.bijective {I : Type}
+  {F : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] ↥PeriodFactor.Numbers.P}
+  (R : PeriodFactor.Numbers.IntegralRows F) (i : I) : Function.Bijective ⇑(F i)
+'PeriodFactor.Numbers.IntegralRows.orbit_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.IntegralRows.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]

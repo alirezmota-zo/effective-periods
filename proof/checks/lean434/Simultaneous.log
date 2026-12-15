@@ -1,0 +1,4 @@
+Simultaneous.lean:22:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Simultaneous.lean:27:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'NumericalBridge.Projectors.Data.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Projectors.Retains.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]

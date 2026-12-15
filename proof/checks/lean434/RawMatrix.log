@@ -1,0 +1,6 @@
+PeriodFactor.Numbers.target_of_matrices {I : Type}
+  {G : PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P}
+  {T : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P}
+  (W : PeriodFactor.Numbers.TateWeights) (M : PeriodFactor.Numbers.MatrixPaths G T)
+  (H : PeriodFactor.Numbers.ThreeResponses G T) : PeriodFactor.Numbers.Target
+'PeriodFactor.Numbers.target_of_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]

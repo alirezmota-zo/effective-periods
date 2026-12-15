@@ -1,0 +1,21 @@
+PeriodFactor/ComplexSimplex.lean:45:8: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+PeriodFactor/ComplexSimplex.lean:48:15: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+PeriodFactor/ComplexSimplex.lean:56:10: warning: `isAlgebraic_nat` has been deprecated: Use `isAlgebraic_natCast` instead
+PeriodFactor/ComplexSimplex.lean:60:39: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+PeriodFactor/ComplexSimplex.lean:83:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ComplexSimplex.lean:84:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ComplexSimplex.lean:89:8: warning: `continuousOn_finset_prod` has been deprecated: Use `continuousOn_finsetProd` instead
+PeriodFactor/ComplexSimplex.lean:92:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/ComplexSimplex.lean:94:31: warning: `if_false` has been deprecated: Use `ite_false` instead
+PeriodFactor/ComplexSimplex.lean:108:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PeriodFactor/ComplexSimplex.lean:138:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ComplexSimplex.lean:157:67: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+PeriodFactor/ComplexSimplex.lean:180:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/ComplexSimplex.lean:182:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

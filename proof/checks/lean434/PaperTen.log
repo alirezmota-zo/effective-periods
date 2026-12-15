@@ -1,0 +1,16 @@
+@NumericalBridge.source_from_ten : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.Geo.LogComparison]
+  [OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic] [OAI.NumberTheory.Transcendence.RealizationTheory]
+  [OAI.NumberTheory.Transcendence.MotiveMatch] [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory]
+  [OAI.NumberTheory.Transcendence.KZ.CellReverse],
+  OAI.NumberTheory.Transcendence.MixedTate.MTGeo →
+    OAI.NumberTheory.Transcendence.MixedTate.MTPaths → NumericalBridge.HasFiniteSource
+'NumericalBridge.source_from_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.paper_from_ten : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.Geo.LogComparison]
+  [OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic] [OAI.NumberTheory.Transcendence.RealizationTheory]
+  [OAI.NumberTheory.Transcendence.MotiveMatch] [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory]
+  [OAI.NumberTheory.Transcendence.KZ.CellReverse],
+  OAI.NumberTheory.Transcendence.MixedTate.MTGeo →
+    OAI.NumberTheory.Transcendence.MixedTate.MTPaths → NumericalBridge.Paper
+'NumericalBridge.paper_from_ten' depends on axioms: [propext, Classical.choice, Quot.sound]

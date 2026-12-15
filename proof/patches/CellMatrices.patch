@@ -1,0 +1,10 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean
+@@ -418,6 +418,7 @@
+ 
+ variable {I : Type} [Fintype I] [DecidableEq I] (P : Frame S I)
+ 
++set_option maxHeartbeats 1600000 in
+ def transport : BaseTransport S I (kit S.base) where
+   rhoC := P.rho
+   basis {y} p _ := P.basis p (leg S y)

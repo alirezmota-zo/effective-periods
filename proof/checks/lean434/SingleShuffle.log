@@ -1,0 +1,4 @@
+NumericalBridge.Depth.ShuffleSeed.single {A : List Bool → ℂ} (h : NumericalBridge.Depth.ShuffleSeed A) :
+  NumericalBridge.Depth.Single fun p q => A (List.replicate p false ++ true :: List.replicate q false)
+'NumericalBridge.Depth.ShuffleSeed.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.ShuffleSeed.pure' depends on axioms: [propext, Classical.choice, Quot.sound]

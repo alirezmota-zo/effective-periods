@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.ObservedMixed.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMComparisons.left' depends on axioms: [propext, Classical.choice, Quot.sound]

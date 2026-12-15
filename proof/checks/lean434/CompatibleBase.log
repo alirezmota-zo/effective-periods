@@ -1,0 +1,5 @@
+'NumericalBridge.Frame.Includes.surjBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Includes.base_inv_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Frame.Includes.base_inv_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FrameTower.extend_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FrameTower.compatible_base' depends on axioms: [propext, Classical.choice, Quot.sound]

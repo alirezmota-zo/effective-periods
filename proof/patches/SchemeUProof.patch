@@ -1,0 +1,43 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean
+@@ -294,12 +294,32 @@
+     LocallyOfFiniteType (π (vertex M i)) := by
+   rw [π_vertex]; infer_instance
+ 
++attribute [local instance] PLRingSh.Chart.uScalar
++
++private lemma componentFin {S : Sites J} {P : PLRingCoeffs S}
++    (a : PLRingCoeffs.Chart (Prelog.units A).bundle P) (m : ℕ) (i : J)
++    (H : ((a.app i).u m).cdga.cx.Rsections.IsHFinite A) :
++    letI := (a.valid_basic.base m).scal.scalar
++    ((a.UB m).cdga.cx.Rsections.obj (Opposite.op i)).IsHFinite A := H
++
++private lemma componentUB {S T : Sites J} {P : PLRingCoeffs S} {Q : PLRingCoeffs T}
++    (a : PLRingCoeffs.Chart (Prelog.units A).bundle P)
++    (b : PLRingCoeffs.Chart (Prelog.units B).bundle Q)
++    {f : T.Map S} (σ : A →+* B) (p : PLRingCoeffs.Map f P Q)
++    (h : a.post p = b.pre (Prelog.unitsMap σ).bundle) (m : ℕ) (i : J)
++    (H : ((a.app i).uMap (b.app i) m σ (p.app i)
++      (PLRingCoeffs.Chart.congr_app h i)).cdga.cx.rg.HBC σ) :
++    letI := (a.valid_basic.base m).scal.scalar
++    letI := (b.valid_basic.base m).scal.scalar
++    ((a.UBmap b (le_refl (m : ℕ∞)) σ p h).cdga.cx.rg.app (Opposite.op i)).HBC σ := H
++
+ public theorem Facts.assemblyStep
+     [Tray.U.GrFinite.{0, 0, 0}] [Tray.U.GrLocality.{0, 0, 0, 0, 0}] [QC.CohFinite.{0}] :
+     Facts where
+   finite M hp m W n := by
+     refine (Cell.isHFinite_coh (u M m).cdga.cx.Rsections W (fun j => ?_)).finite n
+     have : IsProjective (π (vertex M (W.X j))) := by rw [π_vertex]; exact hp _
++    refine componentFin (chart M) m (W.X j) ?_
+     exact PLRingSh.Chart.finite (vertex M (W.X j)) m
+   baseChange {A B} _ _ _ {σ} S hl {J} _ {M N} a m W n := by
+     have l : Pin.Loc σ := ⟨S, hl⟩
+@@ -307,6 +327,7 @@
+     let i := W.X j
+     have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (M.obj i).π
+     have := quasiSeparatedSpace_of_quasiSeparated (M.obj i).π
++    refine componentUB (chart M) (chart N) σ _ (overCart a).pl m i ?_
+     exact loc (vertex M i) (vertex N i) l
+       ((toLog (M := M) (X := fam N) a.toNat).app i)
+       (by rw [π_vertex, π_vertex]; exact (a.app i).pb)

@@ -1,0 +1,5 @@
+OpenAI math Lean build. Complete modules: 3061 of 3061
+Changed inputs relative to original files: 9 OAI.NumberTheory.Transcendence.Deep.Absolute.PPBatch OAI.NumberTheory.Transcendence.Deep.Absolute.WeaveEt OAI.NumberTheory.Transcendence.Deep.Artin.Cross OAI.NumberTheory.Transcendence.Deep.Lisse.CellMatrices OAI.NumberTheory.Transcendence.Deep.Relative.Reflect OAI.NumberTheory.Transcendence.Deep.TraySh.SchemeUProof OAI.NumberTheory.Transcendence.Geo.Log.Space OAI.NumberTheory.Transcendence.Geo.Topos.Rpush OAI.NumberTheory.Transcendence.MumfordTate.M.MarkMarkerSpread
+Rebuilt identically after dependency rebuild and replayed: 3 OAI.NumberTheory.Transcendence.Deep.Lisse.TopPath OAI.NumberTheory.Transcendence.Exponential.Siegel.Polar OAI.NumberTheory.Transcendence.Exponential.Siegel.ThetaBasic
+Stale or missing dependencies: 0
+Nonempty compiler logs: 0 Errors or sorry markers: 0

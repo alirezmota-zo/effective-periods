@@ -1,0 +1,13 @@
+NumericalBridge.pieces_iff : NumericalBridge.FinitePieces NumericalBridge.AlgebraKZ ↔ PeriodFactor.Numbers.PieceCover
+'NumericalBridge.pieces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.source_zeta_primes (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent)
+  (V : NumericalBridge.FinitePieces NumericalBridge.AlgebraKZ) :
+  NumericalBridge.PrimeValue NumericalBridge.AlgebraKZ (riemannZeta 3) ∧
+    NumericalBridge.PrimeValue NumericalBridge.AlgebraKZ (riemannZeta 5) ∧
+      NumericalBridge.PrimeValue NumericalBridge.AlgebraKZ ↑PeriodFactor.Numbers.zeta35
+'NumericalBridge.source_zeta_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.source_log_prime
+  (L : PeriodFactor.Numbers.PairCover PeriodFactor.Numbers.tau PeriodFactor.Numbers.logTwo)
+  (R : PeriodFactor.Numbers.HasRealPair PeriodFactor.Numbers.tau PeriodFactor.Numbers.logTwo) :
+  NumericalBridge.PrimeValue NumericalBridge.AlgebraKZ ↑(Real.log 2)
+'NumericalBridge.source_log_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

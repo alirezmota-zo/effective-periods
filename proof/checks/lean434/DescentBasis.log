@@ -1,0 +1,29 @@
+DescentBasis.lean:60:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+DescentBasis.lean:61:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+DescentBasis.lean:78:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+DescentBasis.lean:78:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+DescentBasis.lean:79:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+DescentBasis.lean:79:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+DescentBasis.lean:116:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'NumericalBridge.Projectors.Split.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]

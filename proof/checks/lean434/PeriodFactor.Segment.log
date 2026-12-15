@@ -1,0 +1,1 @@
+PeriodFactor/Segment.lean:64:10: warning: `continuousOn_finset_prod` has been deprecated: Use `continuousOn_finsetProd` instead

@@ -1,0 +1,17 @@
+PeriodFactor.Numbers.Selection.detect_iff {big : Bool}
+  (D : PeriodFactor.Numbers.Selection {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw big)) {I : Type}
+  (G : PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P)
+  (T : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P)
+  (hG : G.H PeriodFactor.Numbers.tau = (Polynomial.monomial 1) PeriodFactor.Numbers.tau)
+  (hT : ∀ (i : I), (T i) PeriodFactor.Numbers.tau = (Polynomial.monomial 1) PeriodFactor.Numbers.tau)
+  (ho : ∀ (i : I) (a : ↥PeriodFactor.Numbers.P), Polynomial.eval 1 ((T i) a) = a)
+  (hdeg : ∀ (n : ℕ) (a : ↥PeriodFactor.Numbers.P), ↑a ∈ PeriodFactor.Numbers.raw big n → (G.H a).natDegree ≤ n + 1)
+  (s : ℕ) :
+  (∀ (a : ↥PeriodFactor.Numbers.P),
+      ↑a ∈ Submodule.span PeriodFactor.Numbers.k (PeriodFactor.Numbers.raw big s) →
+        ↑a ∉ PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw big) s →
+          ∃ i, ((G.part (s + 1)) (PeriodFactor.Moving.Grading.tangent (T i))) a ≠ 0) ↔
+    ∀ (c : PeriodFactor.Moving.Fiber (fun j => j.fst) s →₀ PeriodFactor.Numbers.k),
+      c ≠ 0 →
+        ∃ i, ((G.part (s + 1)) (PeriodFactor.Moving.Grading.tangent (T i))) (∑ j ∈ c.support, c j • D.picks ⋯ ↑j) ≠ 0
+'PeriodFactor.Numbers.Selection.detect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

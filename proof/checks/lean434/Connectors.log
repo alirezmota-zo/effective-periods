@@ -1,0 +1,2 @@
+'NumericalBridge.Segment.Laws.connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.Laws.adapt' depends on axioms: [propext, Classical.choice, Quot.sound]

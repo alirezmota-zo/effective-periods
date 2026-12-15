@@ -1,0 +1,6 @@
+WordCuts.lean:82:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+WordCuts.lean:85:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+WordCuts.lean:149:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NumericalBridge.Depth.SeriesData.cuts {M : Type} [Monoid M] (D : NumericalBridge.Depth.SeriesData M) :
+  NumericalBridge.Depth.Cuts D.coeff D.project
+'NumericalBridge.Depth.SeriesData.projected' depends on axioms: [propext, Classical.choice, Quot.sound]

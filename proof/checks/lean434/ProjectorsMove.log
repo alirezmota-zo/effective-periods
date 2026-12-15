@@ -1,0 +1,4 @@
+ProjectorsMove.lean:53:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ProjectorsMove.lean:94:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ProjectorsMove.lean:96:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'NumericalBridge.Projectors.Split.movement' depends on axioms: [propext, Classical.choice, Quot.sound]

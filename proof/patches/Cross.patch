@@ -1,0 +1,20 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean
+@@ -141,7 +141,7 @@
+ lemma BETIsoZ_δB (f : X ⟶ Z) (e : i+1=j) (x) :
+     (cone f).BETIsoZ s p j (δB s ℤ_[p] f e x) =
+       δETZX (SFT.forget _) p f e (X.BETIsoZ s p i x) :=
+-  (BETOp_delta s p f e).isoZ x
++  BETOp.isoZ (X := cone f) (BETOp_delta s p f e) x
+ 
+ variable (X) {i} in
+ lemma BETIsoZ_shiftB {d} (e : d+j=i) (x) :
+@@ -164,7 +164,7 @@
+ lemma BETIso_δB (f : X ⟶ Z) (e : i+1=j) (x) :
+     (cone f).BETIso s p j (δB s ℚ_[p] f e x) =
+       δETX (SFT.forget _) p f e (X.BETIso s p i x) :=
+-  (BETOp_delta s p f e).iso x
++  BETOp.iso (X := cone f) (BETOp_delta s p f e) x
+ 
+ variable (X) {i} in
+ lemma BETIso_shiftB {d} (e : d+j=i) (x) :

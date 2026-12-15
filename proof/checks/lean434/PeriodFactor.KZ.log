@@ -1,0 +1,4 @@
+PeriodFactor/KZ.lean:82:24: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+PeriodFactor/KZ.lean:95:24: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+PeriodFactor/KZ.lean:121:16: warning: `Set.compl_setOf` has been deprecated: Use `Set.compl_ofPred` instead
+PeriodFactor/KZ.lean:124:16: warning: `Set.compl_setOf` has been deprecated: Use `Set.compl_ofPred` instead

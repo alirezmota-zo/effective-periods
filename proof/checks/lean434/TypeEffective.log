@@ -1,0 +1,4 @@
+'PeriodFactor.Numbers.CMGeometry.Models.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.Models.pureWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.Models.F_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.Models.stage' depends on axioms: [propext, Classical.choice, Quot.sound]

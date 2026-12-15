@@ -1,0 +1,3 @@
+'NumericalBridge.Depth.Ordinary.numerical_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.numerical_shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.equals_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]

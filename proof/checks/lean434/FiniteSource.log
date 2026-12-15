@@ -1,0 +1,7 @@
+FiniteSource.lean:31:0: warning: Definition `FiniteSource.selected` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'NumericalBridge.UnitSource.finiteSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.comparisons_of_finite_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.target_of_finite_source : NumericalBridge.HasFiniteSource → PeriodFactor.Numbers.Target
+'NumericalBridge.target_of_finite_source' depends on axioms: [propext, Classical.choice, Quot.sound]

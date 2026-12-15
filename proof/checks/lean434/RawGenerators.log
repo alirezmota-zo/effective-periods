@@ -1,0 +1,6 @@
+PeriodFactor.Numbers.raw_eq (big : Bool) :
+  Algebra.adjoin PeriodFactor.Numbers.k ({↑PeriodFactor.Numbers.tau} ∪ ⋃ s, PeriodFactor.Numbers.raw big s) =
+    PeriodFactor.Numbers.baseAlg big
+'PeriodFactor.Numbers.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.raw_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.base_le' depends on axioms: [propext, Classical.choice, Quot.sound]

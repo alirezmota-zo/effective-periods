@@ -1,0 +1,1 @@
+CMPairs.lean:64:35: warning: `if_true` has been deprecated: Use `ite_true` instead

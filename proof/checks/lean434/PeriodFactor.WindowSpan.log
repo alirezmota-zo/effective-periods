@@ -1,0 +1,2 @@
+PeriodFactor/WindowSpan.lean:93:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/WindowSpan.lean:100:12: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead

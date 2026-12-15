@@ -1,0 +1,1 @@
+'NumericalBridge.capture_effective' depends on axioms: [propext, Classical.choice, Quot.sound]

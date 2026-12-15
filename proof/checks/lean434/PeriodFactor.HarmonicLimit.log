@@ -1,0 +1,2 @@
+PeriodFactor/HarmonicLimit.lean:44:16: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+PeriodFactor/HarmonicLimit.lean:69:16: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead

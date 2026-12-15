@@ -1,0 +1,4 @@
+PeriodFactor/SturmLocal.lean:4:0: warning: 
+'Mathlib.Data.Real.Sign' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Sign

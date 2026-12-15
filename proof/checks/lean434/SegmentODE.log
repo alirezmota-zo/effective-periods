@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.SegmentODE.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.SegmentODE.value' depends on axioms: [propext, Classical.choice, Quot.sound]

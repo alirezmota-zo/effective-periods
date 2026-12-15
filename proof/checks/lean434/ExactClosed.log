@@ -1,0 +1,8 @@
+NumericalBridge.conclusions : NumericalBridge.Conclusions
+'NumericalBridge.conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+def NumericalBridge.Conclusions : Prop :=
+NumericalBridge.Paper ∧ NumericalBridge.ExactPresentation.Joint ∧ NumericalBridge.Question73
+def NumericalBridge.Question73 : Prop :=
+NumericalBridge.AtomicPeriods ∧ Irreducible PeriodFactor.Numbers.logTwo ∧ Irreducible PeriodFactor.Numbers.zetaThree
+NumericalBridge.answer73 : NumericalBridge.Question73
+'NumericalBridge.answer73' depends on axioms: [propext, Classical.choice, Quot.sound]

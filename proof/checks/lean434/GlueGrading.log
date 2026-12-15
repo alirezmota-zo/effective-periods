@@ -1,0 +1,3 @@
+GlueGrading.lean:37:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+GlueGrading.lean:39:8: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+GlueGrading.lean:85:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

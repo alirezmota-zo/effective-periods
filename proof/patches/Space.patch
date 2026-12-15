@@ -1,0 +1,15 @@
+--- a/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean
++++ b/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean
+@@ -244,10 +244,9 @@
+ variable (P : Theory)
+ 
+ -- Non-projection aliases.
+-@[implicit_reducible]
+-def obj (A : DiffSpace) : Cx := P.obj' A
++abbrev obj (A : DiffSpace) : Cx := P.obj' A
+ 
+-def map (f : A ⟶ B) : P.obj B ⟶ₖ P.obj A := P.map' f
++abbrev map (f : A ⟶ B) : P.obj B ⟶ₖ P.obj A := P.map' f
+ 
+ @[simp] lemma map_id : P.map (𝟙 A) = .id _ := P.id' _
+ 

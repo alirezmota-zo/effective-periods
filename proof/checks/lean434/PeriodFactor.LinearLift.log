@@ -1,0 +1,4 @@
+PeriodFactor/LinearLift.lean:2:0: warning: 
+'Mathlib.Algebra.TrivSqZeroExt' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.TrivSqZeroExt.Basic

@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.segmentsAt_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.allowedEnds.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]

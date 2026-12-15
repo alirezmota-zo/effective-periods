@@ -1,0 +1,2 @@
+PeriodFactor/Paths.lean:149:11: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/Paths.lean:149:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

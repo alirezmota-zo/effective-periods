@@ -1,0 +1,9 @@
+PeriodFactor/OddLoops.lean:1:0: warning: 
+'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Complex.Basic
+PeriodFactor/OddLoops.lean:2:0: warning: 
+'Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Tactic.Bound.Init
+import Mathlib.Util.CompileInductive

@@ -1,0 +1,6 @@
+'PeriodFactor.Numbers.log_segment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.log_adjoin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.unitKummer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.comparisons_of_unit_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.target_of_unit_source : NumericalBridge.HasUnitSource → PeriodFactor.Numbers.Target
+'NumericalBridge.target_of_unit_source' depends on axioms: [propext, Classical.choice, Quot.sound]

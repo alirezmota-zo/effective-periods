@@ -1,0 +1,2 @@
+PeriodFactor/OrbitWeights.lean:200:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/OrbitWeights.lean:207:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead

@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.ReversePole.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.last_pole_ne' depends on axioms: [propext, Classical.choice, Quot.sound]

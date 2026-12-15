@@ -1,0 +1,11 @@
+Depth.lean:67:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:67:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:68:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:68:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:69:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:69:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Depth.lean:149:58: warning: `if_true` has been deprecated: Use `ite_true` instead
+Depth.lean:151:18: warning: `if_false` has been deprecated: Use `ite_false` instead
+NumericalBridge.Depth.span_all {A : ℕ → ℕ → ℂ} {f : List Bool → Fin 3 → ℂ} (h : NumericalBridge.Depth.Single A)
+  (hc : NumericalBridge.Depth.Cuts A f) (l : List Bool) : f l ∈ NumericalBridge.Depth.plane
+'NumericalBridge.Depth.span_all' depends on axioms: [propext, Classical.choice, Quot.sound]

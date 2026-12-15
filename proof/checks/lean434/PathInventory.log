@@ -1,0 +1,2 @@
+PathInventory.lean:48:17: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+'NumericalBridge.Paths.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

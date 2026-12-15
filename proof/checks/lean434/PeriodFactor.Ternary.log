@@ -1,0 +1,5 @@
+PeriodFactor/Ternary.lean:68:68: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/Ternary.lean:78:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/Ternary.lean:78:50: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/Ternary.lean:83:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/Ternary.lean:83:50: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

@@ -1,0 +1,8 @@
+PeriodFactor/HarmonicShuffle.lean:191:57: warning: `if_false` has been deprecated: Use `ite_false` instead
+PeriodFactor/HarmonicShuffle.lean:191:66: warning: `if_true` has been deprecated: Use `ite_true` instead
+PeriodFactor/HarmonicShuffle.lean:191:57: warning: `if_false` has been deprecated: Use `ite_false` instead
+PeriodFactor/HarmonicShuffle.lean:191:66: warning: `if_true` has been deprecated: Use `ite_true` instead
+PeriodFactor/HarmonicShuffle.lean:191:57: warning: `if_false` has been deprecated: Use `ite_false` instead
+PeriodFactor/HarmonicShuffle.lean:191:66: warning: `if_true` has been deprecated: Use `ite_true` instead
+PeriodFactor/HarmonicShuffle.lean:191:57: warning: `if_false` has been deprecated: Use `ite_false` instead
+PeriodFactor/HarmonicShuffle.lean:191:66: warning: `if_true` has been deprecated: Use `ite_true` instead

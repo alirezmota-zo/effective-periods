@@ -1,0 +1,2 @@
+'NumericalBridge.count_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.count_periods' depends on axioms: [propext, Classical.choice, Quot.sound]

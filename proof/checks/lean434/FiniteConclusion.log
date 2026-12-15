@@ -1,0 +1,69 @@
+NumericalBridge.finiteSource_HGeometric :
+  NumericalBridge.FiniteSource OAI.NumberTheory.Transcendence.MumfordTate.HGeometric
+'NumericalBridge.finiteSource_HGeometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.hasFiniteSource : NumericalBridge.HasFiniteSource
+'NumericalBridge.hasFiniteSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+def NumericalBridge.HasFiniteSource : Prop :=
+∃ p, NumericalBridge.FiniteSource p
+structure NumericalBridge.FiniteSource
+  (p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT) :
+  Prop
+number of parameters: 1
+fields:
+  NumericalBridge.FiniteSource.tensor : p.TensorClosed
+  NumericalBridge.FiniteSource.comparison : ∀ ⦃ι : Type⦄ [inst : DecidableEq ι] [inst_1 : Fintype ι]
+      (X :
+        OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar
+          OAI.NumberTheory.Transcendence.Groups.HT ι),
+      p X → X.ArchComparison
+  NumericalBridge.FiniteSource.capture : ∀ (S : Subalgebra PeriodFactor.Numbers.k ℂ),
+      (∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+          (X :
+            OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar
+              OAI.NumberTheory.Transcendence.Groups.HT n),
+          p X → X.F id 0 = ⊤ → NumericalBridge.effective X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ S) →
+        PeriodFactor.Numbers.generators ⊆ ↑S
+  NumericalBridge.FiniteSource.cm : ∀ (K : IntermediateField ℚ PeriodFactor.Numbers.k) [NumberField ↥K]
+      [NumberField.IsCMField ↥K] (m : OAI.NumberTheory.Transcendence.Exponential.CMType ↥K),
+      ∃ ι x x_1 X, p X ∧ NumericalBridge.effective X ∧ PeriodFactor.Numbers.CMGeometry.Models X m
+  NumericalBridge.FiniteSource.line : NumericalBridge.UnitKummer p
+  NumericalBridge.FiniteSource.path : ∀ (n : ℕ),
+      NumericalBridge.Represented p (NumericalBridge.Depth.Ordinary.adapted (n + 1))
+  NumericalBridge.FiniteSource.longer : ∀ (n : ℕ) (w : Fin (n + 2) → ℂ),
+      PeriodFactor.Numbers.unitWord w →
+        PeriodFactor.Numbers.allowedEnds w →
+          Nonempty (NumericalBridge.SegmentMatrix p (n + 1) (PeriodFactor.Numbers.segmentValue 0 1 w))
+constructor:
+  NumericalBridge.FiniteSource.mk
+    {p :
+      OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+        OAI.NumberTheory.Transcendence.Groups.HT}
+    (tensor : p.TensorClosed)
+    (comparison :
+      ∀ ⦃ι : Type⦄ [inst : DecidableEq ι] [inst_1 : Fintype ι]
+        (X :
+          OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar
+            OAI.NumberTheory.Transcendence.Groups.HT ι),
+        p X → X.ArchComparison)
+    (capture :
+      ∀ (S : Subalgebra PeriodFactor.Numbers.k ℂ),
+        (∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+            (X :
+              OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar
+                OAI.NumberTheory.Transcendence.Groups.HT n),
+            p X → X.F id 0 = ⊤ → NumericalBridge.effective X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ S) →
+          PeriodFactor.Numbers.generators ⊆ ↑S)
+    (cm :
+      ∀ (K : IntermediateField ℚ PeriodFactor.Numbers.k) [NumberField ↥K] [NumberField.IsCMField ↥K]
+        (m : OAI.NumberTheory.Transcendence.Exponential.CMType ↥K),
+        ∃ ι x x_1 X, p X ∧ NumericalBridge.effective X ∧ PeriodFactor.Numbers.CMGeometry.Models X m)
+    (line : NumericalBridge.UnitKummer p)
+    (path : ∀ (n : ℕ), NumericalBridge.Represented p (NumericalBridge.Depth.Ordinary.adapted (n + 1)))
+    (longer :
+      ∀ (n : ℕ) (w : Fin (n + 2) → ℂ),
+        PeriodFactor.Numbers.unitWord w →
+          PeriodFactor.Numbers.allowedEnds w →
+            Nonempty (NumericalBridge.SegmentMatrix p (n + 1) (PeriodFactor.Numbers.segmentValue 0 1 w))) :
+    NumericalBridge.FiniteSource p

@@ -1,0 +1,5 @@
+SelectedRows.lean:50:0: warning: Definition `family` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+SelectedRows.lean:70:17: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+'NumericalBridge.Selected.join' depends on axioms: [propext, Classical.choice, Quot.sound]

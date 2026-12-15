@@ -1,0 +1,12 @@
+def NumericalBridge.Question73 : Prop :=
+NumericalBridge.AtomicPeriods ∧ Irreducible PeriodFactor.Numbers.logTwo ∧ Irreducible PeriodFactor.Numbers.zetaThree
+def NumericalBridge.AtomicPeriods : Prop :=
+∀ (a : ↥PeriodFactor.Numbers.P), a ≠ 0 → ¬IsUnit a → ∃ l, l.prod = a ∧ ∀ b ∈ l, Irreducible b
+@NumericalBridge.answer_of_core_paths : ∀
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT},
+  NumericalBridge.Upstream.Core p → NumericalBridge.PathsIn p → NumericalBridge.Question73
+'NumericalBridge.answer_of_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.answer_of_finite_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.answer_of_core_paths' depends on axioms: [propext, Classical.choice, Quot.sound]

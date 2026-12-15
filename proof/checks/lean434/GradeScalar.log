@@ -1,0 +1,14 @@
+GradeScalar.lean:59:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GradeScalar.lean:59:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor.Numbers.grade_scalar (G : PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P)
+  (big : Bool) (ht : G.H PeriodFactor.Numbers.tau = (Polynomial.monomial 1) PeriodFactor.Numbers.tau)
+  (h :
+    ∀ (n : ℕ) (a : ↥PeriodFactor.Numbers.P),
+      ↑a ∈ PeriodFactor.Numbers.raw big n → G.H a = (Polynomial.monomial (n + 1)) a)
+  (s : ℕ) (a : ↥PeriodFactor.Numbers.P) (ha : ↑a ∈ PeriodFactor.Numbers.raw big s)
+  (T : ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P)
+  (hb : ↑(((G.part (s + 1)) (PeriodFactor.Moving.Grading.tangent T)) a) ∈ PeriodFactor.Numbers.baseAlg big) :
+  ∃ u,
+    ((G.part (s + 1)) (PeriodFactor.Moving.Grading.tangent T)) a =
+      (algebraMap PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P) u
+'PeriodFactor.Numbers.grade_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

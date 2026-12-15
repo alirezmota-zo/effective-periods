@@ -1,0 +1,2 @@
+CMReduction.lean:69:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'PeriodFactor.Numbers.CMPairs.Certificate.weights' depends on axioms: [propext, Classical.choice, Quot.sound]

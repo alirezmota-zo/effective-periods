@@ -1,0 +1,15 @@
+PeriodFactor.Numbers.CMPairs.remove_one (xs : List PeriodFactor.Numbers.CMPairs.Kind)
+  (h : ∀ (γ : PeriodFactor.Numbers.Galois.Γ), 1 ≤ PeriodFactor.Numbers.CMPairs.count xs γ) :
+  ∃ ys,
+    ∀ (γ : PeriodFactor.Numbers.Galois.Γ),
+      PeriodFactor.Numbers.CMPairs.count xs γ = 1 + PeriodFactor.Numbers.CMPairs.count ys γ
+PeriodFactor.Numbers.CMPairs.remove_common (a b : List PeriodFactor.Numbers.CMPairs.Kind)
+  (h :
+    ∀ (γ : PeriodFactor.Numbers.Galois.Γ),
+      PeriodFactor.Numbers.CMPairs.count b γ ≤ PeriodFactor.Numbers.CMPairs.count a γ) :
+  ∃ ys,
+    ∀ (γ : PeriodFactor.Numbers.Galois.Γ),
+      PeriodFactor.Numbers.CMPairs.count a γ =
+        PeriodFactor.Numbers.CMPairs.count b γ + PeriodFactor.Numbers.CMPairs.count ys γ
+'PeriodFactor.Numbers.CMPairs.remove_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMPairs.remove_common' depends on axioms: [propext, Classical.choice, Quot.sound]

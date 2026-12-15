@@ -1,0 +1,24 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
+@@ -150,6 +150,10 @@
+ 
+ end ClosedPt
+ 
++private lemma baseChange_eq {R A M N : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
++    [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] (e : M ≃ₗ[R] N) (x : A ⊗[R] M) :
++    e.toLinearMap.baseChange A x = e.baseChange R A M N x := rfl
++
+ lemma basin_reflects [Primitive.{0, 0}] (pp : PP) [pp.Model] (m : ℕ)
+     (b : Bound S (chart S d) m) :
+     (basin K D m).Reflects pp b := by
+@@ -162,6 +166,9 @@
+   rw [basin_period]
+   have w := a n
+   rw [q.evaluate D g] at w
+-  exact w.symm
++  rw [Lens.period_apply]
++  refine w.symm.trans ?_
++  apply congrArg (PM.period p (.fine m) n ((baseO p).reindex q.fiber) S.markCell S.r)
++  exact baseChange_eq (S.markCell.mapETZX q.fiber (SFT.forget _) p S.r) t
+ 
+ end OAI.NumberTheory.Transcendence.Deep.Rel

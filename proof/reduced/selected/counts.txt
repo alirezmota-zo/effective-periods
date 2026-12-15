@@ -1,0 +1,20 @@
+13 roots, 299 of 595 assemblies, 10 of 16 bundles
+265 step providers, 211 direct imports
+Original assembly closure: 4324 OAI modules, 1034832 lines, 1212 direct Mathlib dependencies
+Selected assembly closure: 3033 OAI modules, 731635 lines, 1019 direct Mathlib dependencies
+GeometryFromTheorems alone: 568 OAI modules, 152836 lines, 293 direct Mathlib dependencies
+Combined original: 4340 OAI modules, 1038167 lines, 1214 direct Mathlib dependencies
+Combined selected: 3061 OAI modules, 738830 lines, 1022 direct Mathlib dependencies
+MumfordTate.ArchTheorem.assembled: 265 assemblies, 2674 OAI modules
+KZ.CellCapture.assembled: 29 assemblies, 830 OAI modules
+Geo.LogComparison.assembled: 7 assemblies, 429 OAI modules
+Exponential.Siegel.RealizeType.assembled: 1 assemblies, 11 OAI modules
+Exponential.Siegel.CMArithmetic.assembled: 15 assemblies, 264 OAI modules
+Theta.Algebraize.assembled: 8 assemblies, 195 OAI modules
+RealizationTheory.assembled: 13 assemblies, 312 OAI modules
+MotiveMatch.assembled: 46 assemblies, 1055 OAI modules
+MumfordTate.ArchTheory.assembled: 33 assemblies, 871 OAI modules
+KZ.CellReverse.assembled: 30 assemblies, 839 OAI modules
+Curves.FreeLine.assembled: 1 assemblies, 45 OAI modules
+MixedTate.MTGeo.assembled: 34 assemblies, 1052 OAI modules
+MixedTate.MTPaths.assembled: 44 assemblies, 1164 OAI modules

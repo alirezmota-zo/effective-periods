@@ -1,0 +1,11 @@
+--- a/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean
++++ b/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean
+@@ -473,7 +473,7 @@
+       ((g.leray (f.Rpush A)).comp (f.leray A)).comp ((g.comp f).Rcounit A).global =
+         ((f.composeR g A).rg.comp ((g.comp f).leray A)).comp
+           ((g.comp f).Rcounit A).global := by
+-    rw [Cx.Hom.comp_assoc, e, Cx.Hom.comp_assoc, leray_comp_global]
++    rw [Cx.Hom.comp_assoc, e, Cx.Hom.comp_assoc, leray_comp_global, ← Cx.Hom.comp_assoc]
+     exact g.leray_Radjoint (f.mid g A.god) rfl
+   refine Cx.Hom.ext fun i x => ?_
+   obtain ⟨y,rfl⟩ := ((g.comp f).pushGlobalCx_bijective A.god i).2 x

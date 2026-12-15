@@ -1,0 +1,3 @@
+NamedLogs.lean:20:8: warning: `isAlgebraic_nat` has been deprecated: Use `isAlgebraic_natCast` instead
+NamedLogs.lean:48:6: warning: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+'NumericalBridge.FiniteSource.primeLogs' depends on axioms: [propext, Classical.choice, Quot.sound]

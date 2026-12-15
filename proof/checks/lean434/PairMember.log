@@ -1,0 +1,10 @@
+NumericalBridge.pair_member.{u_1} {I : Type u_1} {ι : Type} [DecidableEq ι] [Fintype ι]
+  (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I ι)
+  (Y : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I (Fin 2))
+  {t y : ↥PeriodFactor.Numbers.P} (hY : ↑Y.P⁻¹ = !![↑t, 0; ↑y, 1]) (h : (X.sum Y).Generic)
+  (eff : ∀ (l : ι × ι), PeriodFactor.FiniteMotion.flat (↑X.P⁻¹) l ∈ PeriodFactor.Numbers.P) :
+  ∃ T,
+    T.RealGroup ∧
+      Algebra.adjoin PeriodFactor.Numbers.k (Set.range (PeriodFactor.FiniteMotion.flat ↑X.P⁻¹)) ≤
+        Algebra.adjoin PeriodFactor.Numbers.k (Set.range (PeriodFactor.FiniteMotion.flat T.B))
+'NumericalBridge.pair_member' depends on axioms: [propext, Classical.choice, Quot.sound]

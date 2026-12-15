@@ -1,0 +1,69 @@
+NumericalBridge.sign_move (d : ℕ) (hd : Odd (d + 1)) (z : ℂ) :
+  have X :=
+    OAI.NumberTheory.Transcendence.Groups.RSys.dual (OAI.NumberTheory.Transcendence.MixedTate.TMatrix.step d z).toSys;
+  (↑(X.T (-1, 1)) * ↑X.P⁻¹) 1 0 = -z
+NumericalBridge.FrameFamily.step_prime
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (F : NumericalBridge.FrameFamily p) {d : ℕ} {y : ↥PeriodFactor.Numbers.P} (hd : Odd (d + 1)) (nz : ↑y ≠ 0)
+  (hy : (starRingEnd ℂ) ↑y = ↑y) (h : p (OAI.NumberTheory.Transcendence.MixedTate.TMatrix.step d ↑y).toSys) : Prime y
+NumericalBridge.FrameFamily.length_path
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (F : NumericalBridge.FrameFamily p) (H : NumericalBridge.PolylogSteps p) (W : PeriodFactor.Numbers.TateWeights) :
+  PeriodFactor.Numbers.TwentyTwo
+structure NumericalBridge.Cells.{u_1} (I : Type u_1) : Type (max 1 u_1)
+number of parameters: 1
+fields:
+  NumericalBridge.Cells.frames : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I
+  NumericalBridge.Cells.reverse : ∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+      (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+      self.frames X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ NumericalBridge.AlgebraKZ
+  NumericalBridge.Cells.capture : ∀ (A : Subalgebra PeriodFactor.Numbers.k ℂ),
+      (∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+          (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+          self.frames X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ A) →
+        NumericalBridge.AlgebraKZ ≤ A
+  NumericalBridge.Cells.generic : ∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+      (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+      self.frames.Generate X → X.Generic
+constructor:
+  NumericalBridge.Cells.mk.{u_1} {I : Type u_1}
+    (frames : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I)
+    (reverse :
+      ∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+        (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+        frames X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ NumericalBridge.AlgebraKZ)
+    (capture :
+      ∀ (A : Subalgebra PeriodFactor.Numbers.k ℂ),
+        (∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+            (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+            frames X → ∀ (i j : n), ↑X.P⁻¹ i j ∈ A) →
+          NumericalBridge.AlgebraKZ ≤ A)
+    (generic :
+      ∀ ⦃n : Type⦄ [inst : DecidableEq n] [inst_1 : Fintype n]
+        (X : OAI.NumberTheory.Transcendence.Groups.RSys OAI.NumberTheory.Transcendence.qbar I n),
+        frames.Generate X → X.Generic) :
+    NumericalBridge.Cells I
+def NumericalBridge.PolylogSteps : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+    OAI.NumberTheory.Transcendence.Groups.HT →
+  Prop :=
+fun p =>
+  ∀ (d : ℕ),
+    0 < d →
+      ∃ z,
+        HasSum (fun j => ↑1 ^ j / ↑j ^ (d + 1)) z ∧ p (OAI.NumberTheory.Transcendence.MixedTate.TMatrix.step d z).toSys
+NumericalBridge.Cells.primes (D : NumericalBridge.Cells OAI.NumberTheory.Transcendence.Groups.HT)
+  (K :
+    ∀ z ∈ OAI.NumberTheory.Transcendence.logSpace,
+      D.frames.Generate (OAI.NumberTheory.Transcendence.MixedTate.kummer z))
+  (H : NumericalBridge.PolylogSteps D.frames.Generate) :
+  Prime PeriodFactor.Numbers.logTwo ∧
+    Prime PeriodFactor.Numbers.zetaThree ∧
+      Prime PeriodFactor.Numbers.zetaFive ∧
+        (∀ (n : ℕ), Prime (NumericalBridge.oddValue n)) ∧
+          ∀ (x : ℝ) (hx : IsAlgebraic ℚ x) (hp : 0 < x), x ≠ 1 → Prime ⟨↑(Real.log x), ⋯⟩
+'NumericalBridge.Cells.primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FrameFamily.length_path' depends on axioms: [propext, Classical.choice, Quot.sound]

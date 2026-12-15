@@ -1,0 +1,4 @@
+DescentMatrix.lean:90:30: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+'NumericalBridge.TriangularDescent.first_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.TriangularDescent.Correction.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.TriangularDescent.descend_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]

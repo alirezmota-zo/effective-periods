@@ -1,0 +1,5 @@
+@NumericalBridge.bounded_from_comparison : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.KZ.CellReverse]
+  [OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed] [OAI.NumberTheory.Transcendence.Geo.LogComparison],
+  PeriodFactor.Numbers.BoundedPeriods
+'NumericalBridge.bounded_from_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

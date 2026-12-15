@@ -1,0 +1,3 @@
+'NumericalBridge.Graded.exists_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Graded.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Graded.stage' depends on axioms: [propext, Classical.choice, Quot.sound]

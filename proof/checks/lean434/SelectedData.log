@@ -1,0 +1,12 @@
+SelectedData.lean:8:26: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.NumericalBridge.Frame` because this `open` occurs inside `namespace NumericalBridge`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.NumericalBridge.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+SelectedData.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'NumericalBridge.Selected.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]

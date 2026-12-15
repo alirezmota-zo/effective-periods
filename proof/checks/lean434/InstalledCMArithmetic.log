@@ -1,0 +1,3 @@
+'OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic.periodProof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

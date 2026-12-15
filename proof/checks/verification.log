@@ -1,0 +1,15 @@
+paths 484 161 20 paper_of_paths
+core 486 162 21 paper_of_core_paths
+goel 487 162 21 answer_of_core_paths
+exact 489 162 21 conclusions_of_core_paths
+bounds 453 168 27 bounded_from_comparison
+signatures 489 169 28 paper_from_theorems
+eleven 492 171 30 paper_from_eleven
+ten 494 179 38 paper_from_ten
+nine 496 188 47 paper_from_nine
+eight 498 193 52 paper_from_eight
+seven 503 200 59 paper_from_seven
+selected 497 381 240 conclusions
+total unique modules 511
+ALL LISTED OBJECTS CURRENT; LOGS CLEAR OF ERRORS AND PLACEHOLDERS
+Replayed 511 Pending 0

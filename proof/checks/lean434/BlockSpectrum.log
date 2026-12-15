@@ -1,0 +1,2 @@
+'PeriodFactor.Numbers.Blocks.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.Blocks.polarized' depends on axioms: [propext, Classical.choice, Quot.sound]

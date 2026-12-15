@@ -1,0 +1,8 @@
+@NumericalBridge.hasFiniteSource_of_paths : ∀ [OAI.NumberTheory.Transcendence.Curves.FreeLine]
+  {p q :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT},
+  NumericalBridge.Upstream.Core p → q ≤ p → NumericalBridge.PathsIn q → NumericalBridge.HasFiniteSource
+'NumericalBridge.lines_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.finiteSource_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.hasFiniteSource_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]

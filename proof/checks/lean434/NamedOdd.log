@@ -1,0 +1,11 @@
+NamedOdd.lean:52:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedOdd.lean:98:42: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedOdd.lean:119:60: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedOdd.lean:131:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+NamedOdd.lean:178:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedOdd.lean:178:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedOdd.lean:182:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'NumericalBridge.FiniteSource.zeta_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddRawSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddFrame' depends on axioms: [propext, Classical.choice, Quot.sound]

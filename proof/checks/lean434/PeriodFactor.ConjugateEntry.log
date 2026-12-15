@@ -1,0 +1,5 @@
+PeriodFactor/ConjugateEntry.lean:88:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ConjugateEntry.lean:91:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ConjugateEntry.lean:92:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/ConjugateEntry.lean:105:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/ConjugateEntry.lean:131:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

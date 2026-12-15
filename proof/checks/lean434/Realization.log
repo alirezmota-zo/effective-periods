@@ -1,0 +1,2 @@
+NumericalBridge.target_of_realization : NumericalBridge.HasRealization → PeriodFactor.Numbers.Target
+'NumericalBridge.target_of_realization' depends on axioms: [propext, Classical.choice, Quot.sound]

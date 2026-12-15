@@ -1,0 +1,2 @@
+'NumericalBridge.Depth.Ordinary.signed_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.finite_raw' depends on axioms: [propext, Classical.choice, Quot.sound]

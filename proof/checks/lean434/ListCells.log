@@ -1,0 +1,9 @@
+ListCells.lean:6:26: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.NumericalBridge.Frame` because this `open` occurs inside `namespace NumericalBridge`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.NumericalBridge.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+ListCells.lean:203:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ListCells.lean:206:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ListCells.lean:223:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ListCells.lean:225:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'NumericalBridge.ListCells.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Listed.align' depends on axioms: [propext, Classical.choice, Quot.sound]

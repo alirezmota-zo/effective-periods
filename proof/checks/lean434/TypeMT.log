@@ -1,0 +1,4 @@
+'PeriodFactor.Numbers.CMGeometry.dR_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.descends_of_mt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.mt_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.CMGeometry.comparisons_mt' depends on axioms: [propext, Classical.choice, Quot.sound]

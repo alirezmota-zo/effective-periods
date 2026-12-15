@@ -1,0 +1,5 @@
+NumericalBridge.Graded.sums {p : RSys.Pred qbar HT} (cl : p.TensorClosed) {J : Type} [Fintype J] [DecidableEq J]
+  (ι : J → Type) [(j : J) → Fintype (ι j)] [(j : J) → DecidableEq (ι j)] (w : (j : J) → ι j → ℕ)
+  (N : (j : J) → Matrix (ι j) (ι j) ℂ) (h : (j : J) → Graded p (w j) (MixedOrbit.D (w j) * N j)) :
+  Nonempty (Graded p (fun i => w i.fst i.snd) ((MixedOrbit.D fun i => w i.fst i.snd) * blockDiagonal' N))
+'NumericalBridge.Graded.sums' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+@NumericalBridge.source_from_seven : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.MotiveMatch]
+  [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory] [OAI.NumberTheory.Transcendence.KZ.CellReverse],
+  OAI.NumberTheory.Transcendence.MixedTate.MTGeo →
+    OAI.NumberTheory.Transcendence.MixedTate.MTPaths → NumericalBridge.HasFiniteSource
+'NumericalBridge.source_from_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.paper_from_seven : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.MotiveMatch]
+  [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory] [OAI.NumberTheory.Transcendence.KZ.CellReverse],
+  OAI.NumberTheory.Transcendence.MixedTate.MTGeo →
+    OAI.NumberTheory.Transcendence.MixedTate.MTPaths → NumericalBridge.Paper
+'NumericalBridge.paper_from_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.question73_from_seven : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.MotiveMatch]
+  [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory] [OAI.NumberTheory.Transcendence.KZ.CellReverse],
+  OAI.NumberTheory.Transcendence.MixedTate.MTGeo →
+    OAI.NumberTheory.Transcendence.MixedTate.MTPaths → NumericalBridge.Question73
+'NumericalBridge.question73_from_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.bounded_from_four : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.KZ.CellReverse]
+  [OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed], PeriodFactor.Numbers.BoundedPeriods
+'NumericalBridge.bounded_from_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NumericalBridge.atomic_from_four : ∀ [OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem]
+  [OAI.NumberTheory.Transcendence.KZ.CellCapture] [OAI.NumberTheory.Transcendence.KZ.CellReverse]
+  [OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed], NumericalBridge.AtomicPeriods
+'NumericalBridge.atomic_from_four' depends on axioms: [propext, Classical.choice, Quot.sound]

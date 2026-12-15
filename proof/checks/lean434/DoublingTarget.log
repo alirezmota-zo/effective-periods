@@ -1,0 +1,17 @@
+PeriodFactor.Numbers.DoublingData.resolves {I : Type}
+  {F : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] ↥PeriodFactor.Numbers.P} {base : I}
+  (D : PeriodFactor.Numbers.DoublingData F base) :
+  ∃ T,
+    (∀ (i : I) (a : ↥PeriodFactor.Numbers.P), Polynomial.eval 2 ((T i).H a) = (F i) a) ∧
+      Nonempty PeriodFactor.Numbers.TateWeights ∧
+        (PeriodFactor.Numbers.MatrixPaths (T base) fun i => (T i).H) ∧
+          PeriodFactor.Numbers.ThreeResponses (T base) fun i => (T i).H
+PeriodFactor.Numbers.target_of_local_substitutions {I : Type} {S : Set ↥PeriodFactor.Numbers.P}
+  (hg : Algebra.adjoin PeriodFactor.Numbers.k S = ⊤) (base : I) (y : I → ↑S → ↥PeriodFactor.Numbers.P)
+  (h : ∀ (i : I) (s : Finset ↑S), ∃ D, ∃ (mem : ∀ (j : ↥s), ↑↑j ∈ D), ∃ f, ∀ (j : ↥s), f ⟨↑↑j, ⋯⟩ = y i ↑j)
+  (tests :
+    ∀ (F : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] ↥PeriodFactor.Numbers.P),
+      (∀ (i : I) (j : ↑S), (F i) ↑j = y i j) → Nonempty (PeriodFactor.Numbers.DoublingData F base)) :
+  PeriodFactor.Numbers.Target
+'PeriodFactor.Numbers.DoublingData.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.target_of_local_substitutions' depends on axioms: [propext, Classical.choice, Quot.sound]

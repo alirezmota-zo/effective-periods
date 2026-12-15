@@ -1,0 +1,5 @@
+PeriodFactor.Numbers.Selection.coordinates {r : ℕ → Set ℂ}
+  (D : PeriodFactor.Numbers.Selection {↑PeriodFactor.Numbers.tau} r) (h : ∀ (n : ℕ), r n ⊆ ↑PeriodFactor.Numbers.P)
+  (s : ℕ) {v : ℂ} (hv : v ∈ Submodule.span PeriodFactor.Numbers.k (r s)) :
+  ∃! c, v - ∑ j ∈ c.support, c j • ↑(D.picks h ↑j) ∈ PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} r s
+'PeriodFactor.Numbers.Selection.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

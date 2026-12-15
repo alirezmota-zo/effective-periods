@@ -1,0 +1,3 @@
+PeriodFactor/Graded.lean:116:59: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/Graded.lean:123:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/Graded.lean:129:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead

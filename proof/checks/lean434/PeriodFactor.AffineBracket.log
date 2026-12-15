@@ -1,0 +1,4 @@
+PeriodFactor/AffineBracket.lean:117:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/AffineBracket.lean:117:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodFactor/AffineBracket.lean:118:68: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/AffineBracket.lean:119:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

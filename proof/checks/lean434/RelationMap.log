@@ -1,0 +1,9 @@
+PeriodFactor.RelationMap.of_witnesses.{u_1, u_2, u_3} {k : Type u_1} {A : Type u_2} {B : Type u_3} [Field k]
+  [CommRing A] [Algebra k A] [CommRing B] [Algebra k B] {S : Set A} {y : ↑S → B}
+  (H : ∀ (s : Finset ↑S), ∃ D, ∃ (mem : ∀ (i : ↥s), ↑↑i ∈ D), ∃ f, ∀ (i : ↥s), f ⟨↑↑i, ⋯⟩ = y ↑i) :
+  PeriodFactor.RelationMap.Compatible k y
+PeriodFactor.RelationMap.existsUnique.{u_1, u_2, u_3} {k : Type u_1} {A : Type u_2} {B : Type u_3} [Field k]
+  [CommRing A] [Algebra k A] [CommRing B] [Algebra k B] {S : Set A} {y : ↑S → B} (hg : Algebra.adjoin k S = ⊤)
+  (h : PeriodFactor.RelationMap.Compatible k y) : ∃! F, ∀ (i : ↑S), F ↑i = y i
+'PeriodFactor.RelationMap.of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.RelationMap.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

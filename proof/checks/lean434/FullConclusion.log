@@ -1,0 +1,43 @@
+NumericalBridge.numerical_target : PeriodFactor.Numbers.Target
+'NumericalBridge.numerical_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PeriodFactor.Numbers.Target : Prop :=
+∃ σ σ' S y y',
+  S.ok = PeriodFactor.Numbers.Galois.ok ∧
+    S.c = PeriodFactor.Numbers.Galois.c ∧
+      PeriodFactor.Numbers.NumericalLaw PeriodFactor.Numbers.zetaLog S y ∧
+        PeriodFactor.Numbers.NumericalLaw PeriodFactor.Numbers.iterated S y' ∧
+          (∀ (a : ↥PeriodFactor.Numbers.P) (m : ℕ), a ∣ PeriodFactor.Numbers.tau ^ m → ¬Prime a) ∧
+            (∀ (a : ↥PeriodFactor.Numbers.P),
+                a ∣ PeriodFactor.Numbers.tau →
+                  ¬IsUnit a →
+                    ¬Associated a PeriodFactor.Numbers.tau →
+                      Irreducible a ∧
+                        ¬Prime a ∧
+                          ∃! n,
+                            PeriodFactor.Numbers.Galois.ok n ∧
+                              PeriodFactor.CM.Weight PeriodFactor.Numbers.Galois.c 1 n ∧ Associated a (S.μ n)) ∧
+              Prime PeriodFactor.Numbers.zetaThree ∧
+                Prime PeriodFactor.Numbers.zeta35 ∧ Prime PeriodFactor.Numbers.logTwo ∧ PeriodFactor.Numbers.TwentyTwo
+def PeriodFactor.Numbers.P : Subalgebra PeriodFactor.Numbers.k ℂ :=
+Algebra.adjoin PeriodFactor.Numbers.k PeriodFactor.Numbers.generators
+def PeriodFactor.Numbers.generators : Set ℂ :=
+{z |
+  ∃ n s p q,
+    PeriodFactor.Numbers.Semi n s ∧
+      (∀ x ∈ s, (MvPolynomial.aeval x) q ≠ 0) ∧
+        MeasureTheory.IntegrableOn (fun x => (MvPolynomial.aeval x) p / (MvPolynomial.aeval x) q) s
+            MeasureTheory.volume ∧
+          z = ↑(∫ (x : Fin n → ℝ) in s, (MvPolynomial.aeval x) p / (MvPolynomial.aeval x) q)}
+def PeriodFactor.Numbers.TwentyTwo : Prop :=
+(∃ qs,
+    qs.prod = PeriodFactor.Numbers.tau ^ 10 * PeriodFactor.Numbers.zetaThree ^ 2 ∧
+      (∀ q ∈ qs, Irreducible q) ∧ qs.length = 22) ∧
+  ∀ (qs : List ↥PeriodFactor.Numbers.P),
+    Associated qs.prod (PeriodFactor.Numbers.tau ^ 10 * PeriodFactor.Numbers.zetaThree ^ 2) →
+      (∀ q ∈ qs, Irreducible q) →
+        qs.length = 22 ∧
+          ∃ xs ys,
+            qs.Perm (xs ++ ys) ∧
+              List.Forall₂ Associated [PeriodFactor.Numbers.zetaThree, PeriodFactor.Numbers.zetaThree] xs ∧
+                Associated ys.prod (PeriodFactor.Numbers.tau ^ 10) ∧
+                  ys.length = 20 ∧ ∀ y ∈ ys, Irreducible y ∧ y ∣ PeriodFactor.Numbers.tau ^ 10

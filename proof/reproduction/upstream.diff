@@ -1,0 +1,214 @@
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
+index ad9a03545211e50da745b8e44899c9c3b45bda91..e8fa8996e5d6769d70d98f55c5ab27d2bed89c75 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
+@@ -100,9 +100,20 @@
+ 
+ variable (p)
+ 
++private lemma shiftSquare {R : Type*} [CommRing R]
++    {A B C D : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [AddCommGroup D]
++    [Module R A] [Module R B]
++    (q : B →+ D) (s : A →ₗ[R] B) (t : C ≃+ D) (r : A →+ C)
++    (h : ∀ x, t (r x) = q (s x)) (x : A) :
++    q (s.toAddMonoidHom x) = t.toAddMonoidHom (r x) := (h x).symm
++
+ lemma batch_morph (n : ℕ) :
+     Morph (periodsZOps p) (vAct p n).ops (batch p n) where
+-  shift h x := (PM.shift_period p (fine _) n (baseO p) h x).symm
++  shift {L X s j i} h x :=
++    shiftSquare (batch p n L X j)
++      ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange _)
++      (X.HShift ((Vc p n).rg L) h) (batch p n L (X.shift s) i)
++      (PM.shift_period p (fine L) n (baseO p) (W := X) h) x
+   cross h x y := PM.period_tensorPair p (fine _) n (baseO p) h x y
+   res {L K X Y i} h g f x := by
+     change PC p L ⊗[ℤ_[p]] Y.ETZ p i at x
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
+index 7fc1e05616ffe6b4aaabe08abadef8504a1201aa..1c4e6f41edfb2b8ecd873dcd8dbdafd4597bc845 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
+@@ -70,13 +70,25 @@
+     ((X.shiftETX (SFT.forget _) p h).toLinearMap.baseChange _).toAddMonoidHom
+   cross h := Et.toBiAdd (tensorPair _ (Cell.crossET p h))
+ 
++private lemma shiftSquare {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
++    {A B C D : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [AddCommGroup D]
++    [Module R A] [Module R B] [Module R C] [Module R D]
++    [Module S A] [Module S B] [Module T C] [Module T D]
++    (q : B →ₗ[R] D) (s : A →ₗ[S] B) (t : C →ₗ[T] D) (r : A →ₗ[R] C)
++    (h : ∀ x, q (s x) = t (r x)) (x : A) :
++    q.toAddMonoidHom (s.toAddMonoidHom x) =
++      t.toAddMonoidHom (r.toAddMonoidHom x) := h x
++
+ lemma pay_morph : Morph (periodsZOps p) (periodsOps p)
+     (fun L _ _ => (pay L).toAddMonoidHom) where
+   res h g f x := by
+     change pay _ (tensorCoeff (pushPC h _ g) _) = _
+     rw [pushPC, tensorCoeff_comp, pay_lower]
+     exact congrArg (tensorCoeff (BT.lower h)) (pay_along g f x)
+-  shift h x := pay_shift h x
++  shift {L X s j i} h x :=
++    shiftSquare (pay L) ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange _)
++      ((X.shiftETX (SFT.forget _) p h).toLinearMap.baseChange _) (pay L)
++      (pay_shift (p := p) (L := L) (X := X) h) x
+   cross h x y := pay_cross h x y
+ 
+ lemma periods_bijective (L X i) (n : ℕ) :
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean b/lean/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean
+index 49ad38ebda651492c0fc4ab43a1e72d9b22b5380..5530733e605d9ba286cfe8d05040d041e40a982e 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Artin/Cross.lean
+@@ -141,7 +141,7 @@
+ lemma BETIsoZ_δB (f : X ⟶ Z) (e : i+1=j) (x) :
+     (cone f).BETIsoZ s p j (δB s ℤ_[p] f e x) =
+       δETZX (SFT.forget _) p f e (X.BETIsoZ s p i x) :=
+-  (BETOp_delta s p f e).isoZ x
++  BETOp.isoZ (X := cone f) (BETOp_delta s p f e) x
+ 
+ variable (X) {i} in
+ lemma BETIsoZ_shiftB {d} (e : d+j=i) (x) :
+@@ -164,7 +164,7 @@
+ lemma BETIso_δB (f : X ⟶ Z) (e : i+1=j) (x) :
+     (cone f).BETIso s p j (δB s ℚ_[p] f e x) =
+       δETX (SFT.forget _) p f e (X.BETIso s p i x) :=
+-  (BETOp_delta s p f e).iso x
++  BETOp.iso (X := cone f) (BETOp_delta s p f e) x
+ 
+ variable (X) {i} in
+ lemma BETIso_shiftB {d} (e : d+j=i) (x) :
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean b/lean/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean
+index faa58beba93acc0a7aecfaf44a9a16126035fc4b..ebc405037bf11873e98ad24d2985915c2957e066 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Lisse/CellMatrices.lean
+@@ -418,6 +418,7 @@
+ 
+ variable {I : Type} [Fintype I] [DecidableEq I] (P : Frame S I)
+ 
++set_option maxHeartbeats 1600000 in
+ def transport : BaseTransport S I (kit S.base) where
+   rhoC := P.rho
+   basis {y} p _ := P.basis p (leg S y)
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean b/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
+index e9036f64f3e5ae2470e6228afc51501ed006c6bd..387f8bdec81f6d35288035bf5711a352d591c9e9 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
+@@ -150,6 +150,10 @@
+ 
+ end ClosedPt
+ 
++private lemma baseChange_eq {R A M N : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
++    [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] (e : M ≃ₗ[R] N) (x : A ⊗[R] M) :
++    e.toLinearMap.baseChange A x = e.baseChange R A M N x := rfl
++
+ lemma basin_reflects [Primitive.{0, 0}] (pp : PP) [pp.Model] (m : ℕ)
+     (b : Bound S (chart S d) m) :
+     (basin K D m).Reflects pp b := by
+@@ -162,6 +166,9 @@
+   rw [basin_period]
+   have w := a n
+   rw [q.evaluate D g] at w
+-  exact w.symm
++  rw [Lens.period_apply]
++  refine w.symm.trans ?_
++  apply congrArg (PM.period p (.fine m) n ((baseO p).reindex q.fiber) S.markCell S.r)
++  exact baseChange_eq (S.markCell.mapETZX q.fiber (SFT.forget _) p S.r) t
+ 
+ end OAI.NumberTheory.Transcendence.Deep.Rel
+diff --git a/lean/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean b/lean/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean
+index f220731eabcf5d53a609ebf15d05a7aa1e743d5a..904686d685fd92859f93bcbde81ea47f6d73c648 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/TraySh/SchemeUProof.lean
+@@ -294,12 +294,32 @@
+     LocallyOfFiniteType (π (vertex M i)) := by
+   rw [π_vertex]; infer_instance
+ 
++attribute [local instance] PLRingSh.Chart.uScalar
++
++private lemma componentFin {S : Sites J} {P : PLRingCoeffs S}
++    (a : PLRingCoeffs.Chart (Prelog.units A).bundle P) (m : ℕ) (i : J)
++    (H : ((a.app i).u m).cdga.cx.Rsections.IsHFinite A) :
++    letI := (a.valid_basic.base m).scal.scalar
++    ((a.UB m).cdga.cx.Rsections.obj (Opposite.op i)).IsHFinite A := H
++
++private lemma componentUB {S T : Sites J} {P : PLRingCoeffs S} {Q : PLRingCoeffs T}
++    (a : PLRingCoeffs.Chart (Prelog.units A).bundle P)
++    (b : PLRingCoeffs.Chart (Prelog.units B).bundle Q)
++    {f : T.Map S} (σ : A →+* B) (p : PLRingCoeffs.Map f P Q)
++    (h : a.post p = b.pre (Prelog.unitsMap σ).bundle) (m : ℕ) (i : J)
++    (H : ((a.app i).uMap (b.app i) m σ (p.app i)
++      (PLRingCoeffs.Chart.congr_app h i)).cdga.cx.rg.HBC σ) :
++    letI := (a.valid_basic.base m).scal.scalar
++    letI := (b.valid_basic.base m).scal.scalar
++    ((a.UBmap b (le_refl (m : ℕ∞)) σ p h).cdga.cx.rg.app (Opposite.op i)).HBC σ := H
++
+ public theorem Facts.assemblyStep
+     [Tray.U.GrFinite.{0, 0, 0}] [Tray.U.GrLocality.{0, 0, 0, 0, 0}] [QC.CohFinite.{0}] :
+     Facts where
+   finite M hp m W n := by
+     refine (Cell.isHFinite_coh (u M m).cdga.cx.Rsections W (fun j => ?_)).finite n
+     have : IsProjective (π (vertex M (W.X j))) := by rw [π_vertex]; exact hp _
++    refine componentFin (chart M) m (W.X j) ?_
+     exact PLRingSh.Chart.finite (vertex M (W.X j)) m
+   baseChange {A B} _ _ _ {σ} S hl {J} _ {M N} a m W n := by
+     have l : Pin.Loc σ := ⟨S, hl⟩
+@@ -307,6 +327,7 @@
+     let i := W.X j
+     have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (M.obj i).π
+     have := quasiSeparatedSpace_of_quasiSeparated (M.obj i).π
++    refine componentUB (chart M) (chart N) σ _ (overCart a).pl m i ?_
+     exact loc (vertex M i) (vertex N i) l
+       ((toLog (M := M) (X := fam N) a.toNat).app i)
+       (by rw [π_vertex, π_vertex]; exact (a.app i).pb)
+diff --git a/lean/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean b/lean/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean
+index 9e03262b6a673fb85d3daddbab060e057a24f04b..66cc2df5289b4a0a6eabf67d119c66b29ea423bf 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Geo/Log/Space.lean
+@@ -244,10 +244,9 @@
+ variable (P : Theory)
+ 
+ -- Non-projection aliases.
+-@[implicit_reducible]
+-def obj (A : DiffSpace) : Cx := P.obj' A
++abbrev obj (A : DiffSpace) : Cx := P.obj' A
+ 
+-def map (f : A ⟶ B) : P.obj B ⟶ₖ P.obj A := P.map' f
++abbrev map (f : A ⟶ B) : P.obj B ⟶ₖ P.obj A := P.map' f
+ 
+ @[simp] lemma map_id : P.map (𝟙 A) = .id _ := P.id' _
+ 
+diff --git a/lean/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean b/lean/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean
+index 5826bf27506bf86e05cb85469f3ff7e3a85e9fc6..3c623be49be5885ea2c0f22718d118fec66e4301 100644
+--- a/lean/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Geo/Topos/Rpush.lean
+@@ -473,7 +473,7 @@
+       ((g.leray (f.Rpush A)).comp (f.leray A)).comp ((g.comp f).Rcounit A).global =
+         ((f.composeR g A).rg.comp ((g.comp f).leray A)).comp
+           ((g.comp f).Rcounit A).global := by
+-    rw [Cx.Hom.comp_assoc, e, Cx.Hom.comp_assoc, leray_comp_global]
++    rw [Cx.Hom.comp_assoc, e, Cx.Hom.comp_assoc, leray_comp_global, ← Cx.Hom.comp_assoc]
+     exact g.leray_Radjoint (f.mid g A.god) rfl
+   refine Cx.Hom.ext fun i x => ?_
+   obtain ⟨y,rfl⟩ := ((g.comp f).pushGlobalCx_bijective A.god i).2 x
+diff --git a/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean b/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
+index 57246ca37d8f9f4eddc999bbe6046dbf2538e4aa..b91169de46d43fd6674587e4f7eb98260f6f8b46 100644
+--- a/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
++++ b/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
+@@ -128,7 +128,7 @@
+     eventually_isUnit hN] with p h₁ h₂ hp
+   let g : R →+* ℤ_[p.val] := IsLocalization.Away.lift N (show IsUnit ((Int.castRingHom _) N) from hp)
+   let D := C.baseChange g
+-  let b := C.cart g
++  let b : D.Cart g C := C.cart g
+   obtain ⟨ua,e',he⟩ := h₁ g D b D.aff b.aff
+   obtain ⟨ui,_⟩ := h₂ g D b D.inv b.inv
+   let u := (algebraMap ℚ ℚ_[p.val]).comp f
+@@ -136,7 +136,7 @@
+   have ub : (algebraMap ℤ_[p.val] ℚ_[p.val]).comp g = u :=
+     IsLocalization.ringHom_ext (.powers N) (Subsingleton.elim _ _)
+   refine exists_modelℓ e p (b.beacon b₀) ua ui e'
+-    (c.factor a _ rfl) (c.factor b _ ub) ?_ (fun j => agrees a b c rfl ub (he j))
++    (c.factor a _ rfl) (c.factor b _ ub) ?_ (fun j => agrees (J := Cube (Fin S.n)) (W := Cube.baseCell (Fin S.n)) a b c rfl ub (he j))
+   rw [← ha, NcfLine.Cart.beacon_factor, NcfLine.Cart.beacon_factor]
+ 
+ end MarkerSpread

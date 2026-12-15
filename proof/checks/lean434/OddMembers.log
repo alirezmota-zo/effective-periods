@@ -1,0 +1,5 @@
+NumericalBridge.FrameFamily.all_odd.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (steps : NumericalBridge.PathSteps p)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent) (n : ℕ) : Prime (NumericalBridge.oddValue n)
+'NumericalBridge.FrameFamily.all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

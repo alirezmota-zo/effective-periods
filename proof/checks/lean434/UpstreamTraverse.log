@@ -1,0 +1,5 @@
+'NumericalBridge.Segment.change_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.change_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.start_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.visit_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.path_betti' depends on axioms: [propext, Classical.choice, Quot.sound]

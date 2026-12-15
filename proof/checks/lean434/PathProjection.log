@@ -1,0 +1,55 @@
+PathProjection.lean:43:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NumericalBridge.Depth.exact_double :
+  ↑(OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv [3, 5]) = ↑PeriodFactor.Numbers.zeta35
+NumericalBridge.Depth.quotient {n : Type} [DecidableEq n] [Fintype n]
+  {p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT}
+  (F : NumericalBridge.FrameFamily p) (Y : OAI.NumberTheory.Transcendence.MixedTate.TMatrix n) (hY : p Y.toSys)
+  (M : Matrix (Fin 3) n ℂ) (hd : OAI.NumberTheory.Transcendence.ShiftHomog NumericalBridge.Depth.weights Y.deg 0 M)
+  (hs : Function.Surjective M.mulVec) (hc : ∀ (j : n), M.mulVec ((↑Y.P).col j) ∈ NumericalBridge.Depth.plane) :
+  p NumericalBridge.Depth.triangle.toSys
+structure NumericalBridge.Depth.PathData
+  (p :
+    OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+      OAI.NumberTheory.Transcendence.Groups.HT) :
+  Type 1
+number of parameters: 1
+fields:
+  NumericalBridge.Depth.PathData.ix : Type
+  NumericalBridge.Depth.PathData.dec : DecidableEq self.ix
+  NumericalBridge.Depth.PathData.fin : Fintype self.ix
+  NumericalBridge.Depth.PathData.Y : OAI.NumberTheory.Transcendence.MixedTate.TMatrix self.ix
+  NumericalBridge.Depth.PathData.geometric : p self.Y.toSys
+  NumericalBridge.Depth.PathData.s : Fin 3 ↪ self.ix
+  NumericalBridge.Depth.PathData.deg : ∀ (i : Fin 3), self.Y.deg (self.s i) = NumericalBridge.Depth.weights i
+  NumericalBridge.Depth.PathData.word : self.ix → List Bool
+  NumericalBridge.Depth.PathData.B : Matrix self.ix self.ix ℂ
+  NumericalBridge.Depth.PathData.compare : ∀ (i : self.ix), (↑self.Y.P).col i ∈ Submodule.span ℚ (Set.range self.B.col)
+  NumericalBridge.Depth.PathData.A : ℕ → ℕ → ℂ
+  NumericalBridge.Depth.PathData.f : List Bool → Fin 3 → ℂ
+  NumericalBridge.Depth.PathData.single : NumericalBridge.Depth.Single self.A
+  NumericalBridge.Depth.PathData.cuts : NumericalBridge.Depth.Cuts self.A self.f
+  NumericalBridge.Depth.PathData.read : ∀ (i : self.ix),
+      (NumericalBridge.Depth.readRows self.s).mulVec (self.B.col i) = self.f (self.word i)
+constructor:
+  NumericalBridge.Depth.PathData.mk
+    {p :
+      OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar
+        OAI.NumberTheory.Transcendence.Groups.HT}
+    (ix : Type) [dec : DecidableEq ix] [fin : Fintype ix] (Y : OAI.NumberTheory.Transcendence.MixedTate.TMatrix ix)
+    (geometric : p Y.toSys) (s : Fin 3 ↪ ix) (deg : ∀ (i : Fin 3), Y.deg (s i) = NumericalBridge.Depth.weights i)
+    (word : ix → List Bool) (B : Matrix ix ix ℂ)
+    (compare : ∀ (i : ix), (↑Y.P).col i ∈ Submodule.span ℚ (Set.range B.col)) (A : ℕ → ℕ → ℂ)
+    (f : List Bool → Fin 3 → ℂ) (single : NumericalBridge.Depth.Single A) (cuts : NumericalBridge.Depth.Cuts A f)
+    (read : ∀ (i : ix), (NumericalBridge.Depth.readRows s).mulVec (B.col i) = f (word i)) :
+    NumericalBridge.Depth.PathData p
+NumericalBridge.Depth.named (D : NumericalBridge.Cells OAI.NumberTheory.Transcendence.Groups.HT)
+  (K :
+    ∀ z ∈ OAI.NumberTheory.Transcendence.logSpace,
+      D.frames.Generate (OAI.NumberTheory.Transcendence.MixedTate.kummer z))
+  (S : NumericalBridge.PolylogSteps D.frames.Generate) (T : NumericalBridge.Depth.PathData D.frames.Generate)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent) :
+  Prime PeriodFactor.Numbers.zetaThree ∧
+    Prime PeriodFactor.Numbers.zeta35 ∧ Prime PeriodFactor.Numbers.logTwo ∧ Prime PeriodFactor.Numbers.zetaFive
+'NumericalBridge.Depth.named' depends on axioms: [propext, Classical.choice, Quot.sound]

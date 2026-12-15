@@ -1,0 +1,6 @@
+PeriodFactor/SignFunctions.lean:4:0: warning: 
+'Mathlib.Data.Real.Sign' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Sign
+PeriodFactor/SignFunctions.lean:79:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+PeriodFactor/SignFunctions.lean:167:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead

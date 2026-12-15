@@ -1,0 +1,2 @@
+PeriodFactor/Adapted.lean:53:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/Adapted.lean:79:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead

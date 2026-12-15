@@ -1,0 +1,15 @@
+NamedCriterion.lean:14:26: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.NumericalBridge.Frame` because this `open` occurs inside `namespace NumericalBridge.Selected`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.NumericalBridge.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+NamedCriterion.lean:184:15: warning: `isAlgebraic_rat` has been deprecated: Use `isAlgebraic_ratCast` instead
+NamedCriterion.lean:212:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedCriterion.lean:212:66: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+NamedCriterion.lean:212:75: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+NamedCriterion.lean:292:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

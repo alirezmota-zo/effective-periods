@@ -1,0 +1,4 @@
+NamedEffective.lean:38:19: warning: `isAlgebraic_nat` has been deprecated: Use `isAlgebraic_natCast` instead
+'NumericalBridge.logB_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.zetaB_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.signed_effective' depends on axioms: [propext, Classical.choice, Quot.sound]

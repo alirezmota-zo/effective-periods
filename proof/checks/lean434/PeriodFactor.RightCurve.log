@@ -1,0 +1,1 @@
+PeriodFactor/RightCurve.lean:135:29: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead

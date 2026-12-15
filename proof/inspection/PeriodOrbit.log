@@ -1,0 +1,9 @@
+PeriodOrbit.comparison {n : Type} [DecidableEq n] [Fintype n] {X : OAI.NumberTheory.Transcendence.Groups.HSys n}
+  (hx : OAI.NumberTheory.Transcendence.MumfordTate.HGeometric X) :
+  OAI.NumberTheory.Transcendence.Groups.RSys.ArchComparison X
+'PeriodOrbit.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodOrbit.inverse_locus {n : Type} [DecidableEq n] [Fintype n] {X : OAI.NumberTheory.Transcendence.Groups.HSys n}
+  (hx : OAI.NumberTheory.Transcendence.MumfordTate.HGeometric X) :
+  OAI.NumberTheory.Transcendence.Groups.zClosureOver ↥OAI.NumberTheory.Transcendence.qbar {X.P⁻¹} =
+    {B | B * X.P ∈ OAI.NumberTheory.Transcendence.Groups.RSys.mt X id}
+'PeriodOrbit.inverse_locus' depends on axioms: [propext, Classical.choice, Quot.sound]

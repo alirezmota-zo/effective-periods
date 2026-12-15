@@ -1,0 +1,11 @@
+patching file OAI/NumberTheory/Transcendence/Groups/Affine/Defs.lean
+patching file OAI/NumberTheory/Transcendence/Groups/RSys/Matrix.lean
+patching file OAI/NumberTheory/Transcendence/Groups/Affine/Twist.lean
+patching file OAI/NumberTheory/Transcendence/Groups/Hodge/OpposedDefs.lean
+patching file OAI/NumberTheory/Transcendence/Groups/RSys/TateDefs.lean
+patching file OAI/NumberTheory/Transcendence/Groups/RSys/WeightDefs.lean
+patching file OAI/NumberTheory/Transcendence/Shared/Matrix/Shift.lean
+patching file OAI/NumberTheory/Transcendence/MixedTate/TMatrix/Defs.lean
+patching file OAI/NumberTheory/Transcendence/MixedTate/TMatrix/Sys.lean
+BRIDGE_SOURCES_AND_GRAPH_OK 262
+FINITE_SOURCE_ORDER SegmentRecDef SegmentRec SegmentWaypoint SegmentODE SegmentShuffle SegmentODEBinary OptionalShuffle BinaryODE SegmentRegular SegmentRotation SegmentBettiInertia SegmentColumns SegmentBetti SegmentGaps SegmentKummer BinaryPath PathStatements Connectors PathAdapter CoreStatements CoreAdapter SegmentAll

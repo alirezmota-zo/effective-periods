@@ -1,0 +1,1 @@
+'NumericalBridge.Frame.Eigen.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]

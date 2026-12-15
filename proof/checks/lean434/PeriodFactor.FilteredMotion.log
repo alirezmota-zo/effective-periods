@@ -1,0 +1,10 @@
+PeriodFactor/FilteredMotion.lean:48:72: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+PeriodFactor/FilteredMotion.lean:79:20: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+PeriodFactor/FilteredMotion.lean:164:61: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:170:28: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+PeriodFactor/FilteredMotion.lean:173:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:173:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:173:39: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:176:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:176:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/FilteredMotion.lean:176:39: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead

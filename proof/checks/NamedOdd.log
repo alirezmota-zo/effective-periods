@@ -1,0 +1,4 @@
+'NumericalBridge.FiniteSource.zeta_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddRawSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FiniteSource.oddFrame' depends on axioms: [propext, Classical.choice, Quot.sound]

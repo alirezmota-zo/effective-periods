@@ -1,0 +1,3 @@
+TransportPath.lean:69:30: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+TransportPath.lean:71:30: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+'NumericalBridge.Projectors.Along.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]

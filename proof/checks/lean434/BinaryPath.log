@@ -1,0 +1,2 @@
+'NumericalBridge.Segment.binary_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.binary_path' depends on axioms: [propext, Classical.choice, Quot.sound]

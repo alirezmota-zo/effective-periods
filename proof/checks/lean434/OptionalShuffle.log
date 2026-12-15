@@ -1,0 +1,1 @@
+'NumericalBridge.SegmentShuffle.optional_coeff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+NumericalBridge.FrameFamily.prime_reverse.{u_1} {I : Type u_1}
+  {p : OAI.NumberTheory.Transcendence.Groups.RSys.Pred OAI.NumberTheory.Transcendence.qbar I}
+  (F : NumericalBridge.FrameFamily p) (C : NumericalBridge.Member p NumericalBridge.reverseEight)
+  (H : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PiOddIndependent) : Prime PeriodFactor.Numbers.zeta35
+'NumericalBridge.FrameFamily.prime_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.FrameFamily.prime_reverse_free' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+PeriodFactor.Numbers.target_of_raw_probes {I J : Type}
+  {G : PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P}
+  {T : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P}
+  {U : J → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P}
+  (W : PeriodFactor.Numbers.TateWeights) (R : PeriodFactor.Numbers.RawProbes false G T)
+  (S : PeriodFactor.Numbers.RawProbes true G U) (H : PeriodFactor.Numbers.ThreeResponses G T) :
+  PeriodFactor.Numbers.Target
+'PeriodFactor.Numbers.primes_of_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodFactor.Numbers.target_iff_weights_of_probes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+PeriodFactor.Numbers.MatrixDetection.detect {I : Type} {big : Bool}
+  {G : PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P}
+  {T : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] Polynomial ↥PeriodFactor.Numbers.P}
+  (H : PeriodFactor.Numbers.MatrixDetection big G T) (s : ℕ) (a : ↥PeriodFactor.Numbers.P) :
+  ↑a ∈ Submodule.span PeriodFactor.Numbers.k (PeriodFactor.Numbers.raw big s) →
+    ↑a ∉ PeriodFactor.Numbers.lowerWeights {↑PeriodFactor.Numbers.tau} (PeriodFactor.Numbers.raw big) s →
+      ∃ i, ((G.part (s + 1)) (PeriodFactor.Moving.Grading.tangent (T i))) a ≠ 0
+'PeriodFactor.Numbers.MatrixDetection.detect' depends on axioms: [propext, Classical.choice, Quot.sound]

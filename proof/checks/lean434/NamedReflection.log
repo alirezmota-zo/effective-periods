@@ -1,0 +1,7 @@
+PeriodFactor.Numbers.ReflectionRows.responses {I : Type}
+  {F : I → ↥PeriodFactor.Numbers.P →ₐ[PeriodFactor.Numbers.k] ↥PeriodFactor.Numbers.P} {base : I}
+  (R : PeriodFactor.Numbers.ReflectionRows F base)
+  (T : I → PeriodFactor.Moving.Grading PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P)
+  (hf : ∀ (i : I) (a : ↥PeriodFactor.Numbers.P), Polynomial.eval 2 ((T i).H a) = (F i) a) :
+  PeriodFactor.Numbers.ThreeResponses (T base) fun i => (T i).H
+'PeriodFactor.Numbers.ReflectionRows.responses' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+import GeometryFromTheorems
+import SelectedAssemblies
+
+theorem NumericalBridge.geometric_witness : NumericalBridge.CommonGeometry :=
+  @NumericalBridge.geometry_from_theorems
+    (@OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem.assembled)
+    (@OAI.NumberTheory.Transcendence.KZ.CellCapture.assembled)
+    (@OAI.NumberTheory.Transcendence.Geo.LogComparison.assembled)
+    (@OAI.NumberTheory.Transcendence.Exponential.Siegel.RealizeType.assembled)
+    (@OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic.assembled)
+    (@OAI.NumberTheory.Transcendence.Theta.Algebraize.assembled)
+    (@OAI.NumberTheory.Transcendence.RealizationTheory.assembled)
+    (@OAI.NumberTheory.Transcendence.MotiveMatch.assembled)
+    (@OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assembled)
+    (@OAI.NumberTheory.Transcendence.KZ.CellReverse.assembled)
+    (@OAI.NumberTheory.Transcendence.Curves.FreeLine.assembled)
+    (@OAI.NumberTheory.Transcendence.MixedTate.MTGeo.assembled)
+    (@OAI.NumberTheory.Transcendence.MixedTate.MTPaths.assembled)
+
+#check NumericalBridge.geometric_witness
+#print axioms NumericalBridge.geometric_witness

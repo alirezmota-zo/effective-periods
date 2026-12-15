@@ -1,0 +1,1 @@
+PeriodFactor/ExpOrbit.lean:62:8: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead

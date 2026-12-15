@@ -1,0 +1,17 @@
+SpanSamples.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SpanSamples.lean:71:65: warning: This simp argument is unused:
+  Matrix.sum_sum_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← smul_mul_assoc _ _ D⁻¹, ← mul_smul_comm, smul_single, smul_eq_mul, mul_one, ← Finset.sum_mul,
+    ← Finset.mul_sum, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PeriodFactor.Numbers.Block.conjugate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

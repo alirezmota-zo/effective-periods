@@ -1,0 +1,14 @@
+slot	file	first_line	last_line	declaration	result_type	proof_head
+1	Proofs/GeometricPeriodFields.lean	1749	1753	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem.assembled	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheorem.assemblyStep
+2	Proofs/ComparisonAndExponentials.lean	925	932	OAI.NumberTheory.Transcendence.KZ.CellCapture.assembled	OAI.NumberTheory.Transcendence.KZ.CellCapture	OAI.NumberTheory.Transcendence.Rect.assemblyStepCellCapture
+3	Proofs/GeometricPeriodFields.lean	454	460	OAI.NumberTheory.Transcendence.Geo.LogComparison.assembled	OAI.NumberTheory.Transcendence.Geo.LogComparison	OAI.NumberTheory.Transcendence.Geo.LogComparison.assemblyStep
+4	Proofs/PeriodsAndApproximation.lean	155	157	OAI.NumberTheory.Transcendence.Exponential.Siegel.RealizeType.assembled	OAI.NumberTheory.Transcendence.Exponential.Siegel.RealizeType	OAI.NumberTheory.Transcendence.Exponential.Siegel.RealizeType.assemblyStep
+5	Proofs/PeriodsAndApproximation.lean	133	138	OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic.assembled	OAI.NumberTheory.Transcendence.Exponential.Siegel.CMArithmetic	OAI.NumberTheory.Transcendence.Theta.assemblyStepCMArithmetic
+6	Proofs/PeriodsAndApproximation.lean	83	86	OAI.NumberTheory.Transcendence.Theta.Algebraize.assembled	OAI.NumberTheory.Transcendence.Theta.Algebraize	OAI.NumberTheory.Transcendence.Theta.Algebraize.assemblyStep
+7	Proofs/CommonPeriodFields.lean	303	308	OAI.NumberTheory.Transcendence.RealizationTheory.assembled	OAI.NumberTheory.Transcendence.RealizationTheory	OAI.NumberTheory.Transcendence.RealizationTheory.assemblyStep
+8	Proofs/CommonPeriodFields.lean	310	320	OAI.NumberTheory.Transcendence.MotiveMatch.assembled	OAI.NumberTheory.Transcendence.MotiveMatch	OAI.NumberTheory.Transcendence.MotiveMatch.assemblyStep
+9	Proofs/GeometricPeriodFields.lean	907	912	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assembled	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory	OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assemblyStep
+10	Proofs/ComparisonAndExponentials.lean	934	940	OAI.NumberTheory.Transcendence.KZ.CellReverse.assembled	OAI.NumberTheory.Transcendence.KZ.CellReverse	OAI.NumberTheory.Transcendence.KZ.CellReverse.assemblyStep
+11	Proofs/CurvePeriodFoundations.lean	40	42	OAI.NumberTheory.Transcendence.Curves.FreeLine.assembled	OAI.NumberTheory.Transcendence.Curves.FreeLine	OAI.NumberTheory.Transcendence.Curves.Bipartite.assemblyStepFreeLine
+12	Proofs/CommonPeriodFields.lean	456	459	OAI.NumberTheory.Transcendence.MixedTate.MTGeo.assembled	OAI.NumberTheory.Transcendence.MixedTate.MTGeo	OAI.NumberTheory.Transcendence.MixedTate.MTGeo.assemblyStep
+13	Proofs/CommonPeriodFields.lean	418	422	OAI.NumberTheory.Transcendence.MixedTate.MTPaths.assembled	OAI.NumberTheory.Transcendence.MixedTate.MTPaths	OAI.NumberTheory.Transcendence.MixedTate.MTPaths.assemblyStep

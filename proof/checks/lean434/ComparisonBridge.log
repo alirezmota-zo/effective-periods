@@ -1,0 +1,10 @@
+NumericalBridge.comparison_iff {ι : Type} [Fintype ι] [DecidableEq ι] (A : (Matrix ι ι ℂ)ˣ)
+  (G : Subgroup (Matrix ι ι ℂ)ˣ) :
+  OAI.NumberTheory.Transcendence.Groups.zClosureOver PeriodFactor.Numbers.k {A} = {B | A⁻¹ * B ∈ G} ↔
+    PeriodFactor.Numbers.KGeneric A G
+'NumericalBridge.comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumericalBridge.inverse_orbit {ι : Type} [Fintype ι] [DecidableEq ι] {A : (Matrix ι ι ℂ)ˣ}
+  {G : Subgroup (Matrix ι ι ℂ)ˣ}
+  (h : OAI.NumberTheory.Transcendence.Groups.zClosureOver PeriodFactor.Numbers.k {A} = {B | A⁻¹ * B ∈ G}) :
+  PeriodFactor.FiniteMotion.MatrixOrbit PeriodFactor.Numbers.k (↑A⁻¹) G
+'NumericalBridge.inverse_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]

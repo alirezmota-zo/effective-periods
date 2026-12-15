@@ -1,0 +1,6 @@
+'NumericalBridge.Upstream.entries_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Upstream.marking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Upstream.capture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Upstream.cm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Upstream.Core.finiteSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Upstream.core_of_finiteSource' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
+@@ -100,9 +100,20 @@
+ 
+ variable (p)
+ 
++private lemma shiftSquare {R : Type*} [CommRing R]
++    {A B C D : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [AddCommGroup D]
++    [Module R A] [Module R B]
++    (q : B →+ D) (s : A →ₗ[R] B) (t : C ≃+ D) (r : A →+ C)
++    (h : ∀ x, t (r x) = q (s x)) (x : A) :
++    q (s.toAddMonoidHom x) = t.toAddMonoidHom (r x) := (h x).symm
++
+ lemma batch_morph (n : ℕ) :
+     Morph (periodsZOps p) (vAct p n).ops (batch p n) where
+-  shift h x := (PM.shift_period p (fine _) n (baseO p) h x).symm
++  shift {L X s j i} h x :=
++    shiftSquare (batch p n L X j)
++      ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange _)
++      (X.HShift ((Vc p n).rg L) h) (batch p n L (X.shift s) i)
++      (PM.shift_period p (fine L) n (baseO p) (W := X) h) x
+   cross h x y := PM.period_tensorPair p (fine _) n (baseO p) h x y
+   res {L K X Y i} h g f x := by
+     change PC p L ⊗[ℤ_[p]] Y.ETZ p i at x

@@ -1,0 +1,13 @@
+SegmentBettiInertia.lean:51:8: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+SegmentBettiInertia.lean:63:8: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+SegmentBettiInertia.lean:66:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+SegmentBettiInertia.lean:83:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'NumericalBridge.Segment.exponent_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Segment.reverse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

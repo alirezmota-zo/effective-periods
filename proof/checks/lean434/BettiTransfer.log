@@ -1,0 +1,2 @@
+'NumericalBridge.betti_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalBridge.Depth.Ordinary.adapted_of_betti' depends on axioms: [propext, Classical.choice, Quot.sound]

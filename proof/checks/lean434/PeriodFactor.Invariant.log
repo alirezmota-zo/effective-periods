@@ -1,0 +1,4 @@
+PeriodFactor/Invariant.lean:36:62: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/Invariant.lean:120:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PeriodFactor/Invariant.lean:121:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+PeriodFactor/Invariant.lean:122:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

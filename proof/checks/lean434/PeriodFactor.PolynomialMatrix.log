@@ -1,0 +1,4 @@
+PeriodFactor/PolynomialMatrix.lean:98:6: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+PeriodFactor/PolynomialMatrix.lean:108:31: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+PeriodFactor/PolynomialMatrix.lean:150:33: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+PeriodFactor/PolynomialMatrix.lean:155:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead

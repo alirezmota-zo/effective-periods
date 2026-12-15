@@ -1,0 +1,12 @@
+PeriodFactor.Numbers.CMPairs.weight_prod (W : PeriodFactor.Numbers.TateWeights)
+  (μ : PeriodFactor.Numbers.CMPairs.Kind → ↥PeriodFactor.Numbers.P)
+  (h : ∀ (x : PeriodFactor.Numbers.CMPairs.Kind), μ x ∣ PeriodFactor.Numbers.tau ∧ W.w (μ x) = ↑x)
+  (xs : List PeriodFactor.Numbers.CMPairs.Kind) :
+  PeriodFactor.Numbers.TateDiv (List.map μ xs).prod ∧ W.w (List.map μ xs).prod = PeriodFactor.Numbers.CMPairs.count xs
+PeriodFactor.Numbers.CMPairs.of_weights (W : PeriodFactor.Numbers.TateWeights) :
+  ∃ μ,
+    (∀ (x : PeriodFactor.Numbers.CMPairs.Kind), μ x ∣ PeriodFactor.Numbers.tau ∧ W.w (μ x) = ↑x) ∧
+      ∀ (a : ↥PeriodFactor.Numbers.P),
+        PeriodFactor.Numbers.TateDiv a →
+          ∃ xs u, a = (algebraMap PeriodFactor.Numbers.k ↥PeriodFactor.Numbers.P) ↑u * (List.map μ xs).prod
+'PeriodFactor.Numbers.CMPairs.of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]

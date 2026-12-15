@@ -1,0 +1,131 @@
+def PeriodQuestion.periods : Subalgebra ↥(algebraicClosure ℚ ℂ) ℂ :=
+Algebra.adjoin ↥(algebraicClosure ℚ ℂ)
+  {z |
+    ∃ d U f g,
+      PeriodQuestion.Domain d U ∧
+        (∀ x ∈ U, (MvPolynomial.aeval x) g ≠ 0) ∧
+          MeasureTheory.IntegrableOn (fun x => (MvPolynomial.aeval x) f / (MvPolynomial.aeval x) g) U
+              MeasureTheory.volume ∧
+            z = ↑(∫ (x : Fin d → ℝ) in U, (MvPolynomial.aeval x) f / (MvPolynomial.aeval x) g)}
+def PeriodQuestion.result : Prop :=
+(∀ (a : ↥PeriodQuestion.periods), a ≠ 0 → ¬IsUnit a → ∃ l, l.prod = a ∧ ∀ b ∈ l, Irreducible b) ∧
+  (∀ (a : ↥PeriodQuestion.periods),
+      a ≠ 0 → ∃ N, ∀ (l : List ↥PeriodQuestion.periods), l.prod = a → (∀ b ∈ l, ¬IsUnit b) → l.length ≤ N) ∧
+    (∃ x, ↑x = Complex.log 2 ∧ Prime x ∧ Irreducible x) ∧ ∃ y, ↑y = riemannZeta 3 ∧ Prime y ∧ Irreducible y
+PeriodQuestion.same_ring : PeriodQuestion.periods = PeriodFactor.Numbers.P
+'PeriodQuestion.same_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodQuestion.answer : PeriodQuestion.result
+'PeriodQuestion.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PeriodQuestion.prescribed : PeriodQuestion.Names → ℂ :=
+fun x =>
+  match x with
+  | Sum.inl p => ↑(Real.log ↑↑p)
+  | Sum.inr (some n) => riemannZeta ↑(2 * n + 3)
+  | Sum.inr none => ↑(∑' (r : ℕ) (s : ℕ), if 0 < r ∧ r < s then 1 / (↑r ^ 3 * ↑s ^ 5) else 0)
+def PeriodQuestion.presentation : Prop :=
+∃ y,
+  (∀ (i : PeriodQuestion.Names), ↑(y i) = PeriodQuestion.prescribed i) ∧
+    (∃ R,
+        (∃ t, ↑↑t = 2 * ↑Real.pi * Complex.I) ∧
+          ∃ e, (∀ (r : ↥R), e (MvPolynomial.C r) = ↑r) ∧ ∀ (i : PeriodQuestion.Names), e (MvPolynomial.X i) = y i) ∧
+      Function.Injective ⇑(MvPolynomial.aeval y) ∧
+        (∀ (i : PeriodQuestion.Names), Prime (y i)) ∧
+          ∀ (J : Ideal ↥(Algebra.adjoin PeriodQuestion.Scalars (Set.range y))),
+            J.IsPrime → (Ideal.map (Algebra.adjoin PeriodQuestion.Scalars (Set.range y)).val.toRingHom J).IsPrime
+def PeriodQuestion.scalarUnits : Prop :=
+(∀ (a : ↥PeriodQuestion.periods), IsUnit a ↔ ∃ u, a = (algebraMap PeriodQuestion.Scalars ↥PeriodQuestion.periods) ↑u) ∧
+  1 / ↑Real.pi ∉ PeriodQuestion.periods
+def PeriodQuestion.principalResults : Prop :=
+PeriodQuestion.result ∧ PeriodQuestion.presentation ∧ PeriodQuestion.scalarUnits
+PeriodQuestion.value_eq (i : PeriodQuestion.Names) :
+  ↑(NumericalBridge.Simultaneous.value i) = PeriodQuestion.prescribed i
+'PeriodQuestion.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodQuestion.principal : PeriodQuestion.principalResults
+'PeriodQuestion.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodQuestion.degree_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodQuestion.length_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodQuestion.euler_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PeriodQuestion.Laws.classification : {R : Subalgebra PeriodQuestion.Scalars ℂ} →
+  ↥R → (PeriodQuestion.Laws.Label → ↥R) → Prop :=
+fun {R} t μ =>
+  Associated (μ fun x => 0) 1 ∧
+    Associated t (μ fun x => 1) ∧
+      (∀ (n f : PeriodQuestion.Laws.Label) (i j : ℕ),
+          PeriodQuestion.Laws.admissible n →
+            PeriodQuestion.Laws.balanced i n →
+              PeriodQuestion.Laws.admissible f →
+                PeriodQuestion.Laws.balanced j f →
+                  Associated (μ n * μ f) (μ fun x => n x + f x) ∧
+                    (Associated (μ n) (μ f) → n = f) ∧ (μ n ∣ μ f ↔ ∀ (x : PeriodQuestion.Laws.Emb), n x ≤ f x)) ∧
+        (∀ (a : ↥R) (m : ℕ),
+            a ∣ t ^ m ↔
+              ∃ w n u,
+                PeriodQuestion.Laws.admissible n ∧
+                  PeriodQuestion.Laws.balanced w n ∧
+                    (∀ (x : PeriodQuestion.Laws.Emb), n x ≤ m) ∧ a = (algebraMap PeriodQuestion.Scalars ↥R) ↑u * μ n) ∧
+          ∀ (a : ↥R) (m : ℕ),
+            a ∣ t ^ m →
+              ¬Prime a ∧
+                (Irreducible a ↔
+                  ∃ n, PeriodQuestion.Laws.admissible n ∧ PeriodQuestion.Laws.balanced 1 n ∧ Associated a (μ n))
+def PeriodQuestion.Laws.factorization : {R : Subalgebra PeriodQuestion.Scalars ℂ} →
+  ↥R → (PeriodQuestion.Laws.Label → ↥R) → ↥R → ℕ → List ↥R → Prop :=
+fun {R} t μ a m ps =>
+  Associated a (t ^ m * ps.prod) ∧
+    (∀ p ∈ ps, Prime p) ∧
+      (∀ (b : ↥R),
+          b ∣ a ↔
+            ∃ xs ys w n,
+              (xs ++ ys).Perm ps ∧
+                PeriodQuestion.Laws.admissible n ∧
+                  PeriodQuestion.Laws.balanced w n ∧
+                    (∀ (x : PeriodQuestion.Laws.Emb), n x ≤ m) ∧ Associated b (μ n * xs.prod)) ∧
+        (∃ qs, Associated qs.prod a ∧ (∀ q ∈ qs, Irreducible q) ∧ qs.length = ps.length + 2 * m) ∧
+          ∀ (qs : List ↥R),
+            (∀ q ∈ qs, Irreducible q) →
+              Associated qs.prod a →
+                qs.length = ps.length + 2 * m ∧
+                  ∃ xs ys,
+                    qs.Perm (xs ++ ys) ∧
+                      List.Forall₂ Associated ps xs ∧
+                        Associated ys.prod (t ^ m) ∧
+                          ys.length = 2 * m ∧
+                            ∀ z ∈ ys,
+                              ∃ n,
+                                PeriodQuestion.Laws.admissible n ∧ PeriodQuestion.Laws.balanced 1 n ∧ Associated z (μ n)
+def PeriodQuestion.Laws.laws : {R : Subalgebra PeriodQuestion.Scalars ℂ} →
+  Subalgebra PeriodQuestion.Scalars ℂ → ↥R → (PeriodQuestion.Laws.Label → ↥R) → Prop :=
+fun {R} B t μ =>
+  ∃ σ y e,
+    (∀ (i : PeriodQuestion.Names), ↑(y (e i)) = PeriodQuestion.prescribed i) ∧
+      B ≤ R ∧
+        (∃ E, ∀ (f : PeriodQuestion.Laws.Poly σ), ↑(E f) = ↑((PeriodQuestion.Laws.evaluate t y) f)) ∧
+          (∃ T, t ∈ T ∧ ∃ E, (∀ (r : ↥T), E (MvPolynomial.C r) = ↑r) ∧ ∀ (i : σ), E (MvPolynomial.X i) = y i) ∧
+            (∀ (J : Ideal (PeriodQuestion.Laws.Poly σ)),
+                J.IsPrime →
+                  ((Ideal.map (PeriodQuestion.Laws.evaluate t y).toRingHom J).IsPrime ↔ MvPolynomial.X none ∉ J)) ∧
+              (∀ (p : PeriodQuestion.Laws.Poly σ),
+                  Irreducible p → ¬Associated p (MvPolynomial.X none) → Prime ((PeriodQuestion.Laws.evaluate t y) p)) ∧
+                (∀ (f : PeriodQuestion.Laws.Poly σ),
+                    f ≠ 0 →
+                      ∃ u m ps,
+                        u ≠ 0 ∧
+                          f = MvPolynomial.C u * MvPolynomial.X none ^ m * ps.prod ∧
+                            (∀ p ∈ ps, Prime p ∧ ¬Associated p (MvPolynomial.X none)) ∧
+                              (MvPolynomial.X none ^ m ∣ f ∧ ¬MvPolynomial.X none ^ (m + 1) ∣ f) ∧
+                                PeriodQuestion.Laws.factorization t μ ((PeriodQuestion.Laws.evaluate t y) f) m
+                                  (List.map (⇑(PeriodQuestion.Laws.evaluate t y)) ps)) ∧
+                  ∀ (a : ↥R), ↑a ∈ B → a ≠ 0 → ∃ m ps, PeriodQuestion.Laws.factorization t μ a m ps
+def PeriodQuestion.Laws.joint : Prop :=
+∃ t μ,
+  ↑t = 2 * ↑Real.pi * Complex.I ∧
+    PeriodQuestion.Laws.classification t μ ∧ ∀ (big : Bool), PeriodQuestion.Laws.laws (PeriodQuestion.Laws.base big) t μ
+PeriodQuestion.Laws.joint_laws : PeriodQuestion.Laws.joint
+'PeriodQuestion.Laws.joint_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+PeriodQuestion.Laws.numerical_results : PeriodQuestion.principalResults ∧ PeriodQuestion.Laws.joint
+'PeriodQuestion.Laws.numerical_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PeriodQuestion.numericalResults : Prop :=
+PeriodQuestion.principalResults ∧
+  PeriodQuestion.Laws.joint ∧ PeriodQuestion.degreeBound ∧ PeriodQuestion.lengthExample ∧ PeriodQuestion.eulerExample
+PeriodQuestion.full : PeriodQuestion.numericalResults
+'PeriodQuestion.full' depends on axioms: [propext, Classical.choice, Quot.sound]

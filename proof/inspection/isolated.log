@@ -1,0 +1,17 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+EffectivePeriods imports Mathlib.Algebra.Group.Irreducible.Defs
+EffectivePeriods imports Mathlib.Algebra.GroupWithZero.Associated
+EffectivePeriods imports Mathlib.Algebra.GroupWithZero.Divisibility
+EffectivePeriods imports Mathlib.Algebra.MvPolynomial.Eval
+EffectivePeriods imports Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+EffectivePeriods imports Mathlib.FieldTheory.AlgebraicClosure
+EffectivePeriods imports Mathlib.MeasureTheory.Constructions.Pi
+EffectivePeriods imports Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+EffectivePeriods imports Mathlib.NumberTheory.LSeries.RiemannZeta
+EffectivePeriods imports Mathlib.Order.Interval.Finset.Fin
+EffectivePeriods imports Mathlib.RingTheory.Ideal.Maps
+EffectivePeriods imports Mathlib.RingTheory.Ideal.Prime
+9f0a915871f5b832c2194b539d4ace3e67ac01282116d01e0fab01b5376450f8 EffectivePeriods.lean
+88453c1a1a36daf274bcac83e61f4b0f794a765d8b66fc717148cb33a78401ef EffectivePeriods.olean
+replaying EffectivePeriods
+PASS
