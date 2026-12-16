@@ -1,903 +1,1738 @@
-\documentclass[11pt]{amsart}
-\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
-\usepackage[hyphens]{url}
-\font\leanmono="DejaVu Sans Mono" at 8.15pt
+% Prime elements and factorization in the ring of effective periods
+% Revised version, 17 December 2026.
+% Typeset with pdfLaTeX, two passes:  pdflatex Effective-Periods.tex
+% (XeLaTeX and LuaLaTeX also compile it, without the Unicode text layer set up below.)
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{iftex}
+
+% --- text layer: every glyph gets a Unicode value in the Basic Multilingual
+% --- Plane, so that tau, zeta, etc. survive copy/paste, search and machine
+% --- reading of the PDF.  (Do not load cmap/mmap here: they map math italic to
+% --- plane-1 code points, which some extraction tools drop.)
+\ifPDFTeX
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{accsupp}
+\ifPDFTeX
 \makeatletter
-\newcommand{\leancode}{\def\verbatim@font{\leanmono}\small\setlength{\baselineskip}{10.4pt}}
+\@for\msbmsize:=5,6,7,8,9,10\do{%
+  \pdfglyphtounicode{tfm:msbm\msbmsize/Q}{211A}\pdfglyphtounicode{tfm:msbm\msbmsize/C}{2102}%
+  \pdfglyphtounicode{tfm:msbm\msbmsize/R}{211D}\pdfglyphtounicode{tfm:msbm\msbmsize/N}{2115}%
+  \pdfglyphtounicode{tfm:msbm\msbmsize/Z}{2124}}
+% big operators, big delimiters and arrow pieces that the standard table omits
+\pdfglyphtounicode{summationdisplay}{2211}\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{integraldisplay}{222B}\pdfglyphtounicode{integraltext}{222B}
+\@for\delimsize:=big,Big,bigg,Bigg\do{%
+  \pdfglyphtounicode{parenleft\delimsize}{0028}\pdfglyphtounicode{parenright\delimsize}{0029}%
+  \pdfglyphtounicode{bracketleft\delimsize}{005B}\pdfglyphtounicode{bracketright\delimsize}{005D}%
+  \pdfglyphtounicode{braceleft\delimsize}{007B}\pdfglyphtounicode{braceright\delimsize}{007D}}
+\pdfglyphtounicode{arrowhookleft}{21AA}
+\pdfglyphtounicode{mapsto}{21A6}
 \makeatother
-\Urlmuskip=0mu plus 2mu
-\raggedbottom
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Prime elements and factorization in the ring of effective periods},pdfauthor={Ali Reza Motavalli},pdfsubject={Independent research preprint, revised edition. Numerical periods and arithmetic tensor geometry}}
+\fi
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{etoolbox}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black,
+  pdftitle={Prime elements and factorization in the ring of effective periods},
+  pdfauthor={Ali Reza Motavalli},
+  pdfsubject={Independent research preprint. Numerical periods and arithmetic tensor geometry}]{hyperref}
+
+% --- theorem-like environments: one counter per section, as in the first version
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
-\allowdisplaybreaks[2]
-\setlength{\emergencystretch}{1.7em}
 \setcounter{tocdepth}{1}
-\newcommand{\PP}{\mathcal P}
-\newcommand{\A}{\mathcal A}
-\newcommand{\B}{\mathcal B}
-\newcommand{\T}{\mathcal T}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\Gm}{\mathbb G_m}
-\newcommand{\GG}{\mathbb G}
-\newcommand{\Aff}{\mathbb A}
-\newcommand{\uLie}{\mathfrak u}
-\newcommand{\wLie}{\mathfrak w}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\wt}{\operatorname{wt}}
-\newcommand{\gr}{\operatorname{gr}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\Gal}{\operatorname{Gal}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\Lie}{\operatorname{Lie}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\Spec}{\operatorname{Spec}}
-\newcommand{\Aut}{\operatorname{Aut}}
-\newcommand{\spn}{\operatorname{span}}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\dR}{\mathrm{dR}}
-\newcommand{\tr}{\mathsf t}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\lean}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
-\newcommand{\pin}{2c4c41bc28c6b9ea621a8ca587988cfff55c269c}
-\newcommand{\up}[3]{\href{https://github.com/openai/math/blob/\pin/lean/OAI/NumberTheory/Transcendence/#1.lean\#L#2}{#3}}
-\newcommand{\src}[2]{\up{#1}{#2}{\lean{#1}}}
-\newcommand{\ppr}[2]{\href{https://github.com/openai/math/blob/\pin/preprints/#1-December-11-2026/paper.pdf}{\emph{#2}}}
-\title[Factorization in the ring of effective periods]{\large Prime elements and factorization in the ring of effective periods}
-\author[Ali Reza Motavalli]{Ali Reza Motavalli}
-\date{15 December 2026}
+\emergencystretch=2.5em
+\raggedbottom
+
+% --- fixed objects (calligraphic)
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cX}{\mathcal{X}}
+% --- number systems
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Qbar}{{\BeginAccSupp{method=hex,unicode,ActualText=211A0305}\overline{\mathbb{Q}}\EndAccSupp{}}}% the bar is a rule; ActualText keeps it in the text layer
+\newcommand{\Gm}{\mathbb{G}_m}
+% --- elements of the completed word algebra (sans-serif)
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\sC}{\mathsf{C}}
+\newcommand{\sE}{\mathsf{E}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sU}{\mathsf{U}}
+% --- miscellany
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ew}{\varnothing}            % the empty word
+\newcommand{\tr}{\top}                   % transpose
+\newcommand{\vst}{v_{*}}                 % the word x^2 y
+\newcommand{\wst}{w_{*}}                 % the word x^4 y x^2 y
+\newcommand{\Pt}{\cP_{\tau}}             % P[1/tau]
+\newcommand{\dd}{\mathrm{d}}
+% composite arrows: give the text layer the single intended character
+\let\origmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=21A6}\origmapsto\EndAccSupp{}}}
+\let\origlongmapsto\longmapsto
+\renewcommand{\longmapsto}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=27FC}\origlongmapsto\EndAccSupp{}}}
+\let\orighookrightarrow\hookrightarrow
+\renewcommand{\hookrightarrow}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=21AA}\orighookrightarrow\EndAccSupp{}}}
+\newcommand{\conj}[2]{{}^{#1}\!#2}       % Galois conjugate, written as a left superscript
+\newcommand{\lean}[1]{\textup{\texttt{\detokenize{#1}}}}
+% file paths in typewriter type, breakable after each slash
 \makeatletter
-\def\l@section{\@tocline{1}{1pt}{0pt}{}{\bfseries}}
-\renewcommand{\@setauthors}{\begingroup\centering\normalsize\authors\par
-\vskip5pt\normalfont\small 15 December 2026\quad$\cdot$\quad Independent research preprint, revised edition\par\endgroup}
-\let\@date\@empty
+\def\pth#1{\begingroup\ttfamily\upshape\pth@split#1/\@nil\endgroup}
+\def\pth@split#1/#2\@nil{#1\ifx\relax#2\relax\else/\allowbreak\pth@split#2\@nil\fi}
 \makeatother
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\id}{id}
+\newcommand{\repo}{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c}
+\newcommand{\tns}{\repo/lean/OAI/NumberTheory/Transcendence}
+
 \begin{document}
+
+\title[Factorization in the ring of effective periods]{Prime elements and factorization in the ring of effective periods}
+\author{Ali Reza Motavalli}
+\date{}
+\makeatletter
+\apptocmd{\@setauthors}{\par\vskip 6pt
+  {\centering\footnotesize 15 December 2026; revised 17 December 2026\quad\textperiodcentered\quad Independent research preprint\par}}{}{}
+\makeatother
+
 \begin{abstract}
-Let $\PP\subset\C$ be the ring of effective Kontsevich--Zagier periods. We prove that the logarithms of the rational primes, all odd zeta values from $\zeta(3)$ onwards and $\zeta(5,3)$ are simultaneous polynomial variables of $\PP$ over a subalgebra containing $2\pi i$. In particular they are prime. Every nonzero nonunit in $\PP$ factors into irreducibles, with an element-wise bound on length. For the algebra $\A$ of logarithms and multiple zeta values and its extension $\B$ by convergent segment integrals, we determine which prime ideals extend to prime ideals of $\PP$ and classify all factors in $\PP$. We call these assertions, including the CM description of divisors of Tate powers, the numerical theorem. Its main input is a Mumford--Tate form of Grothendieck's period conjecture for the class of systems specified in Section~2. We use its Lean proof in the OpenAI arithmetic tensor geometry development. Lean checks the numerical conclusions by a matrix argument. The algebraic group proofs in Sections~4--6 are a separate, unformalized exposition.
+Let $\cP\subset\CC$ be the algebra of effective Kontsevich--Zagier periods over
+$\Qbar$, in which the Tate period $2\pi i$ is not inverted. Using the geometric
+comparison theorems of the OpenAI arithmetic tensor geometry series as input, we
+show that the logarithms of the rational primes, the values
+$\zeta(3),\zeta(5),\dots$, and $\zeta(5,3)$ occur simultaneously as polynomial
+variables of $\cP$ over a subalgebra containing $2\pi i$; in particular each of
+them is a prime element of $\cP$. We determine which prime ideals of two larger
+algebras of iterated integrals extend to prime ideals of $\cP$: exactly those
+that do not contain $2\pi i$, so that the exceptional locus is the Tate divisor.
+For every nonzero element of either algebra we give the length of its
+irreducible factorizations and the factors that can occur, with factors taken
+in $\cP$. A separate weight argument gives bounded factorization in $\cP$.
+Lean~4.34.1 verifies the numerical theorem, including its geometric input.
 \end{abstract}
+
 \maketitle
-\vspace*{-10pt}\tableofcontents
-\vspace*{-6pt}
+\tableofcontents
 
-\section{Introduction}
+% ---------------------------------------------------------------- sec1
+\section{Introduction}\label{sec:intro}
 
-A polynomial variable need not stay prime on enlarging a ring. For example, the inclusion $k[T]\hookrightarrow k[u,v]$ given by $T=uv$ is injective, and the image of $T$ is reducible. An analogous issue arises for periods. Algebraic independence of a family of zeta values does not decide whether a particular member divides a product of two unrelated periods without dividing either factor.
+Algebraic independence is a statement about fields. Primality is a statement
+about rings, and it can be lost when a ring is enlarged: a polynomial variable
+need not stay prime. For example, the inclusion $k[T]\hookrightarrow k[u,v]$
+given by $T=uv$ is injective, and the image of $T$ is reducible. An analogous
+issue arises for periods. Algebraic independence of a family of zeta values does
+not decide whether a particular member divides a product of two unrelated
+periods without dividing either factor. The answer depends on the ring in which
+divisibility is tested. The ring considered here is the ring of \emph{effective}
+periods of Kontsevich and Zagier, in which $2\pi i$ is not invertible, and the
+purpose of this paper is to determine how the classical iterated integrals
+factor in that ring.
 
 Throughout,
 \[
-        k=\overline{\Q}\subset\C,\qquad \tau=2\pi i,\qquad
-        D=\sum_{1\le m<n}\frac{1}{m^3 n^5}.
+k=\Qbar\subset\CC,\qquad \tau=2\pi i,\qquad
+D=\sum_{1\le m<n}\frac{1}{m^{3}n^{5}} .
 \]
-Thus $D=\zeta(5,3)$ in the decreasing-index convention. Write $\PP$ for the $k$-algebra generated by the real integrals
+Thus $D=\zeta(5,3)$ in the decreasing-index convention, in which the exponent of
+the larger summation index is written first. Write $\cP$ for the $k$-subalgebra
+of $\CC$ generated by the real integrals
 \[
-  \int_\Omega \frac{p(x)}{q(x)}\,\dd x,\qquad p,q\in\Q[x_1,\ldots,x_d],
+\int_{\Sigma}\frac{p(x)}{q(x)}\,\dd x,\qquad p,q\in\QQ[x_1,\dots,x_d],
 \]
-where $\Omega\subset\mathbb R^d$ is rational semialgebraic, $q$ has no zero on $\Omega$, and the integral converges absolutely. All products, ideals and notions of divisibility below concern this ring unless specified otherwise. We do not invert $\tau$ in its definition.
+where $\Sigma\subset\RR^{d}$ is rational semialgebraic, $q$ has no zero on
+$\Sigma$, and the integral converges absolutely. Here a set is \emph{rational
+semialgebraic} if and only if it is a finite Boolean combination of sets
+$\{g>0\}$ with $g\in\QQ[x_1,\dots,x_d]$. All products, ideals, and notions of
+divisibility below concern this ring unless specified otherwise. We do not
+invert $\tau$ in its definition.
 
-\begin{theorem}[Simultaneous polynomial variables]\label{thm:names}
+The last sentence is the source of the phenomena studied here. In $\cP$ the
+Tate period $\tau$ is not a unit, and it is not irreducible either. Euler's
+lemniscate identity
+\[
+\int_{0}^{1}\frac{\dd t}{\sqrt{1-t^{4}}}\;\cdot\int_{0}^{1}\frac{t^{2}\,\dd t}{\sqrt{1-t^{4}}}
+\;=\;\frac{\pi}{4}
+\]
+writes $\tau$ as $8i$ times a product of two effective periods, both of them
+elliptic integrals on the curve $y^{2}=1-t^{4}$, which has complex
+multiplication by $\ZZ[i]$. Theorem~\ref{thm:tate} classifies all factorizations
+of this kind: the irreducible divisors of the powers of $\tau$ are periods
+attached to CM types, none of them is prime, and all irreducible factorizations
+of $\tau^{m}$ have the same length $2m$. Away from $\tau$ nothing of the sort
+happens: an irreducible element of either of the two algebras of iterated
+integrals introduced below, other than $\tau$ up to a scalar, remains prime in
+$\cP$ (Theorem~\ref{thm:extension}).
+
+\medskip
+\noindent\textbf{Terminology.}
+Let $\mathcal{O}$ be an integral domain. Two elements are \emph{associated} if
+and only if each divides the other, that is, if and only if they differ by a
+unit factor. A nonzero nonunit $a$ is \emph{irreducible} (an \emph{atom}) if and
+only if $a=bc$ implies that $b$ or $c$ is a unit. It is \emph{prime} if and
+only if $a\mid bc$ implies $a\mid b$ or $a\mid c$; equivalently, if and only if
+the ideal $(a)$ is prime. Every prime element is irreducible. The converse can
+fail, and it does fail in $\cP$. The domain $\mathcal{O}$ is \emph{atomic} if
+and only if every nonzero nonunit is a product of irreducibles. It is a
+\emph{bounded factorization domain} if and only if for every nonzero $a$ there
+is an integer $b(a)$ that bounds the number of factors in every expression of
+$a$ as a product of nonunits. The \emph{length} of a factorization into
+irreducibles is its number of factors.
+
+\medskip
+\noindent\textbf{Main results.}
+The first theorem says that a list of classical numbers can be used, all at
+once, as coordinates on the whole ring.
+
+\begin{theorem}[Simultaneous polynomial variables]\label{thm:variables}
 Put
 \[
- \mathcal S=\{\log p:p\text{ a rational prime}\}
-       \cup\{\zeta(2r+1):r\ge1\}\cup\{D\}.
+\cS=\{\log p: p\text{ a rational prime}\}\cup\{\zeta(2r+1): r\ge 1\}\cup\{D\}.
 \]
-There exists a $k$-subalgebra $R\subset\PP$ containing $\tau$ such that evaluation induces an isomorphism
+There exists a $k$-subalgebra $R\subset\cP$ containing $\tau$ such that
+evaluation induces an isomorphism
 \[
-                 R[X_s\mid s\in\mathcal S]\ \xrightarrow{\ \sim\ }\ \PP,
-                 \qquad X_s\longmapsto s .
+R[X_s\mid s\in\cS]\ \xrightarrow{\ \sim\ }\ \cP,\qquad X_s\longmapsto s .
 \]
-Every prime ideal of $k[\mathcal S]$ extends to a prime ideal of $\PP$. In particular each element displayed in $\mathcal S$ is prime in $\PP$.
+Every prime ideal of $k[\cS]$ extends to a prime ideal of $\cP$. In particular
+each element displayed in $\cS$ is prime in $\cP$.
 \end{theorem}
 
-\begin{theorem}[Bounded factorization]\label{thm:atomic}
-For each $a\in\PP\setminus\{0\}$ there is a least nonnegative integer $b(a)$ such that
-$a=a_1\cdots a_r$ with every $a_j$ a nonunit implies $r\le b(a)$.
-More precisely, write $a=F(B_V)$ with $F\in k[x_{ij}]$ using a finite sum of the frames of
-Proposition~\ref{prop:geo}(2). If $e$ is the total degree of $F$ and $d$
-is the largest weight of $V\oplus\mathbf1$, this bound satisfies
-\[
-                         b(a)\le ed .
-\]
-Every nonzero nonunit factors into irreducibles.
+Here $k[\cS]\subset\cP$ is the $k$-subalgebra generated by $\cS$; by the first
+assertion it is the polynomial ring on $\cS$. The first assertion contains the
+algebraic independence of $\cS\cup\{\tau\}$ over $k$, because $\tau\in R$ and
+$\tau$ is transcendental over $k$. It says more than that, since it describes
+all of $\cP$ and not only the subring generated by $\cS$, and this additional
+information is what yields primality. For instance $\zeta(3)^{2}+\log 2$ is
+prime in $\cP$ (Remark~\ref{rem:examples}).
+
+\begin{theorem}[Bounded factorization]\label{thm:bfd}
+For each $a\in\cP\setminus\{0\}$ there is an integer $b(a)$ such that
+$a=a_1\cdots a_r$ with all $a_j$ nonunits implies $r\le b(a)$. In particular
+every nonzero nonunit has a factorization into irreducibles.
 \end{theorem}
 
-\subsection{The two algebras}
-For positive integers $n_1,\ldots,n_\ell$ with $n_\ell>1$ put
+In the terminology above, $\cP$ is a bounded factorization domain and hence
+atomic. The proof in Section~\ref{ss:bound} gives $b(a)=ed$, where $e$ is the
+degree of a polynomial that expresses $a$ through the entries of a period
+matrix and $d$ is the largest weight occurring in that matrix.
+
+\subsection{The two algebras}\label{ss:algebras}
+For positive integers $n_1,\dots,n_\ell$ with $n_\ell>1$ put
 \[
- Z(n_1,\ldots,n_\ell)=
- \sum_{0<m_1<\cdots<m_\ell}m_1^{-n_1}\cdots m_\ell^{-n_\ell}.
+Z(n_1,\dots,n_\ell)=\sum_{0<m_1<\cdots<m_\ell} m_1^{-n_1}\cdots m_\ell^{-n_\ell}.
 \]
-Let $\A$ be generated over $k$ by $\tau$, all $z$ such that $\exp(z)\in k^\times$, and all these multiple zeta values. Let $\B$ be obtained by adjoining to $\A$ the absolutely convergent integrals
-\begin{equation}\label{eq:words}
- I(a,b;w)=\int_{0<t_1<\cdots<t_d<1}
-     \prod_{j=1}^d \frac{(b-a)\,\dd t_j}{a+(b-a)t_j-w_j}.
+This multiple zeta value has \emph{weight} $n_1+\cdots+n_\ell$ and \emph{depth}
+$\ell$. In this notation $Z(n)=\zeta(n)$ and $D=Z(3,5)$. Let $\cA$ be generated
+over $k$ by $\tau$, all $z$ such that $\exp(z)\in k^{\times}$, and all these
+multiple zeta values. Let $\cB$ be obtained by adjoining to $\cA$ the
+absolutely convergent integrals
+\begin{equation}\label{eq:I}
+I(a,b;w)=\int_{0<t_1<\cdots<t_d<1}\ \prod_{j=1}^{d}\frac{(b-a)\,\dd t_j}{a+(b-a)t_j-w_j}.
 \end{equation}
-Here $a,b,w_j\in k$, $a\ne b$, and no $w_j$ lies on the open segment from $a$ to $b$. Repetitions and endpoint letters are allowed. The empty integral is $1$.
+Here $a,b,w_j\in k$, $a\ne b$, and no $w_j$ lies on the open segment from $a$
+to $b$. Repetitions and endpoint letters are allowed. The empty integral is
+$1$. For $d\ge 1$ the integral converges absolutely if and only if $w_1\ne a$
+and $w_d\ne b$; this criterion and the inclusions
+$\cS\subset\cA\subset\cB\subset\cP$ are justified in
+Section~\ref{ss:convergence}.
 
-\begin{theorem}[Extension and factorization]\label{thm:main}
-For each $A\in\{\A,\B\}$ there exist a set $Y\subset A$ containing $\mathcal S$ and a $k$-subalgebra $R_A\subset\PP$ containing $\tau$ such that
+\begin{definition}
+Let $C\subseteq C'$ be subrings of $\CC$ and let $Y\subset C'$ be a set. We say
+that $C'=C[Y]$ is a \emph{polynomial presentation} if and only if the
+homomorphism of $C$-algebras from the polynomial ring $C[T_y\mid y\in Y]$ to
+$C'$ that sends $T_y$ to $y$ is an isomorphism. Equivalently: $C$ and $Y$
+generate the ring $C'$, and no nonzero polynomial with coefficients in $C$
+vanishes on a finite family of distinct elements of $Y$.
+\end{definition}
+
+\begin{theorem}[Extension and factorization]\label{thm:extension}
+For each $A\in\{\cA,\cB\}$ there exist a set $Y\subset A$ containing $\cS$ and
+a $k$-subalgebra $R_A\subset\cP$ containing $\tau$ such that
 \[
-       A=k[\tau,Y],\qquad \PP=R_A[Y]
+A=k[\tau,Y],\qquad \cP=R_A[Y]
 \]
-are polynomial presentations, with $\tau$ a variable in the first presentation. The choices for the two algebras may differ.
-\begin{enumerate}
-\item If $\mathfrak p$ is a prime ideal of $A$, then
+are polynomial presentations, with $\tau$ a variable in the first
+presentation. The choices for the two algebras may differ.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.6em]
+\item If $\fp$ is a prime ideal of $A$, then
 \[
-         \mathfrak p\PP\ \text{is prime}\quad\Longleftrightarrow\quad
-         \tau\notin\mathfrak p.
+\fp\cP\ \text{is prime}\quad\Longleftrightarrow\quad \tau\notin\fp .
 \]
 \item Write $0\ne f\in A$ in the form
 \[
-          f=u\,\tau^m f_1\cdots f_r,\qquad u\in k^\times ,
+f=u\,\tau^{m}f_1\cdots f_r,\qquad u\in k^{\times},
 \]
-where each $f_j$ is irreducible in $A$ and is not associated to $\tau$. The $f_j$ are prime in $\PP$. Every irreducible factorization of $f$ in $\PP$ consists, up to order and associates, of this list with multiplicity and $2m$ weight-one CM factors whose product is associated to $\tau^m$.
-\item Every divisor of $f$ is, up to a factor in $k^\times$, a subproduct of the $f_j$ times a divisor of $\tau^m$. The latter divisors are classified by Theorem~\ref{thm:cm}.
+where each $f_j$ is irreducible in $A$ and is not associated to $\tau$. The
+$f_j$ are prime in $\cP$. Every irreducible factorization of $f$ in $\cP$
+consists, up to order and associates, of this list with multiplicity and $2m$
+weight-one CM factors whose product is associated to $\tau^{m}$.
+\item The units of $\cP$ are $k^{\times}$. Every divisor of $f$ is, up to such
+a scalar, a subproduct of the $f_j$ times a divisor of $\tau^{m}$. The latter
+divisors are classified by Theorem~\ref{thm:tate}.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}\label{cor:22}
-The element $(2\pi i)^{10}\zeta(3)^2$ admits irreducible factorizations. Each has length $22$, with two factors associated to $\zeta(3)$ and twenty accounting for $(2\pi i)^{10}$.
+The \emph{weight-one CM factors} in (2) are the irreducible divisors of $\tau$.
+They are periods of abelian varieties with complex multiplication and are
+described precisely in Theorem~\ref{thm:tate}. Part~(1) says that the only
+obstruction to extending a prime ideal from $A$ to $\cP$ is the divisor
+$\tau=0$, which we call the Tate divisor.
+
+\begin{corollary}\label{cor:example}
+The element $(2\pi i)^{10}\zeta(3)^{2}$ admits irreducible factorizations. Each
+has length $22$, with two factors associated to $\zeta(3)$ and twenty
+accounting for $(2\pi i)^{10}$.
 \end{corollary}
+
 \begin{proof}
-Apply Theorem~\ref{thm:main} with $m=10$ and $f_1=f_2=\zeta(3)$.
+Apply Theorem~\ref{thm:extension} with $m=10$ and $f_1=f_2=\zeta(3)$.
 \end{proof}
 
-\subsection{Relation to earlier results}
-Our integral definition follows Kontsevich and Zagier \cite[\S1.1]{KZ}.
-Huber and M\"uller-Stach \cite[Theorem 12.2.1]{HMS} compare the integral and cohomological descriptions of effective periods.
-Our main input is a Mumford--Tate form of Grothendieck's period conjecture for the systems $\HH$ of Section~\ref{sec:input}.
-Proposition~\ref{prop:geo}(1) identifies the $k$-locus of the inverse comparison matrix with its Mumford--Tate orbit after extension to $\C$.
-The classical motivic formulation uses a torsor under the motivic Galois group \cite[\S1.4]{Andre}.
-Our application uses the group and class of realizations specified in \eqref{eq:torsor}.
+\subsection{Relation to earlier results}\label{ss:earlier}
+The inputs from arithmetic tensor geometry are the archimedean comparison,
+realization, and path results of \cite{ATG,Mon,Odd}, which at the time of
+writing are preprint releases that have not yet undergone formal peer
+refereeing. The results of this paper are derived from the four statements collected in
+Proposition~\ref{prop:inputs}, together with the properties of path series
+recalled in Section~\ref{sec:paths}. These are taken from \cite{ATG} and are
+not reproved here. The first statement identifies the $k$-Zariski closure of a period
+matrix with a full coset of its Mumford--Tate group. This is a statement of the
+form predicted by Grothendieck's period conjecture, with the Mumford--Tate
+group in the role of the motivic Galois group, and every independence and
+primality assertion below rests on it. What is proved in this paper is the
+passage from these inputs to divisibility in $\cP$.
 
-The precise input is \lean{ArchTheorem.assembled}, which supplies \lean{RSys.ArchComparison} at $k$.
-Theorem~7.3 of \cite{Mon} is an orbit bound and does not alone
-identify the group in \eqref{eq:torsor}. The pinned scope statement
-\cite{OAI} explicitly excludes the monodromy theorem for period relations
-from its Comparator challenges. Thus running those challenges alone does
-not check our input. Appendix~\ref{sec:status} describes the direct Lean
-build and its verification limits. This paper draws no conclusion about
-the extent of independent expert review of the upstream work.
+The distinction between a field and its effective subring is essential. The
+results on algebraic independence in \cite{Odd} by themselves give no
+divisibility statement in $\cP$. Goel \cite[Theorem~4.3]{Goel} treats CM
+divisors of powers of $\tau$ and the units after localization. His Question~7.3
+asks about atomicity and about irreducibility of $\log 2$ and $\zeta(3)$.
+Theorems~\ref{thm:variables} and~\ref{thm:bfd} answer both questions
+affirmatively. The bound is specific to each element. We make no assertion of
+a uniform bound on elasticity for the whole ring.
 
-Theorem~1.1 of \cite{Zeta} treats $\pi$ and the odd zeta values.
-Zhang \cite[\S3.1, Theorem 3.1]{Zhang} proves joint algebraic independence of $\pi$, the logarithms of primes and the odd zeta values from $\zeta(3)$ onwards under hypothesis~(F).
-Its two clauses are a fixed-line test and compatibility of the $2$-adic realization with diagrams of cochains.
-Here the orbit identity \eqref{eq:torsor} lets us test relations on the whole group.
-We obtain the logarithm and zeta blocks from truncated paths already in $\HH$ by Proposition~\ref{prop:geo}(4), so we need no separate identification of their $2$-adic subobjects.
-Neither clause of (F) enters as an additional premise.
-The proof still depends on the upstream comparison and path theorems.
-The extra step from algebraic independence to divisibility is the splitting over the effective ring in Proposition~\ref{prop:ambient}.
+\subsection{Proof strategy}\label{ss:strategy}
+The argument has three layers, which we describe in order of increasing
+formality.
 
-For the multiplicative relations of CM periods modulo algebraic factors see Shimura \cite[Theorem 1]{Shimura}.
-Goel \cite[Theorem 4.3]{Goel} treats divisors of powers of $\pi$ and the units after localization.
-His Open Question~7.3 asks whether $\PP$ is atomic and whether $\log 2$ and $\zeta(3)$ are irreducible.
-Theorems~\ref{thm:names} and~\ref{thm:atomic} give primality of both elements and make $\PP$ a bounded factorization domain in the sense of Anderson, Anderson and Zafrullah \cite{AAZ}.
-The bound is element-wise. We make no assertion of a uniform bound on elasticity.
+\emph{The object.} Every effective period is a polynomial in the entries of
+inverse comparison matrices $B_V$; such a matrix expresses an algebraic de
+Rham basis of a system $V$ in a rational Betti basis
+(Proposition~\ref{prop:inputs}(2)). The input from \cite{ATG} describes all
+polynomial relations over $k$ among the entries of $B_V$: they are the
+equations of the coset $\cT_V=G_VB_V$ of the Mumford--Tate group $G_V$.
+Questions about the subring of $\cP$ generated by the entries of $B_V$ thereby
+become questions about polynomial functions on a homogeneous variety, and the
+period point can be moved inside that variety.
 
-\subsection{Proof strategy}
-We use the inverse comparison matrix. Right multiplication changes the de Rham coordinates by algebraic linear combinations and so preserves the effective ring. For path matrices we first remove a power of $\tau$ from each column of the original comparison. A count of the remaining letters controls every entry. This makes it possible to split off the unipotent coordinates without any division in $\PP$. A bracket in degrees three and five singles out $D$. The Tate factor requires a separate character calculation.
+\emph{The mechanism.} We use the inverse comparison matrix and act on it from
+the right. Right multiplication changes the de Rham coordinates by algebraic
+linear combinations and so preserves the effective ring; it is given by
+polynomials in the matrix entries, with no determinant in a denominator. This
+is what keeps $\tau$ out of every denominator. For the path matrices that carry
+the iterated integrals we first remove a power of $\tau$ from each column of
+the original comparison. A count of the remaining letters controls every entry
+(Proposition~\ref{prop:normalized}). This makes it possible to split off the
+unipotent coordinates without any division in $\cP$
+(Proposition~\ref{prop:splitting}): the spectrum of $\cP$ is the product of a
+pro-unipotent group $U_\infty$, whose coordinate ring together with $\tau$
+generates $A$, and a complementary factor.
 
+\emph{The formal consequences.} Polynomial coordinates on $U_\infty$ are the
+same as a basis of linear forms on its Lie algebra. To prescribe a number as a
+coordinate one must show that the linear form computing it is nonzero and is
+independent of the other prescribed forms. For the logarithms of primes this
+is unique factorization of integers, for the odd zeta values it is a sign
+computation, and a bracket in degrees three and five singles out $D$
+(Lemma~\ref{lem:forms}). This proves Theorem~\ref{thm:variables}. The Tate
+factor requires a separate character calculation: a divisor of $\tau^{r}$ is
+an invertible function on the torsor, hence an eigenfunction, and its
+character is recorded by a label that CM abelian varieties realize
+(Theorem~\ref{thm:tate}). A prime ideal of $A$ that does not contain $\tau$
+extends to a prime ideal because the Tate coordinate can be rescaled
+(Lemma~\ref{lem:scaling}); on the divisor $\tau=0$ the CM factors of $\tau$
+produce zero divisors (Lemma~\ref{lem:primes}). Bounded factorization is
+independent of all of this and is proved in Section~\ref{sec:inputs} by
+degenerating the period point along the weight grading.
 
-\section{Geometric inputs and finite comparison loci}\label{sec:input}
+\emph{Logical dependencies.} Theorem~\ref{thm:bfd} uses only
+Proposition~\ref{prop:inputs}; of the unit group it uses only the trivial
+inclusion $k^{\times}\subseteq\cP^{\times}$. Theorem~\ref{thm:tate} and the
+equality $\cP^{\times}=k^{\times}$ also use only
+Proposition~\ref{prop:inputs}. Theorem~\ref{thm:variables} and the
+presentations in Theorem~\ref{thm:extension} use Sections~\ref{sec:paths}
+to~\ref{sec:variables}. Lemma~\ref{lem:primes}, and with it the rest of
+Theorem~\ref{thm:extension}, uses these presentations,
+Lemma~\ref{lem:scaling}, and Theorem~\ref{thm:tate}. There is no circularity.
 
-Appendix~\ref{sec:sources} identifies the precise geometric inputs in the Lean sources for \cite{Mon,MT,Zeta}. We use only the archimedean realization at $k$ and the stated geometric constructions. In particular we do not assume a factorization or independence assertion for the numbers in Theorem~\ref{thm:names}.
+\subsection{Notation}\label{ss:notation}
+Rings are commutative with $1$, and $\NN=\{0,1,2,\dots\}$. For nonzero complex
+numbers we write $a\sim b$ if and only if $a/b\in k^{\times}$; since
+$\cP^{\times}=k^{\times}$, this is the relation of being associated in $\cP$.
+Calligraphic letters denote objects that are fixed throughout: the ring $\cP$,
+the algebras $\cA$ and $\cB$, the set $\cS$, the class $\cH$ of
+Section~\ref{sec:inputs}, the comparison loci $\cT_V$, and the scheme
+$\cX=\Spec\cP$. The italic letter $A$ always stands for one of $\cA$, $\cB$.
+Sans-serif letters such as $\sA$, $\sC_i$, $\sG_i$, $\sF_v$ denote elements of
+the completed word algebra of Section~\ref{sec:paths}, and $\sS$ denotes its
+antipode. Fraktur letters denote ideals. For a word $u$ we write $|u|$ for its
+length, $[u]\sF$ for its coefficient in a series $\sF$, and $\ew$ for the
+empty word. The symbol $\one_{c}$ is $1$ if the condition $c$ holds and $0$
+otherwise, and $M^{\tr}$ is the transpose of a matrix $M$.
 
-\subsection{Systems, cells and comparison loci}
-A framed archimedean system $V$ over $k$ consists of a Betti space
-$V_B=\Q^n$, a de Rham space $V_{\dR}=k^n$, an isomorphism
-$P_V:V_{B,\C}\to V_{\dR,\C}$ and a family of invertible operators
-$h_V(s,t)$ on $V_{B,\C}$ indexed by $(s,t)\in(\C^\times)^2$.
-Put $B_V=P_V^{-1}$ and $V_\C=V_{B,\C}$. A morphism $V\to U$ is a rational Betti matrix
-$f$ intertwining all the operators for which $P_U f B_V$ has entries
-in $k$. Thus a subobject is a rational subspace stable under the
-operators after complexification whose image under $P_V$ is defined
-over $k$. Subquotients are quotients of such subobjects.
+% ---------------------------------------------------------------- sec2
+\section{Geometric inputs and finite comparison loci}\label{sec:inputs}
 
-A \emph{rational cell} is a finite formal chain complex of separated
-schemes of finite type over $\Q$. More precisely, take finitely many
-schemes $X_i$ in degrees $d_i\in\Z$, with a differential of degree
-$-1$ whose entries are integral linear combinations of morphisms
-$X_i\to X_j$ and whose square is zero under bilinear composition.
-Pulling back cochains and totalizing gives Betti and de Rham
-cohomology. A cochain of degree $q$ on $X_i$ contributes to total
-degree $d_i+q$. For example, a map $Y\to X$ in degrees $1,0$
-gives the relative complex.
+We specify the results used from \cite{ATG}. Appendix~\ref{app:sources} records
+the precise declarations. We use only the archimedean realization at $k$ and
+the stated geometric constructions. In particular we do not assume a
+factorization or independence assertion for the numbers in
+Theorem~\ref{thm:variables}.
 
-A \emph{frame} in a fixed total degree chooses a rational Betti
-basis and a de Rham basis over the field of definition of the cell.
-Use the comparison in those bases and extend de Rham scalars to $k$.
-On the Deligne summand $I^{p,q}$ of the mixed Hodge structure the
-operator $h_V(s,t)$ acts by $s^pt^q$. We write
-\[
- F^r=\bigoplus_{p\ge r}\bigoplus_q I^{p,q},\qquad
- W_m=\bigoplus_{p+q\le m} I^{p,q},\qquad \mu_V(s)=h_V(s,1).
-\]
-Let $\HH$ be the smallest class containing the framed systems of all
-rational cells in all total degrees and the trivial line, closed under
-finite sums, tensor products, duals and subquotients. This is
-\lean{MumfordTate.HGeometric}.
+The idea of the section is the following. A period matrix is a single complex
+point $B_V$ of a matrix group. The polynomials over $k$ that vanish at this
+point cut out an algebraic variety $\cT_V$ defined over $k$, and a polynomial
+identity among periods is the same thing as an identity among functions on
+$\cT_V$. The input from \cite{ATG} identifies $\cT_V$: it is a coset of the
+Mumford--Tate group, hence a variety on which that group acts transitively.
+One can then leave the point $B_V$ and move along explicit curves inside
+$\cT_V$, and every identity among periods persists along the curve. Two such curves are used. The
+first rescales the Tate coordinate and yields Lemma~\ref{lem:scaling}. The
+second lets all coordinates of positive weight tend to zero and yields the
+bound of Theorem~\ref{thm:bfd}.
 
-For $M\in\GL_n(\C)$ write $\operatorname{Loc}_k(M)$ for the complex
-points of the smallest closed $k$-subvariety of $\GL_n$ containing $M$.
-Equivalently, impose every relation on $M$ in $k[x_{ij},\det(x)^{-1}]$.
-The Lean definition takes the Zariski closure of the
-$\Aut(\C/k)$-orbit. To see the equivalence, write a function
-vanishing on this orbit as $\sum_j c_j f_j$ with the $c_j$ linearly
-independent over $k$ and the $f_j$ defined over $k$. Then
-$\sum_j\sigma(c_j)f_j(M)=0$ for every $\sigma\in\Aut(\C/k)$.
-The conjugate rows span the full space. Otherwise their span,
-being invariant, has a reduced row echelon basis over the fixed
-field $k$, yielding a nontrivial $k$-linear relation among the
-$c_j$. Thus every $f_j(M)$ vanishes. The matrix version appears
-in \lean{NumericalBridge.closure_iff}.
+\subsection{Conventions}\label{ss:conventions}
+For a system $V$ of \cite{ATG} write $P_V$ for comparison from Betti to de
+Rham coordinates and put $B_V=P_V^{-1}$. A choice of rational Betti basis and
+algebraic de Rham basis is understood. We call $B_V$ the \emph{inverse
+comparison matrix}; its columns express the de Rham basis in Betti
+coordinates. The class $\cH$ is \lean{MumfordTate.HGeometric}, generated by
+the archimedean frames of rational cells and the unit under sums, tensors,
+duals, and subquotients. Its operator $h_V(s,t)$ on the Betti space acts on the
+Deligne summand $I^{p,q}$ by $s^{p}t^{q}$. The Hodge filtration $F^{r}$ is the
+sum over $p\ge r$, and the \emph{weight} of the summand $I^{p,q}$ is $p+q$.
+Write $\mu_V(s)=h_V(s,1)$.
 
-Write $G_V$ for the Mumford--Tate group, the smallest rational
-algebraic subgroup containing the image of $h_V$, and $J_V$ for the
-smallest rational algebraic subgroup containing that image and all
-$B_V\sigma(P_V)$ for $\sigma\in\Aut(\C/k)$. We use the complex
-points of both groups in matrix identities.
+For a complex point $x$ of an affine variety defined over $k$, the
+\emph{$k$-locus} of $x$ is the smallest closed subvariety defined over $k$
+that contains $x$. Equivalently, a polynomial function defined over $k$
+vanishes on the $k$-locus if and only if it vanishes at $x$. This equivalence
+is the only way in which loci are used below.
 
-\begin{proposition}[Geometric inputs]\label{prop:geo}
-The following statements hold for $\HH$.
-\begin{enumerate}
-\item Every $V\in\HH$ has a mixed Hodge structure with weight
-filtration by subobjects and polarizable pure graded pieces. Its
-inverse comparison matrix satisfies
+\begin{proposition}[Geometric inputs]\label{prop:inputs}
+The following statements hold for this class.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.6em]
+\item For $V\in\cH$ the $k$-locus of $B_V$ in the general linear group, after
+extension to $\CC$, is
 \begin{equation}\label{eq:torsor}
-       \T_V:=\operatorname{Loc}_k(B_V)=G_V B_V.
+\cT_V=G_VB_V ,
 \end{equation}
-In \lean{PeriodOrbit.lean}, for a finite index type \lean{n} with
-decidable equality, the two statements are
-\par\begingroup\leancode
-\begin{verbatim}
-theorem comparison {X : HSys n} (hx : HGeometric X) :
-    X.ArchComparison
-theorem inverse_locus {X : HSys n} (hx : HGeometric X) :
-    zClosureOver qbar {X.P⁻¹} = {B | B * X.P ∈ X.mt id}
-\end{verbatim}
-\endgroup
-Here \lean{X.group} denotes $J_V$ and \lean{X.mt id} denotes $G_V$.
-The fields \lean{generic} and \lean{group_eq_of_qbar} of
-\up{MumfordTate/G/ArchDefs}{21}{\lean{RSys.ArchComparison}} give, respectively,
-$\operatorname{Loc}_k(P_V)=P_V J_V$ and $J_V=G_V$.
-\item The entries of $B_V$, as $V$ ranges over the systems in
-$\HH$ satisfying $F^0=V_{B,\C}$ and $B_V\in\operatorname{Mat}_n(\PP)$,
-generate $\PP$ over $k$.
-\item For every CM field $E\subset k$ and CM type $\Phi$ there is $V\in\HH$ with $B_V$ over $\PP$, a $\Q$-basis $b=(b_j)$ of $E$, and a real matrix $J$ such that
+where $G_V$ is the smallest algebraic group over $\QQ$ containing the Hodge
+torus image. The system has a mixed Hodge structure with weight filtration by
+subobjects and polarizable pure graded pieces.
+\item The entries of $B_V$ for systems in $\cH$ with $F^{0}=V_{\CC}$ and all
+entries of $B_V$ in $\cP$ generate $\cP$ over $k$.
+\item For every CM field $E\subset k$ and CM type $\Phi$ there is $V\in\cH$
+with all entries of $B_V$ in $\cP$, a $\QQ$-basis $b=(b_j)$ of $E$, and a real
+matrix $J$ such that
 \begin{align}
- J\,x(b)&=\begin{cases}i\,x(b)&x\in\Phi,\\-i\,x(b)&x\notin\Phi,\end{cases}
- \qquad x:E\hookrightarrow\C, \label{eq:pure}\\
- h_{V^\vee}(s,t)&=\frac{s^{-1}+t^{-1}}2\,1+
-                \frac{s^{-1}-t^{-1}}{2i}\,J . \label{eq:rot}
+J\,\iota(b)&=\begin{cases} \phantom{-}i\,\iota(b) & \iota\in\Phi,\\ -i\,\iota(b) & \iota\notin\Phi,\end{cases}
+\qquad \iota:E\hookrightarrow\CC, \label{eq:J}\\[2pt]
+h_{V^{\vee}}(s,t)&=\frac{s^{-1}+t^{-1}}{2}\,1+\frac{s^{-1}-t^{-1}}{2i}\,J . \label{eq:rotation}
 \end{align}
-Here $x(b)$ is a column vector.
-\item For a finite set of distinct algebraic punctures on the affine line and algebraic tangential endpoints with nonzero directions, the path system at each finite truncation belongs to $\HH$. In de Rham word coordinates its operator is $\diag((st)^{-|u|})$, and its comparison $P_0$ has $(P_0)_{u,v}=\delta_{uv}\tau^{|v|}$ for $|u|\le|v|$. Its rational Betti space in de Rham coordinates contains the coefficient vectors of the corresponding traversals.
+Here $\iota(b)$ is a column vector.
+\item For a finite set of distinct algebraic punctures on the affine line and
+algebraic tangential endpoints with nonzero directions, the path system at
+each finite truncation belongs to $\cH$. In de Rham word coordinates its
+operator is $\diag\bigl((st)^{-|u|}\bigr)$, and its comparison $P_0$ has
+$(P_0)_{u,v}=\delta_{uv}\tau^{|v|}$ for $|u|\le|v|$. Its rational Betti space
+in de Rham coordinates contains the coefficient vectors of the corresponding
+traversals.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For (1) we use the archimedean comparison theorem
-\lean{ArchTheorem.assembled} at $K=k$. This is a Mumford--Tate
-form of Grothendieck's period conjecture for the class $\HH$. The distinction
-from the orbit bound of \cite[Theorem 7.3]{Mon} matters here.
-That bound places the orbit of the connected $2$-adic monodromy
-group inside the period locus of a compatibly presented system.
-It leaves the identification of the group open at that step.
-For the abelian and multiple zeta cases compare \cite[Theorem 1.1 and \S6.1]{MT} and
-\cite[Propositions 4.2 and 5.1]{Zeta}.
+For (1) apply the archimedean comparison theorem at the inclusion $k\le k$
+of $k$ in itself. We retain the full
+\lean{ArchComparison} conclusion, including the twist and group equalities. It
+gives the right torsor $P_VG_V$ for $P_V$, the equality of the system group
+with the Mumford--Tate group over $k$ in this realization, and good weights.
+Inverting the comparison gives \eqref{eq:torsor}. Apply the polarization
+assertion to the graded pieces, which are again in $\cH$. The tensor closure
+used here is the closure theorem for the frame rule.
 
-We recall how the source passes from arithmetic to archimedean
-comparison. Each $V$ is a subquotient of the restriction of a
-geometric system over $\Q$ with its arithmetic realizations.
-For the restriction, the equations defining the locus descend to
-a finite extension of $\Q$, so comparison over number fields gives
-genericity. By the arithmetic comparison theorem, a jump for $\sigma$ fixing $k$ has trivial
-image in the component group since $\sigma$ acts trivially on the
-algebraic numbers. The identity component is the Mumford--Tate group.
-The resulting equality and genericity pass to subquotients by the
-induced representations. See \src{MumfordTate/Realization/SysBase}{72},
-\src{MumfordTate/G/Arch}{69} and
-\src{MumfordTate/G/Torsor}{81}. Inverting $P_VG_V$ gives
-\eqref{eq:torsor}, since inversion is a $k$-automorphism of the
-variety $\GL_n$. The field \lean{weights} gives the filtration by
-subobjects. Apply \lean{polarizable} to each pure graded piece,
-again a member of $\HH$.
+For (2), let $\cP'\subseteq\cP$ be the algebra generated by the indicated
+entries. The cell capture theorem reduces the inclusion $\cP\subseteq\cP'$ to
+inverse entries of rational cell frames in total cohomological degree zero.
+Those frames are geometric by the frame rule. The log comparison theorem and
+the mixed frame assertion in the archimedean realization theorem give
+$F^{0}=V_{\CC}$ for them. The reverse cell theorem places their inverse
+entries in the period ring. The rational-integral presentation of that ring
+agrees with ours by the Boolean sign description of semialgebraic sets, as
+checked in \lean{NumericalBridge.exact_ring}. This argument requires
+effectivity only of the frames used for capture.
 
-For (2), let $R_0$ be the $k$-algebra generated by the indicated
-entries. The cell capture theorem expresses each $d$-variable
-rational integral as a rational linear combination of inverse
-entries in total degree zero of rational cells whose terms are
-smooth affine of dimension $m\le d$ in chain degree $-m$.
-The mixed frame and logarithmic comparison theorems give
-$F^0=V_{B,\C}$ for these frames. Reverse comparison places every
-inverse entry of these frames in $\PP$. The equivalence of the two
-semialgebraic presentations of the period ring is
-\lean{NumericalBridge.exact_ring}. Thus $\PP\subseteq R_0$, and
-the reverse inclusion holds by construction.
+For (3) apply CM type realization, CM arithmeticity, and algebraization of the
+theta model. The resulting abelian variety over $k$ has a homology marking
+with complex structure $J$ and basis satisfying \eqref{eq:J}. Choose a Betti
+frame with that marking. The realization theorem supplies its homological
+system. The abelian variety clause of the matching theorem identifies this
+homological system with $V^{\vee}$ for a degree-one cohomological cell frame
+$V$. Its base embedding lands in $k$, whence $V\in\cH$. Reverse cell comparison
+gives the asserted inverse entries. The rotation formula for the homological
+system with the chosen marking gives \eqref{eq:rotation}. Thus the inverse
+entries and the rotation are taken on opposite sides of the duality.
 
-For (3) apply CM type realization, CM arithmeticity and algebraization of the theta model. The resulting abelian variety over $k$ has a homology marking with complex structure $J$ and basis satisfying \eqref{eq:pure}. Choose a Betti frame with that marking. The realization theorem supplies its homological system $X$. The abelian variety clause of the matching theorem identifies $X=V^\vee$ for a degree-one cohomological cell frame $V$. Its base embedding lands in $k$, whence $V\in\HH$. Reverse cell comparison gives the asserted inverse entries. The rotation formula for $X$ with the chosen marking gives \eqref{eq:rot}. Thus the inverse entries and the rotation are taken on opposite sides of the duality.
-
-For (4), \lean{MTPaths} puts each truncated system in the mixed
-Tate class and \lean{MTGeo} puts this class in $\HH$. The factors
-$(st)^{-|u|}$ follow from the word lengths. The free generators of
-the fundamental group given by \lean{FreeLine} yield the
-triangular comparison whose columns span the rational space of
-truncated traversals, by \lean{pathMatrix_spec}. For the relative
-cohomology construction at distinct ordinary endpoints and the
-passage to tangential endpoints in the case of punctures $0,1$, see
-\cite[Proposition 3.2 and \S3.1]{Zeta}. Section~\ref{sec:path}
-details the basis change used here.
+For (4) use the mixed Tate path theorem and the inclusion of the mixed Tate
+predicate in $\cH$. The free-line theorem supplies the description of the
+Betti space. The precise way in which we change the basis is given in
+Section~\ref{sec:paths}.
 \end{proof}
 
-\subsection{Joint loci}
-All applications of \eqref{eq:torsor} to several matrices use their direct sum. The equations setting off-block entries to zero hold on the locus. Each $\T_V$ is geometrically irreducible since it is the locus of a point over the algebraically closed field $k$. In particular $G_V$ is connected. A $k$-point $p$ of $\T_V$ identifies it with $pH_V$, where
-\[
-                   H_V=p^{-1}G_Vp=B_V^{-1}G_VB_V
-\]
-is its right group over $k$. Projection to a sublist maps the joint locus onto the smaller locus. Indeed the image is a translate of the image of a homomorphism of algebraic groups, hence closed, and it contains the generic comparison point. This proves surjectivity for the groups as well. We use the usual closed image theorem and the characteristic-zero theory of linear algebraic groups as in \cite{Milne}.
+Two remarks on how the proposition is read. The entries of $B_V$ are the
+periods of $V$: for instance the Tate line $\QQ(-1)$, of Hodge type $(1,1)$,
+has inverse comparison $\tau$. In (2) the condition $F^{0}=V_{\CC}$ says that
+$p\ge 0$ on every Deligne summand; it is the effectivity condition, and it is
+what makes the cocharacter $\mu_V$ polynomial rather than Laurent polynomial.
 
-\begin{lemma}[Local scaling]\label{lem:scale}
-For each finite subset $F\subset\PP$ there is a $k$-subalgebra $R_F\subset\PP$ containing $F$ and $\tau$, with a homomorphism $H:R_F\to R_F[z]$ over $k$ such that $H_1=\id$ and $H(\tau)=z\tau$.
+\subsection{Joint loci}\label{ss:loci}
+All applications of \eqref{eq:torsor} to several matrices use their direct
+sum. The equations setting off-block entries to zero hold on the locus. Each
+$\cT_V$ is geometrically irreducible since it is the locus of a point over the
+algebraically closed field $k$. In particular $G_V$ is connected. A $k$-point
+$\beta$ of $\cT_V$ identifies it with $\beta H_V$, where
+\[
+H_V=\beta^{-1}G_V\beta=B_V^{-1}G_VB_V
+\]
+is its \emph{right group} over $k$. The second expression shows that $H_V$
+does not depend on $\beta$, and the first that it is defined over $k$. The
+group $G_V$ acts on $\cT_V$ by left multiplication and $H_V$ by right
+multiplication; we refer to $G_V$ as the left group. Projection to a sublist
+maps the joint locus onto the smaller locus. Indeed the image is a translate
+of the image of a homomorphism of algebraic groups, hence closed, and it
+contains the generic comparison point. This proves surjectivity for the groups
+as well. We use the usual closed image theorem and the characteristic-zero
+theory of linear algebraic groups as in \cite{Milne}.
+
+\begin{lemma}[Local scaling]\label{lem:scaling}
+For each finite subset $F\subset\cP$ there is a $k$-subalgebra $S\subset\cP$
+containing $F$ and $\tau$, with a homomorphism $\Theta:S\to S[z]$ of
+$k$-algebras such that $\Theta$ becomes the identity of $S$ on setting $z=1$
+and $\Theta(\tau)=z\tau$.
 \end{lemma}
+
 \begin{proof}
-Choose a finite sum of frames from Proposition~\ref{prop:geo}(2) whose inverse entries generate an algebra containing $F$. Append the Tate line $\Q(-1)$ of Hodge type $(1,1)$ with inverse comparison $\tau$ and Hodge character $st$. It occurs, for example, from the diagonal constituent of a degree-one path and duality. Write $B$ for the joint inverse matrix and $R_F=k[B]$. Since $F^0$ is full, $\mu(z)$ has only nonnegative exponents. Thus $B^{-1}\mu(z)B$ is a polynomial matrix over $\C$, equals $1$ at $1$, and belongs to the right group for $z\ne0$.
+Choose a finite sum of frames from Proposition~\ref{prop:inputs}(2) whose
+inverse entries generate an algebra containing $F$. Append the Tate line
+$\QQ(-1)$ of Hodge type $(1,1)$ with inverse comparison $\tau$ and Hodge
+character $st$. It occurs, for example, from the diagonal constituent of a
+degree-one path and duality. Write $B$ for the joint inverse matrix, $G$ for
+its left group and $H=B^{-1}GB$ for its right group, and let $S=k[B]$ be the
+$k$-algebra generated by the entries of $B$. Since $F^{0}$ is full, $\mu(z)$
+has only nonnegative exponents. Thus $B^{-1}\mu(z)B$ is a polynomial matrix
+over $\CC$, equals $1$ at $z=1$, has the entry $z$ on the Tate line, and
+belongs to the right group for $z\ne 0$. Its determinant is $z^{e}$, where $e$
+is the sum of the exponents of $\mu$.
 
-These properties admit a polynomial matrix $L(z)$ over $k$ of the same degree bound. Indeed, use indeterminate coefficients with the same block pattern, prescribe $L(1)=1$, the entry $z$ on the Tate line and $\det L=z^e$ with $e$ the original determinant exponent. Clear powers of $z$ in defining equations of the right group and set their coefficients to zero. The complex solution just constructed gives a $k$-solution by the Nullstellensatz. Right multiplication $B\mapsto BL(z)$ respects each relation on $B$ for every $z\ne0$, hence identically. This is the required map. In particular $\tau$ is transcendental over $k$.
+These properties admit a polynomial matrix $L(z)$ over $k$ of the same degree
+bound. Indeed, use indeterminate coefficients with the same block pattern,
+prescribe $L(1)=1$, the entry $z$ on the Tate line, and $\det L=z^{e}$ with $e$
+the original determinant exponent. Substitute $L(z)$, and $z^{-e}$ for the
+inverse determinant, into defining equations of the right group, clear powers
+of $z$, and set the coefficients of the resulting polynomials in $z$ to zero.
+All these conditions are polynomial equations over $k$ in the unknown
+coefficients. The complex solution just constructed gives a $k$-solution by
+the Nullstellensatz.
+
+For $z_0\in k^{\times}$ the matrix $L(z_0)$ is a $k$-point of $H$, so
+$BL(z_0)$ lies in $\cT=BH$. Hence every polynomial $r$ over $k$ with $r(B)=0$
+satisfies $r(BL(z_0))=0$ for all $z_0\in k^{\times}$, and therefore
+$r(BL(z))=0$ identically in $z$. Right multiplication $B\mapsto BL(z)$ thus
+respects each relation on $B$ and defines a homomorphism $\Theta:S\to S[z]$.
+It is the identity at $z=1$ because $L(1)=1$, and it sends $\tau$ to $z\tau$
+because of the Tate entry of $L$. This is the required map. In particular
+$\tau$ is transcendental over $k$: a polynomial equation for $\tau$ over $k$
+would be carried by $\Theta$ to the same equation for $z\tau$, identically in
+$z$.
 \end{proof}
 
-\subsection{A bound before choosing the factors}
-\begin{proof}[Proof of Theorem~\ref{thm:atomic}]
-Fix $a\ne0$ and write $a=F(B_V)$ for a polynomial of total degree $e$ using Proposition~\ref{prop:geo}(2). Let $d$ be the largest weight of $V$, adjoining the unit if necessary. We claim that $ed$ suffices.
+\subsection{A bound before choosing the factors}\label{ss:bound}
+We prove Theorem~\ref{thm:bfd}. The idea is to restrict a factorization
+$a=a_1\cdots a_r$ to a polynomial curve in the locus on which $a$ becomes a
+polynomial of controlled degree in the parameter. If no factor is constant on
+the curve, the number of factors is at most that degree. The curve is produced
+by the weight grading, and the factors are prevented from being constant by a
+generic choice of its endpoint.
 
-Given a factorization into nonunits, enlarge $V$ to a finite direct sum $U$ of the same kind such that $a_j=F_j(B_U)$ for all $j$. Set $B=B_U$ and $C(z)=h_U(z,z)$. All weights are nonnegative. Indeed $F^0$ is full and the Hodge numbers of each pure graded piece are symmetric. The image of $C(0)$ is $W_0$, a rational subspace of type $(0,0)$. Its pointwise stabilizer is a rational algebraic group containing the Hodge action. Hence $gC(0)=C(0)$ for every $g\in G_U$.
+\begin{proof}[Proof of Theorem~\ref{thm:bfd}]
+Fix $a\ne 0$ and write $a=F(B_V)$ for a polynomial $F$ over $k$ of total degree
+$e$ using Proposition~\ref{prop:inputs}(2). Let $d$ be the largest weight of
+$V$, adjoining the unit if necessary. We claim that $ed$ suffices.
 
-Put $b_0=C(0)B$. Choose $Q\in\T_U(k)$ such that $F_j(Q)\ne F_j(b_0)$ for every $j$. For a value $F_j(b_0)\notin k$ this is automatic. Otherwise the equality cuts out a proper closed subset since $F_j(B)=a_j\notin k$. There are finitely many such subsets. Write $Q=gB$. Along the polynomial curve $gC(z)B$ the original identity holds for $z\ne0$, hence everywhere. Its endpoints at $0,1$ are $b_0,Q$, so every factor has degree at least one. The original block has degree at most $d$ along the curve, independently of the enlargement. Additivity of polynomial degree gives
+Let $a=a_1\cdots a_r$ be a factorization into nonunits. No $a_j$ lies in $k$:
+it is nonzero because $a\ne0$, and every nonzero element of $k$ is a unit of
+$\cP$. Enlarge $V$ to a finite direct sum $V'$ of the same kind such that
+$a_j=F_j(B_{V'})$ for all $j$, with polynomials $F_j$ over $k$. Set $B=B_{V'}$
+and $C(z)=h_{V'}(z,z)$. All weights are nonnegative. Indeed $F^{0}$ is full,
+so $p\ge0$ on each Deligne summand, and the Hodge numbers of each pure graded
+piece are symmetric, so $q\ge0$ as well. Hence $C(z)$, which acts on $I^{p,q}$
+by $z^{p+q}$, is a polynomial matrix in $z$ with $C(1)=1$, it lies in
+$G_{V'}(\CC)$ for $z\ne0$, and $C(0)$ is the projector onto $I^{0,0}$. The
+image of $C(0)$ is $W_0$, a rational subspace of type $(0,0)$. Its pointwise
+stabilizer is a rational algebraic group containing the Hodge action. Hence
+$gC(0)=C(0)$ for every $g\in G_{V'}$.
+
+Put $b_0=C(0)B$. Choose $b_1\in\cT_{V'}(k)$ such that $F_j(b_1)\ne F_j(b_0)$
+for every $j$. For a value $F_j(b_0)\notin k$ this is automatic, because
+$F_j(b_1)\in k$. Otherwise the equality $F_j(x)=F_j(b_0)$ cuts out a closed
+subset of $\cT_{V'}$ defined over $k$, and this subset is proper since
+$F_j(B)=a_j\notin k$. There are finitely many such subsets, the variety
+$\cT_{V'}$ is irreducible, and its $k$-points are dense; so $b_1$ exists.
+Write $b_1=gB$ with $g\in G_{V'}(\CC)$.
+
+Consider the polynomial curve $z\mapsto gC(z)B$. For $z\ne0$ it lies in
+$\cT_{V'}$. The original identity $F(x|_V)=\prod_jF_j(x)$ holds at $x=B$,
+hence on $\cT_{V'}$, hence along the curve for $z\ne 0$, hence everywhere. The
+endpoints of the curve at $z=0,1$ are $gC(0)B=b_0$ and $gB=b_1$. Each
+polynomial $F_j(gC(z)B)$ therefore takes different values at $z=0$ and $z=1$,
+so every factor has degree at least one. The block of $gC(z)B$ belonging to
+the original system $V$ has entries of degree at most $d$ in $z$,
+independently of the enlargement. Additivity of polynomial degree gives
 \[
-                r\le\sum_j\deg_z F_j(gC(z)B)
-                  =\deg_z F(gC(z)B|_V)\le ed .
+r\le\sum_j\deg_zF_j(gC(z)B)=\deg_zF\bigl(gC(z)B|_V\bigr)\le ed .
 \]
-A longest decomposition of a nonzero nonunit consists of irreducibles.
+Finally, by this bound a nonzero nonunit has a decomposition into nonunits of
+largest possible length. A longest decomposition consists of irreducibles,
+since a factor that is not irreducible could be split further.
 \end{proof}
-\section{Path matrices with controlled entries}\label{sec:path}
 
-\subsection{Convergence and the order convention}
-Affine normalization reduces \eqref{eq:words} to $a=0$, $b=1$ with letters $(w_j-a)/(b-a)$. For a nonempty word, the exact criterion for absolute convergence is
-\begin{equation}\label{eq:ends}
-                       w_1\ne a,\qquad w_d\ne b .
+% ---------------------------------------------------------------- sec3
+\section{Path matrices with controlled entries}\label{sec:paths}
+
+The integrals \eqref{eq:I} are the coefficients of generating series attached
+to paths in a punctured line. In this section they are arranged into a period
+matrix $M$ of a system in $\cH$ whose entries are controlled in two ways.
+First, the column indexed by a word $v$ is divisible by $\tau^{|v|}$. Second,
+once this factor is removed, the entry in row $u$ involves only integrals of
+length at most $|u|-|v|$. The first property reflects the weight. The second
+says that the matrix hides no denominators and no periods of larger length
+than the position of the entry allows. Both are needed in
+Section~\ref{sec:splitting}, where unipotent coordinates are split off without
+dividing by $\tau$. The construction replaces the obvious Betti basis of paths
+by one made of logarithms of loops, which is where the powers of $\tau$ come
+from.
+
+\subsection{Convergence and the order convention}\label{ss:convergence}
+Affine normalization reduces \eqref{eq:I} to $a=0$, $b=1$ with letters
+$(w_j-a)/(b-a)$. For a nonempty word, the exact criterion for absolute
+convergence is
+\begin{equation}\label{eq:conv}
+w_1\ne a,\qquad w_d\ne b .
 \end{equation}
-Indeed, if the first condition fails, restrict the other variables to disjoint ordered compact intervals in $(1/2,1)$. The first integration then diverges logarithmically. The last condition is symmetric. For sufficiency split the simplex according to the number of variables below $1/2$. At the left end the first kernel is bounded and each later one is $O(1/t)$. Successive absolute integrals up to $t$ are $O(t)$ by induction. Reverse the order on the right.
+Indeed, if the first condition fails, restrict the other variables to disjoint
+ordered compact intervals in $(1/2,1)$. The first integration then diverges
+logarithmically. The last condition is symmetric. For sufficiency split the
+simplex according to the number of variables below $1/2$. At the left end the
+first kernel is bounded and each later one is $O(1/t)$. Successive absolute
+integrals up to $t$ are $O(t)$ by induction. Reverse the order on the right.
 
-All these values lie in $\PP$. To see this, take the real and imaginary parts of the kernel, partition according to sign and express each nonnegative integral as the volume under its graph. All the sets so obtained are semialgebraic over the real algebraic numbers, hence rational semialgebraic by isolating real roots and eliminating quantifiers. The same argument applies to logarithms by integrating $\dd z/z$ along polygonal paths with algebraic vertices from $1$ to the required endpoint, allowing an extra integral number of turns. The binary words below treat the multiple zeta values. This also explains why the effective presentation suffices.
+All these values lie in $\cP$. To see this, take the real and imaginary parts
+of the kernel, partition according to sign, and express each nonnegative
+integral as the volume under its graph. All the sets so obtained are
+semialgebraic over the real algebraic numbers, hence rational semialgebraic by
+isolating real roots and eliminating quantifiers. The same argument applies to
+logarithms by integrating $\dd z/z$ along polygonal paths with algebraic
+vertices from $1$ to the required endpoint, allowing an extra integral number
+of turns. The binary words below treat the multiple zeta values. This also
+explains why the effective presentation suffices, and it gives the inclusions
+$\cA\subset\cB\subset\cP$.
 
-Let $q:I\hookrightarrow k$ have finite image disjoint from the open unit interval. Use the completed free associative algebra on letters $X_i$ and truncate by length as needed. Write $[u]F$ for a word coefficient. The series $\Psi$ of the straight traversal from $(0,1)$ to $(1,-1)$ has constant coefficient $1$. The second coordinate of each endpoint is a tangent direction. We multiply traversals with the right factor traversed first. Thus
-\begin{equation}\label{eq:reverse}
- [i_d\cdots i_1]\Psi=I(0,1;(q(i_1),\ldots,q(i_d)))
+Let $(\xi_i)_{i\in I}$ be a finite family of distinct elements of $k$, none of
+them in the open unit interval. Use the completed free associative algebra
+over $\CC$ on letters $X_i$, $i\in I$, and truncate by length as needed. A word
+is written by its indices, so that $i_d\cdots i_1$ stands for
+$X_{i_d}\cdots X_{i_1}$. Write $[u]\sF$ for a word coefficient. The series
+$\sA$ of the straight traversal from $(0,1)$ to $(1,-1)$ has constant
+coefficient $1$. The second coordinate of each endpoint is a tangent
+direction. In the convention of \cite{ATG} the right factor is traversed
+first. Thus
+\begin{equation}\label{eq:straight}
+[i_d\cdots i_1]\sA=I\bigl(0,1;(\xi_{i_1},\dots,\xi_{i_d})\bigr)
 \end{equation}
-whenever \eqref{eq:ends} holds.
+whenever \eqref{eq:conv} holds.
 
-Indeed the forward coefficients solve $F_\varnothing=1$ and
+Indeed the forward coefficients $\alpha_v(t)$, $0<t<1$, which are the word
+coefficients of the partial traversal from $(0,1)$ up to the point $t$, solve
+$\alpha_{\ew}=1$ and
 \[
-                  F'_{iv}(t)=\frac{F_v(t)}{t-q(i)}.
+\alpha_{iv}'(t)=\frac{\alpha_v(t)}{t-\xi_i}.
 \]
-Their initial limit is zero if the last letter avoids $0$, and their final limit is the straight coefficient when the first letter avoids $1$. Induct on prefixes at an interior endpoint. The initial estimate above justifies integration from zero. Slicing off the last variable gives the induction step. Absolute convergence bounds the $L^1$ norm of the final derivative by the absolute simplex integral. The endpoint limits therefore give \eqref{eq:reverse}, including cases where an intermediate prefix has no finite limit at $1$.
+Their initial limit is zero if the last letter avoids $0$, and their final
+limit is the straight coefficient when the first letter avoids $1$. Induct on
+the initial segments $i_j\cdots i_1$ of the traversal, which are the right-hand
+ends of the word, at an interior endpoint $t$. The initial estimate above
+justifies integration from zero. Slicing off the last variable gives the
+induction step. Absolute convergence bounds the $L^{1}$ norm of the final
+derivative by the absolute simplex integral. The endpoint limits therefore
+give \eqref{eq:straight}, including cases where an intermediate initial
+segment has no finite limit at $1$.
 
-\subsection{The filtration}
-Let $L_h$ be the $k$-algebra generated by $\tau$, all segment integrals of lengths $1,\dots,h$, all convergent multiple zeta values of weight at most $h$, and, for $h\ge1$, all $z$ with $\exp z\in k^\times$. In particular $L_0=k[\tau]$. In the numerical criterion this is precisely
-$\lean{lowerWeights}\,\{\tau\}\,(\lean{raw true})\,h$.
+\subsection{The filtration}\label{ss:filtration}
+By a \emph{segment integral of length $d$} we mean an absolutely convergent
+integral \eqref{eq:I} in $d$ variables. Let $L_h$ be the $k$-algebra generated
+by $\tau$, all segment integrals of lengths $1,\dots,h$, all convergent
+multiple zeta values of weight at most $h$, and, for $h\ge1$, all $z$ with
+$\exp z\in k^{\times}$. In particular $L_0=k[\tau]$. In the numerical criterion
+this is precisely \lean{lowerWeights}~$\{\tau\}$~\lean{(raw true)}~$h$. The
+algebras $L_h$ increase with $h$, and their union is $\cB$.
 
-\begin{lemma}\label{lem:regular}
-Every word $u$ satisfies $[u]\Psi\in L_{|u|}$. For the binary alphabet $x=0,y=1$ these coefficients lie in $\A$, with the same bound using only its generators.
+\begin{lemma}\label{lem:coefficients}
+Every word $u$ satisfies $[u]\sA\in L_{|u|}$. For the binary alphabet
+$x=0,y=1$ these coefficients lie in $\cA$, with the same bound using only its
+generators.
 \end{lemma}
-\begin{proof}
-The series is a shuffle character and the singleton coefficients at the two singular endpoints vanish. If the letter $y$ over $1$ occurs, shuffle $y$ with $y^{m-1}v$, where $v$ does not begin in $y$. Exactly $m$ insertions give $y^mv$ and every other term has a shorter initial run. Their sum, including the $m$ terms, is zero. Apply this first to words with no trailing pole over $0$. Then reduce trailing copies of the letter over $0$ by the reversed argument, allowing arbitrary initial letters. The base case is precisely the class already treated. If a pole is missing, omit its reduction. This preserves length.
 
-In the binary case expanding $1/(1-t)$ in its geometric series and integrating in order gives
+\begin{proof}
+The series is a shuffle character: the product of two of its coefficients is
+the sum of its coefficients over the shuffles of the two words. The singleton
+coefficients at the two singular endpoints vanish. By \eqref{eq:straight} the
+coefficient of a word satisfying \eqref{eq:conv} is a segment integral of
+length $|u|$. It remains to reduce every other word to such words of the same
+length.
+
+If the letter $y$ over $1$ occurs, shuffle $y$ with $y^{m-1}v$, where $m\ge1$
+and $v$ does not begin in $y$. Exactly $m$ insertions give $y^{m}v$ and every
+other term has a shorter initial run. Their sum, including the $m$ terms, is
+zero, because it equals $[y]\sA\cdot[y^{m-1}v]\sA$. By induction on $m$ the
+coefficient of $y^{m}v$ is a rational combination of coefficients of words of
+the same length that do not begin in $y$. Apply this first to words with no
+trailing pole over $0$; the reduction does not create one. Then reduce
+trailing copies of the letter over $0$ by the reversed argument, allowing
+arbitrary initial letters. The base case is precisely the class already
+treated. If a pole is missing, omit its reduction. This preserves length.
+
+In the binary case expanding $1/(1-t)$ in its geometric series and integrating
+in order gives
 \begin{equation}\label{eq:mzv}
-     [x^{n_\ell-1}y\cdots x^{n_1-1}y]\Psi
-          =(-1)^\ell Z(n_1,\ldots,n_\ell).
+[x^{n_\ell-1}y\cdots x^{n_1-1}y]\sA=(-1)^{\ell}Z(n_1,\dots,n_\ell).
 \end{equation}
-Each new $y$ adds a positive integer to the running summation index, and each subsequent integration against $\dd t/t$ divides by that index. The signs come from $\dd t/(t-1)$. After extracting them the summands are nonnegative. The endpoint conditions are exactly admissibility. This proves the claim for the convergent coefficients, and the shuffle argument gives the rest.
+Each new $y$ adds a positive integer to the running summation index, and each
+subsequent integration against $\dd t/t$ divides by that index. The signs come
+from $\dd t/(t-1)$. After extracting them the summands are nonnegative. The
+endpoint conditions are exactly admissibility, $n_\ell>1$. In particular the
+weight of a multiple zeta value is the length of the word that represents it.
+This proves the claim for the convergent coefficients, and the shuffle
+argument gives the rest.
 \end{proof}
 
-\subsection{A basis given by inertia}
-Write $\iota$ for the antipode, which acts by signed word reversal and inverts traversal series. For each $i$ we require a traversal $C_i$ from $(0,1)$ to a tangent at $q(i)$ with $[u]C_i\in L_{|u|}$. Choose a Gaussian integer $c$ off all poles so that both open segments $0\to c$ and $c\to q(i)$ avoid the poles. One can take the real part larger than those of all the endpoints and poles, then avoid the finitely many heights determined by collinearities with a distinct pole. This works also for $q(i)=0$.
+\subsection{A basis given by inertia}\label{ss:inertia}
+Write $\sS$ for the antipode, which acts by signed word reversal and inverts
+traversal series: it sends a word $u$ to $(-1)^{|u|}$ times the reversed word,
+and $\sS(\sF)=\sF^{-1}$ when $\sF$ is the series of a traversal. For each $i$
+we require a traversal $\sC_i$ from $(0,1)$ to a tangent at $\xi_i$ with
+$[u]\sC_i\in L_{|u|}$; we call it a \emph{connector}. Choose a Gaussian
+integer $c$ off all poles so that both open segments $0\to c$ and
+$c\to\xi_i$ avoid the poles. One can take the real part larger than those of
+all the endpoints and poles, then avoid the finitely many heights determined
+by collinearities with a distinct pole. This works also for $\xi_i=0$.
 
-For a leg $a\to b$ normalize all the letters by $z\mapsto(z-a)/(b-a)$. The straight traversal $S_{a,b}$ runs from $(a,b-a)$ to $(b,a-b)$. The direction change at $c$ is trivial. At $0$ it has series $E=\exp((\log c)\operatorname{res}_0)$, where the residue is the letter over $0$ if present and zero otherwise. Its nonconstant coefficients are zero or $(\log c)^h/h!$ in degree $h$. Hence
+For a leg $a\to b$ normalize all the letters by $z\mapsto(z-a)/(b-a)$. The
+straight traversal $\sA_{a,b}$ runs from $(a,b-a)$ to $(b,a-b)$; thus
+$\sA=\sA_{0,1}$, and by \eqref{eq:straight} the convergent coefficients of
+$\sA_{a,b}$ are the integrals $I(a,b;w)$. The direction change at $c$ is
+trivial. At $0$ it has series $\sE=\exp((\log c)\res_0)$, where the residue is
+the letter over $0$ if present and zero otherwise. Its nonconstant
+coefficients are zero or $(\log c)^{h}/h!$ in degree $h$. Hence
 \[
-                       C_i=S_{c,q(i)}S_{0,c}E
+\sC_i=\sA_{c,\xi_i}\,\sA_{0,c}\,\sE
 \]
-has the required bounds by Lemma~\ref{lem:regular}, since each coefficient of a product is a finite sum over word splittings. For the binary alphabet we instead take $C_x=1$ and $C_y=\Psi$.
+has the required bounds by Lemma~\ref{lem:coefficients}, since each
+coefficient of a product is a finite sum over word splittings. Recall that the
+right factor is traversed first: $\sC_i$ turns the tangent vector at $0$ from
+$1$ to $c$, runs straight from $0$ to $c$, and then straight from $c$ to
+$\xi_i$. For the binary alphabet we instead take $\sC_x=1$ and $\sC_y=\sA$.
 
-\begin{proposition}[Normalized entries]\label{prop:matrix}
+\begin{proposition}[Normalized entries]\label{prop:normalized}
 At cutoff $d$ define, for $|u|,|v|\le d$,
-\begin{equation}\label{eq:frame}
-  G_i=\iota(C_i)X_i C_i,\qquad
-  F_v=\Psi G_{v_1}\cdots G_{v_m},\qquad
-  M_{u,v}=\tau^{|v|}[u]F_v,\quad m=|v|.
+\begin{equation}\label{eq:M}
+\sG_i=\sS(\sC_i)X_i\sC_i,\qquad \sF_v=\sA\,\sG_{v_1}\cdots\sG_{v_m},\qquad
+M_{u,v}=\tau^{|v|}[u]\sF_v,\quad m=|v| .
 \end{equation}
-The Tate matrix $M$ represents a geometric system. The empty column is the truncated $\Psi$. If $g=|u|-|v|>0$, then
+The Tate matrix $M$ represents a geometric system: it is the comparison
+matrix of the path system of Proposition~\textup{\ref{prop:inputs}(4)} in a
+suitable rational Betti basis. The empty column is the truncated $\sA$. If
+$g=|u|-|v|>0$, then
 \begin{equation}\label{eq:gap}
-                  M_{u,v}/\tau^{|v|}\in L_g .
+M_{u,v}/\tau^{|v|}\in L_g .
 \end{equation}
-For the binary choice of connectors only the generators of $\A$ are needed.
+For the binary choice of connectors only the generators of $\cA$ are needed.
 \end{proposition}
+
+The series $\tau\sG_i$ is the logarithm of the positive loop about $\xi_i$,
+transported to the base point: read from the right, it goes out along
+$\sC_i$, circles $\xi_i$, and returns. For the connectors constructed above
+the base points are thus visited in the order $0\to c\to\xi_i\to c\to0$. The column of $v$ is obtained by
+composing such logarithms in the order $v_m,\dots,v_1$ and then traversing
+$\sA$.
+
 \begin{proof}
-The initial homogeneous term of $F_v$ is $v$. This proves triangularity with diagonal $\tau^{|v|}$. In the truncated algebra a positive loop at the chosen tangent has series $U_i=\exp(\tau X_i)$. Since $(U_i-1)^{d+1}=0$,
+The initial homogeneous term of $\sF_v$ is $v$. This proves triangularity with
+diagonal $\tau^{|v|}$. In the truncated algebra a positive loop at the chosen
+tangent has series $\sU_i=\exp(\tau X_i)$. Since $(\sU_i-1)^{d+1}=0$,
 \[
-        \tau X_i=\sum_{j=1}^d\frac{(-1)^{j+1}}{j}(U_i-1)^j .
+\tau X_i=\sum_{j=1}^{d}\frac{(-1)^{j+1}}{j}(\sU_i-1)^{j}.
 \]
-All nonnegative powers of $U_i$ are loops, including the constant one. Conjugation by the connector puts $\tau G_i$ in the rational span of loops at the common base point. Multiplying such linear combinations and then traversing $\Psi$ places each column of $M$ in the path Betti space of Proposition~\ref{prop:geo}(4).
+All nonnegative powers of $\sU_i$ are loops, including the constant one.
+Conjugation by the connector puts $\tau\sG_i$ in the rational span of loops at
+the common base point. Multiplying such linear combinations and then
+traversing $\sA$ places each column of $M$ in the path Betti space of
+Proposition~\ref{prop:inputs}(4).
 
-Both matrices have as many independent columns over $\Q$ as there are words, since they are invertible over $\C$. Thus their rational column spans coincide. If $P_0$ is the original path comparison, $Q=M^{-1}P_0$ is rational and invertible. The de Rham matrix $MQP_0^{-1}=1$ preserves the degree action. Hence the systems are isomorphic.
+Both matrices have as many independent columns over $\QQ$ as there are words,
+since they are invertible over $\CC$. Thus their rational column spans
+coincide. If $P_0$ is the original path comparison, the matrix $M^{-1}P_0$ is
+therefore rational and invertible; it is the change of Betti basis. In de
+Rham coordinates this change of basis is $M(M^{-1}P_0)P_0^{-1}=1$, which
+preserves the degree action. Hence the systems are isomorphic.
 
-Finally every nonzero term in $[u]F_v$ spends one letter on each of the $|v|$ inserted $X_i$. The other factors share exactly $g$ letters. A piece of length $h$ contributes an element of $L_h\subseteq L_g$, also for an antipode. Summation proves \eqref{eq:gap}. The cancellation is an identity in $\C$ prior to the membership assertion.
+Finally every nonzero term in $[u]\sF_v$ spends one letter on each of the
+$|v|$ inserted $X_i$. The other factors share exactly $g$ letters. A piece of
+length $h$ contributes an element of $L_h\subseteq L_g$, also for an antipode.
+Summation proves \eqref{eq:gap}. The cancellation is an identity in $\CC$
+prior to the membership assertion.
 \end{proof}
 
-\subsection{The finite-source statement}
-In the formal criterion the three path requirements concern a Kummer step, one prescribed binary matrix at each cutoff, and a matrix for every longer admissible word. We spell out their common witness.
+\subsection{The finite-source statement}\label{ss:finitesource}
+In the formal criterion the three path requirements concern a Kummer step, one
+prescribed binary matrix at each cutoff, and a matrix for every longer
+admissible word. We spell out their common witness.
 
-\begin{corollary}\label{cor:source}
-The predicate $\HH$ satisfies $\lean{FiniteSource}$. In particular $\lean{HasFiniteSource}$ holds.
+\begin{corollary}\label{cor:finitesource}
+The predicate $\cH$ satisfies \lean{FiniteSource}. In particular
+\lean{HasFiniteSource} holds.
 \end{corollary}
-\begin{proof}
-Tensor closure and Proposition~\ref{prop:geo}(1)--(3) supply the first four fields. For an admissible one-letter word with value $z$, the degree-one matrix in singleton, empty-word order is $\left(\begin{smallmatrix}\tau&z\\0&1\end{smallmatrix}\right)$. For the binary matrix, \eqref{eq:mzv} and the vanishing singletons identify $\Psi$ with the numerical shuffle regularization, by the two reductions in Lemma~\ref{lem:regular}. The choices $1,\Psi$ in \eqref{eq:frame} give precisely the prescribed columns.
 
-For a word of length $d\ge2$ take its finite range as the alphabet, so that repeated occurrences use the same letter. The marked indices are the empty word and the reversed word, with degrees $0,d$. The required value follows from \eqref{eq:reverse}. With the column index first, the criterion's normalized entry is $\lean{entryRow}(M,v,u)=M_{u,v}/\tau^{|v|}$. Equation~\eqref{eq:gap} holds for every positive gap, including gap one. This supplies all seven requirements for the same predicate.
+\begin{proof}
+Tensor closure and Proposition~\ref{prop:inputs}(1)--(3) supply the first four
+fields. For an admissible one-letter word with value $z$, the degree-one
+matrix in singleton, empty-word order is
+$\bigl(\begin{smallmatrix}\tau&z\\0&1\end{smallmatrix}\bigr)$. For the binary
+matrix, \eqref{eq:mzv} and the vanishing singletons identify $\sA$ with the
+numerical shuffle regularization, by the two reductions in
+Lemma~\ref{lem:coefficients}. The choices $1,\sA$ in \eqref{eq:M} give
+precisely the prescribed columns.
+
+For a word of length $d\ge2$ take its finite range as the alphabet, so that
+repeated occurrences use the same letter. The marked indices are the empty
+word and the reversed word, with degrees $0,d$. The required value follows
+from \eqref{eq:straight}. With the column index first, the criterion's
+normalized entry is $\lean{entryRow}(M,v,u)=M_{u,v}/\tau^{|v|}$.
+Equation~\eqref{eq:gap} holds for every positive gap, including gap one. This
+supplies all seven requirements for the same predicate.
 \end{proof}
-\section{A polynomial factor of the whole ring}\label{sec:split}
 
-We give a direct argument with algebraic groups. It permits the simultaneous choice of the family in Theorem~\ref{thm:names}. For a path comparison as in Section~\ref{sec:path} we take the dual system, whose \emph{inverse} comparison is the transpose of the original comparison.
+% ---------------------------------------------------------------- sec4
+\section{A polynomial factor of the whole ring}\label{sec:splitting}
 
-\subsection{The selected matrices}
-Fix $A=\A$ or $\B$. Use the duals of the binary matrices of Proposition~\ref{prop:matrix} at all cutoffs, the Tate line of type $(1,1)$, and the logarithm blocks
+We give a direct argument with algebraic groups. It permits the simultaneous
+choice of the family in Theorem~\ref{thm:variables}. For a path comparison as
+in Section~\ref{sec:paths} we take the dual system, whose \emph{inverse}
+comparison is the transpose of the original comparison.
+
+The plan is as follows. The matrices that carry the generators of $A$ form a
+tower of systems whose right groups are extensions of a one-dimensional torus,
+acting through the weights, by unipotent groups $U$. The period point of the
+tower has a torus coordinate, which is $\tau$, and a unipotent coordinate $q$;
+the entries of $q$ are polynomials in the generators of $A$ and conversely.
+This gives $A$ the structure of a polynomial ring over $k[\tau]$
+(equation~\eqref{eq:Asplit}). To transport this structure to $\cP$ we need the
+unipotent coordinate to be defined on all of $\Spec\cP$, including the locus
+$\tau=0$ where the torsor description breaks down, and we need a way to move a
+point of $\Spec\cP$ so that its unipotent coordinate becomes trivial. Both are
+achieved with right multiplication, which involves no denominators.
+
+\subsection{The selected matrices}\label{ss:selected}
+Fix $A=\cA$ or $\cB$. Use the duals of the binary matrices of
+Proposition~\ref{prop:normalized} at all cutoffs, the Tate line of type
+$(1,1)$, and the logarithm blocks
 \[
-             B_z=\begin{pmatrix}1&z\\0&\tau\end{pmatrix},
-                         \qquad e^z\in k^\times .
+B_z=\begin{pmatrix}1&z\\0&\tau\end{pmatrix},\qquad e^{z}\in k^{\times}.
 \]
-The logarithm blocks follow from the one-letter case. Indeed a segment not meeting zero gives the integral of $\dd u/u$ with exponential equal to the endpoint ratio. A polygonal path through one algebraic intermediate point suffices, and a change of branch adds an integral multiple of $\tau$. Before taking duals, add the two Kummer extensions by pulling back their direct sum along the diagonal on the trivial quotient and pushing out by addition on the Tate subobject. Adding a rational multiple of $\tau$ is a rational column operation before duality.
+The logarithm blocks follow from the one-letter case. Indeed a segment not
+meeting zero gives the integral of $\dd u/u$ with exponential equal to the
+endpoint ratio. A polygonal path through one algebraic intermediate point
+suffices, and a change of branch adds an integral multiple of $\tau$. Before
+taking duals, add the two Kummer extensions by pulling back their direct sum
+along the diagonal on the trivial quotient and pushing out by addition on the
+Tate subobject. Adding a rational multiple of $\tau$ is a rational column
+operation before duality.
 
-For $A=\B$ include the duals of the remaining matrices in Proposition~\ref{prop:matrix}. In both cases allow the additional blocks constructed in Section~\ref{sec:prescribe}. There are countably many required blocks. In increasing degree order each inverse comparison has the form
-\begin{equation}\label{eq:N}
-       B=D_w(\tau)N,\qquad D_w(t)=\diag(t^{w_j}),\qquad
-       N_{ij}=\delta_{ij}\quad\text{if }w_j\le w_i .
+For $A=\cB$ include the duals of the remaining matrices in
+Proposition~\ref{prop:normalized}. In both cases allow the additional blocks
+constructed in Section~\ref{sec:variables}. There are countably many required
+blocks. In increasing degree order each inverse comparison has the form
+\begin{equation}\label{eq:shape}
+B=\Delta_w(\tau)N,\qquad \Delta_w(t)=\diag(t^{w_j}),\qquad
+N_{ij}=\delta_{ij}\ \text{ if } w_j\le w_i .
 \end{equation}
-The entries of $N$ lie in $A$ by the normalized bound, and the entries of all such $N$ together with $\tau$ generate $A$ by the empty-column formula. All entries of $B$ belong to $\PP$. On these blocks $h(s,1)=BD_w(s)B^{-1}$ by the Tate action and duality.
+Here $w_j$ is the degree of the $j$th basis vector, so that $N$ is unipotent
+and upper triangular by degree. The entries of $N$ lie in $A$ by the
+normalized bound, and the entries of all such $N$ together with $\tau$
+generate $A$ by the empty-column formula. All entries of $B$ belong to $\cP$.
+On these blocks $h(s,1)=B\Delta_w(s)B^{-1}$ by the Tate action and duality.
 
-\subsection{Right groups of the selected systems}
-At a finite stage include the Tate line and write $H$ for the selected right group, using block notation for $B,D_w,N$. The zero entries and diagonal identities in \eqref{eq:N} are polynomial equations with the Tate entry as parameter. They imply that $H$ is upper triangular by degree with diagonal $D_w(t)$ for a common $t\ne0$. It contains $D_w(s)$ for every $s\ne0$, by the Hodge action. Therefore
+For the dual of a path matrix this reads as follows. The inverse comparison is
+$B=M^{\tr}$, so the row of a word $v$ is $\tau^{|v|}$ times the row
+$N_{v,u}=[u]\sF_v$. This entry is $\delta_{uv}$ for $|u|\le|v|$ by the
+triangularity of $M$, and it lies in $A$ otherwise by \eqref{eq:gap}: in
+$L_{|u|-|v|}\subseteq\cB$ in general, and in $\cA$ for the binary matrices by
+the last assertion of Proposition~\ref{prop:normalized}. The row of the empty
+word consists of all coefficients of $\sA$, which by
+\eqref{eq:straight} and \eqref{eq:mzv} include the multiple zeta values in the
+binary case and the integrals \eqref{eq:I}, in normalized form, in general.
+
+\subsection{Right groups of the selected systems}\label{ss:rightgroups}
+At a finite stage include the Tate line and write $H$ for the selected right
+group, using block notation for $B,\Delta_w,N$. The zero entries and diagonal
+identities in \eqref{eq:shape} are polynomial equations with the Tate entry as
+parameter. They imply that $H$ is upper triangular by degree with diagonal
+$\Delta_w(t)$ for a common $t\ne0$. It contains $\Delta_w(s)$ for every
+$s\ne0$, by the Hodge action. Therefore
 \[
-                    H=D_w(\Gm)\ltimes U,\qquad U=\ker(t:H\to\Gm),
+H=\Delta_w(\Gm)\ltimes U,\qquad U=\ker(t:H\to\Gm),
 \]
-where $U$ is unipotent. Choose compatible $k$-points $p$ of the selected loci with Tate coordinate $1$. The projection result in Section~\ref{sec:input} gives successive lifts, and the Tate coordinate can be set at the first stage by the diagonal action.
+where $U$ is unipotent. Choose compatible $k$-points $\beta$ of the selected
+loci with Tate coordinate $1$. The projection result in
+Section~\ref{ss:loci} gives successive lifts, and the Tate coordinate can be
+set at the first stage by the diagonal action.
 
-There is a unique $q\in U(\C)$ with $B=pD_w(\tau)q$. Crucially,
+There is a unique $q\in U(\CC)$ with $B=\beta\Delta_w(\tau)q$. Crucially,
 \begin{equation}\label{eq:q}
-    q=D_w(\tau)^{-1}p^{-1}D_w(\tau)N,\qquad
-    N=D_w(\tau)^{-1}pD_w(\tau)q .
+q=\Delta_w(\tau)^{-1}\beta^{-1}\Delta_w(\tau)N,\qquad
+N=\Delta_w(\tau)^{-1}\beta\,\Delta_w(\tau)q .
 \end{equation}
-Each nonzero entry contributed by $p^{\pm1}$ acquires a factor $\tau^{w_j-w_i}$ with $w_j-w_i\ge0$. Thus both expressions are polynomial in the indicated entries and $\tau$.
+Each nonzero entry contributed by $\beta^{\pm1}$ acquires a factor
+$\tau^{w_j-w_i}$ with $w_j-w_i\ge0$. Thus both expressions are polynomial in
+the indicated entries and $\tau$: the entries of $q$ are polynomials over $k$
+in $\tau$ and the entries of $N$, and conversely.
 
-The map $(t,u)\mapsto pD_w(t)u$ identifies $\Gm\times U$ with the selected locus. Genericity gives injectivity of evaluation at $(\tau,q)$ on $k[t,t^{-1}]\otimes_k k[U]$. Taking the subalgebra with nonnegative powers and then passing to the union gives
-\begin{equation}\label{eq:A}
-                A=k[\tau]\otimes_k k[U_\infty],
-                \qquad k[U_\infty]=\varinjlim k[U].
+The map $(t,u)\mapsto\beta\Delta_w(t)u$ identifies $\Gm\times U$ with the
+selected locus. Genericity gives injectivity of evaluation at $(\tau,q)$ on
+$k[t,t^{-1}]\otimes_kk[U]$. Taking the subalgebra with nonnegative powers and
+then passing to the union gives
+\begin{equation}\label{eq:Asplit}
+A=k[\tau]\otimes_kk[U_\infty],\qquad k[U_\infty]=\varinjlim k[U] .
 \end{equation}
-Here inverse limits of groups mean compatible finite projections. Each regular function is defined at a finite stage. In characteristic zero, exponential and logarithm are inverse polynomial isomorphisms between a unipotent group and its Lie algebra as varieties \cite[Proposition 14.32]{Milne}. Thus $k[U_\infty]$ is the symmetric algebra on $\varinjlim(\Lie U)^*$. The transition maps are onto on $U$, since lifts preserve the Tate coordinate.
+More explicitly, evaluation at $(\tau,q)$ is an isomorphism from
+$k[t]\otimes_kk[U_\infty]$ onto $A$ that sends $t$ to $\tau$. Here inverse
+limits of groups mean compatible finite projections. Each regular function is
+defined at a finite stage. In characteristic zero, exponential and logarithm
+are inverse polynomial isomorphisms between a unipotent group and its Lie
+algebra as varieties \cite[Proposition~14.32]{Milne}. Thus $k[U_\infty]$ is
+the symmetric algebra on $\varinjlim(\Lie U)^{*}$. The transition maps are
+onto on $U$, since lifts preserve the Tate coordinate.
 
-\subsection{Lifting without denominators}
-\begin{proposition}\label{prop:ambient}
-In the notation of \eqref{eq:A} there is a subalgebra $R_A\subset\PP$ containing $\tau$ such that multiplication is an isomorphism
+\subsection{Lifting without denominators}\label{ss:lifting}
+
+\begin{proposition}\label{prop:splitting}
+In the notation of \eqref{eq:Asplit} there is a subalgebra $R_A\subset\cP$
+containing $\tau$ such that multiplication is an isomorphism
 \[
-                     R_A\otimes_k k[U_\infty]\ \simeq\ \PP .
+R_A\otimes_kk[U_\infty]\ \simeq\ \cP .
 \]
-The copy of $k[U_\infty]$ is the one in \eqref{eq:A}.
+The copy of $k[U_\infty]$ is the one in \eqref{eq:Asplit}.
 \end{proposition}
+
 \begin{proof}
-Enlarge the selected lists by successively including frames from Proposition~\ref{prop:geo}(2) whose entries generate $\PP$. Countably many suffice since the rational-integral presentation is countable. Denote the enlarged right groups by $K_j$ and their unipotent radicals by $W_j$. Write $H_j,U_j$ for the selected groups. All projection homomorphisms are onto. For a surjection of connected linear algebraic groups in characteristic zero the unipotent radical maps onto the unipotent radical. Its image is connected, normal and unipotent, and the quotient by that image is a quotient of a reductive group, hence reductive. Here $R_u(H_j)=U_j$ because the quotient by $U_j$ is a torus. Thus $W_j\to U_j$ and the transition maps of the $W_j$ are onto.
+Enlarge the selected lists by successively including frames from
+Proposition~\ref{prop:inputs}(2) whose entries generate $\cP$. Countably many
+suffice since the rational-integral presentation is countable. Denote the
+enlarged right groups by $K_j$ and their unipotent radicals by $W_j$. Write
+$H_j,U_j$ for the selected groups. All projection homomorphisms are onto. For
+a surjection of connected linear algebraic groups in characteristic zero the
+unipotent radical maps onto the unipotent radical. Its image is connected,
+normal, and unipotent, and the quotient by that image is a quotient of a
+reductive group, hence reductive. Here $R_u(H_j)=U_j$ because the quotient by
+$U_j$ is a torus. Thus $W_j\to U_j$ and the transition maps of the $W_j$ are
+onto.
 
 Choose a linear retraction of the injection
 \[
-                 \varinjlim(\Lie U_j)^*\ \longrightarrow\
-                 \varinjlim(\Lie W_j)^* .
+\varinjlim(\Lie U_j)^{*}\ \longrightarrow\ \varinjlim(\Lie W_j)^{*}.
 \]
-The Lie differentials are onto in characteristic zero. For a $k$-algebra $T$, the compatible Lie vectors are $\Hom_k(\varinjlim(\Lie U_j)^*,T)$ and likewise for $W$. Precomposition with the retraction gives a natural linear section. Composing with logarithm and exponential gives a section of varieties $s:U_\infty\to W_\infty$ with $s(1)=1$. Each finite output is polynomial in finitely many input coordinates. No compatibility with group multiplication is required.
+The Lie differentials are onto in characteristic zero. For a $k$-algebra $T$,
+the compatible Lie vectors are $\Hom_k(\varinjlim(\Lie U_j)^{*},T)$ and
+likewise for $W$. Precomposition with the retraction gives a natural linear
+section. Composing with logarithm and exponential gives a section of
+varieties $s:U_\infty\to W_\infty$ with $s(1)=1$. Each finite output is
+polynomial in finitely many input coordinates. No compatibility with group
+multiplication is required.
 
-Let $\mathcal X=\Spec\PP$. The right action of $W_\infty$ extends to $\mathcal X$. Indeed each enlarged inverse comparison matrix $B'$ is sent to $B'w$ at its stage. Every polynomial relation on the entries holds on the invertible locus and hence after this substitution. The formula is polynomial in $B'$ without a determinant denominator, so it defines the action on the affine closure as well. Compatibility on enlarging the list gives the asserted action on $\mathcal X$.
+Let $\cX=\Spec\cP$. The right action of $W_\infty$ extends to $\cX$. Indeed
+each enlarged inverse comparison matrix $B'$ is sent to $B'w$ at its stage.
+Every polynomial relation on the entries holds on the invertible locus and
+hence after this substitution. The formula is polynomial in $B'$ without a
+determinant denominator, so it defines the action on the affine closure as
+well. Compatibility on enlarging the list gives the asserted action on $\cX$.
 
-The inclusion in \eqref{eq:A} gives a map $\rho:\mathcal X\to U_\infty$. Equation~\eqref{eq:q} gives $\rho(xw)=\rho(x)\bar w$, where $\bar w$ is the selected projection of $w$. More precisely, compute $q=D_w(\tau)^{-1}p^{-1}B$ in $\PP[1/\tau]\otimes_k k[W_\infty]$ and use $B\mapsto B\bar w$ with $\tau$ fixed. Both sides belong to $\PP\otimes_k k[W_\infty]$ by \eqref{eq:q} and $A\subseteq\PP$. This ring injects into the localization by flatness over $k$, so the identity holds before localization. Put $\mathcal X_0=\rho^{-1}(1)$. The maps
-\[
- \begin{aligned}
- \mathcal X_0\times U_\infty&\longrightarrow\mathcal X,
-     &(x_0,u)&\longmapsto x_0s(u),\\
- \mathcal X&\longrightarrow\mathcal X_0\times U_\infty,
-     &x&\longmapsto (x\,s(\rho(x))^{-1},\rho(x))
- \end{aligned}
-\]
-are inverse by equivariance. The identities hold on points over every $k$-algebra. In particular no density assumption at $\tau=0$ is needed. Pull back $k[\mathcal X_0]$ by the first component of the second map. Its image $R_A$ contains $\tau$ since $W_\infty$ fixes the Tate coordinate. The product decomposition proves the proposition.
+The inclusion in \eqref{eq:Asplit} gives a map $\rho:\cX\to U_\infty$.
+Equation \eqref{eq:q} gives $\rho(xw)=\rho(x)\bar w$, where $\bar w$ is the
+selected projection of $w$. More precisely, compute
+$q=\Delta_w(\tau)^{-1}\beta^{-1}B$ in $\cP[1/\tau]\otimes_kk[W_\infty]$ and
+use $B\mapsto B\bar w$ with $\tau$ fixed. Both sides belong to
+$\cP\otimes_kk[W_\infty]$ by \eqref{eq:q} and $A\subseteq\cP$. This ring
+injects into the localization by flatness over $k$, so the identity holds
+before localization. Put $\cX_0=\rho^{-1}(1)$. The maps
+\begin{align*}
+\cX_0\times U_\infty&\longrightarrow\cX, & (x_0,u)&\longmapsto x_0\,s(u),\\
+\cX&\longrightarrow\cX_0\times U_\infty, & x&\longmapsto\bigl(x\,s(\rho(x))^{-1},\rho(x)\bigr)
+\end{align*}
+are inverse by equivariance. Indeed $\rho(x\,s(\rho(x))^{-1})=\rho(x)\rho(x)^{-1}=1$
+and $\rho(x_0s(u))=u$, because $s$ is a section. The identities hold on points
+over every $k$-algebra. In particular no density assumption at $\tau=0$ is
+needed. Pull back $k[\cX_0]$ by the first component of the second map. Its
+image $R_A$ contains $\tau$ since $W_\infty$ fixes the Tate coordinate. The
+product decomposition proves the proposition.
 \end{proof}
-\section{Prescribing the numerical variables}\label{sec:prescribe}
 
-We show that the polynomial variables in Section~\ref{sec:split} can be chosen to include $\mathcal S$ in both algebras. The issue is linear independence in the dual of the unipotent Lie algebra, which is stronger here than mere nonvanishing of the period.
+In terms of rings: the values at $\log q$ of a basis of
+$\varinjlim(\Lie U_j)^{*}$ form a set $Y_0\subset A$ for which
+$A=k[\tau,Y_0]$ and $\cP=R_A[Y_0]$ are polynomial presentations. In particular
+$\cP=R_A\otimes_{k[\tau]}A$. Section~\ref{sec:variables} shows that the basis
+can be chosen so that, after a triangular substitution, it contains $\cS$.
 
-\subsection{Two quotients of the binary path}
-Put $X=\zeta(3)$, $Y_5=\zeta(5)$. The additional inverse comparisons we use are
-\begin{equation}\label{eq:named}
- B_n=\begin{pmatrix}1&\zeta(n)\\0&\tau^n\end{pmatrix}
- \quad(n\ge3\text{ odd}),\qquad
- B_*=\begin{pmatrix}
- 1&X&-D/5\\0&\tau^3&\tau^3Y_5\\0&0&\tau^8
- \end{pmatrix}.
+% ---------------------------------------------------------------- sec5
+\section{Prescribing the numerical variables}\label{sec:variables}
+
+We show that the polynomial variables in Section~\ref{sec:splitting} can be
+chosen to include $\cS$ in both algebras. The issue is linear independence in
+the dual of the unipotent Lie algebra, which is stronger here than mere
+nonvanishing of the period.
+
+By Section~\ref{sec:splitting} the polynomial variables of $A$ other than
+$\tau$ are the values at $\log q$ of a basis of linear forms on the Lie
+algebra of $U_\infty$. A prescribed number can be taken as a variable if, up
+to a nonzero scalar factor and to terms in $\tau$ and in variables already
+chosen, it is the value at $\log q$ of a linear form that does not vanish on
+the Lie algebra. Several
+numbers can be taken together if their forms are linearly independent. The
+work therefore has two parts. First, each prescribed number has to occur as an
+entry of a block of the shape \eqref{eq:shape}. For $\zeta(n)$ and $D$ this
+requires two small quotients of the binary path system, constructed in
+Section~\ref{ss:quotients}. Second, the corresponding entries of $\log q$ have
+to be shown nonzero as linear forms, and independent where several of them
+have the same degree. This is Lemma~\ref{lem:forms}.
+
+\subsection{Two quotients of the binary path}\label{ss:quotients}
+The additional inverse comparisons we use are
+\begin{equation}\label{eq:blocks}
+B_n=\begin{pmatrix}1&\zeta(n)\\0&\tau^{n}\end{pmatrix}\quad(n\ge3\text{ odd}),
+\qquad
+B_*=\begin{pmatrix}1&\zeta(3)&-D/5\\0&\tau^{3}&\tau^{3}\zeta(5)\\0&0&\tau^{8}\end{pmatrix}.
 \end{equation}
-Brown's increasing-index convention gives $\zeta(3,5)=D$ \cite[(2.6)]{Brown}.
-For his choice of motivic basis, $\phi^B(\zeta^{\mathfrak m}(3,5))=-5 f_5 f_3$ \cite[(6.2)]{Brown}.
-Thus the motivic lift $-\zeta^{\mathfrak m}(3,5)/5$ of the entry $-D/5$ maps to the word $f_5 f_3$.
-Here juxtaposition denotes concatenation. The shuffle product of the letters is $f_5 f_3+f_3 f_5$.
-We compute the numerical block directly.
+The first is also given by the polylogarithm step at unity in \cite{ATG}. We
+verify both directly. A degree-preserving surjective de Rham projection with
+algebraic entries defines a quotient of Tate systems if it carries the source
+rational column span onto the target one. Indeed its Betti representative is
+then rational and surjective, and in de Rham coordinates it intertwines the
+diagonal torus actions.
 
-A degree-preserving surjective de Rham projection with algebraic entries defines a quotient of Tate systems if it carries the source rational column span onto the target one. Indeed its Betti representative is then rational and surjective, and in de Rham coordinates it intertwines the diagonal torus actions.
+Retain the notation of \eqref{eq:M} for the binary alphabet, with letters
+$x,y$ over $0,1$ and connectors $\sC_x=1$, $\sC_y=\sA$. Thus $\sG_x=x$,
+$\sG_y=\sA^{-1}y\sA$. All nonconstant pure $x$ coefficients of $\sA$ and
+$\sA^{-1}$ vanish, because the singleton coefficient $[x]\sA$ vanishes and
+$\sA$ is a shuffle character. For nonempty $v$,
+\[
+[x^{n-1}y]\sF_v=\one_{v=x^{n-1}y}.
+\]
+To see this, a pure $x$ input ends in $x$, and then so does every word of
+$\sF_v$. An input containing $y$ is $x^{a}yv'$ and
+\[
+\sF_{x^{a}yv'}=\sH_a\,y\,\sF_{v'},\qquad \sH_a=\sA x^{a}\sA^{-1}.
+\]
+The word $x^{n-1}y$ contains a single $y$, so its coefficient in this product
+is $[x^{n-1}]\sH_a\cdot[\ew]\sF_{v'}$. The second factor is $1$ for $v'=\ew$
+and $0$ otherwise. The first is $1$ for $a=n-1$ and $0$ otherwise, by the
+vanishing of the pure $x$ coefficients. The displayed coefficient therefore
+requires $a=n-1$ and $v'=\ew$. Together with \eqref{eq:mzv}, projection to
+$([\ew]f,-[x^{n-1}y]f)$ gives the rational column span of the transpose
+$B_n^{\tr}$. The two nonzero columns are $(1,\zeta(n))^{\tr}$ and
+$(0,-\tau^{n})^{\tr}$, so the second generator changes sign. Taking the dual
+gives $B_n$ as inverse comparison.
 
-Retain the notation of \eqref{eq:frame} and write $e$ for the empty word. Thus $G_x=x$, $G_y=\Psi^{-1}y\Psi$. All nonconstant pure $x$ coefficients of $\Psi$ and $\Psi^{-1}$ vanish. For nonempty $v$,
+For the second block put $\vst=x^{2}y$ and $\wst=x^{4}yx^{2}y$. By
+\eqref{eq:mzv}, $[\vst]\sA=-\zeta(3)$ and $[\wst]\sA=Z(3,5)=D$. Project at
+cutoff eight by
 \[
-              [x^{n-1}y] F_v=\mathbf 1_{v=x^{n-1}y}.
+f\longmapsto\bigl([\ew]f,\ -[\vst]f,\ -[\wst]f/5\bigr)^{\tr}.
 \]
-To see this, a pure $x$ input ends in $x$. An input containing $y$ is $x^a y v'$ and
+The empty input gives $(1,\zeta(3),-D/5)^{\tr}$. For the other columns put
+$a_{pq}=[x^{p}yx^{q}]\sA$. Shuffling with $x$ gives
 \[
-             F_{x^a y v'}=H_a yF_{v'},\qquad H_a=\Psi x^a \Psi^{-1}.
+(p+1)a_{p+1,q}+(q+1)a_{p,q+1}=0,\qquad
+a_{pq}=(-1)^{q+1}\binom{p+q}{p}\zeta(p+q+1)\quad(p+q>0).
 \]
-The displayed coefficient therefore requires $a=n-1$ and $v'=e$. Together with \eqref{eq:mzv}, projection to $([e]f,-[x^{n-1}y]f)$ gives the rational column span of the transpose $B_n^\tr$. The two nonzero columns are $(1,\zeta(n))^\tr$ and $(0,-\tau^n)^\tr$, so the second generator changes sign. Taking the dual gives $B_n$ as inverse comparison.
-
-For the second block put $V=x^2y$ and $W=x^4yx^2y$. Project at cutoff eight by
+The second formula follows from the first and the axis $q=0$, where
+$a_{p,0}=-\zeta(p+1)$ by \eqref{eq:mzv}. The corresponding coefficients of
+$\sA^{-1}$ are $-a_{pq}$. Cutting at the inserted $x^{a}$ gives
 \[
-                    f\longmapsto ([e]f,-[V]f,-[W]f/5)^\tr .
+h_a=[x^{4}yx^{2}]\sH_a=\one_{a\le2}\,a_{4,2-a}-\one_{a\le4}\,a_{4-a,2}
 \]
-The empty input gives $(1,X,-D/5)^\tr$. For the other columns put $a_{pq}=[x^pyx^q]\Psi$. Shuffling with $x$ gives
+with absent terms omitted. Indeed a term of this coefficient corresponds to a
+splitting $x^{4}yx^{2}=u_1x^{a}u_2$ and equals $[u_1]\sA\cdot[u_2]\sA^{-1}$.
+One of $u_1,u_2$ is a pure power of $x$, and the term vanishes unless that
+power is trivial. So only the two boundary splittings contribute: $u_2=\ew$,
+with the inserted block at the end of the final run $x^{2}$, and $u_1=\ew$,
+with the inserted block at the start of the initial run $x^{4}$. For
+$a=0,1,2,3,4$ the values are respectively
+$0,\ 15\zeta(6),\ 5\zeta(5),\ 3\zeta(4),\ \zeta(3)$, and all later ones vanish.
+Now
 \[
- (p+1)a_{p+1,q}+(q+1)a_{p,q+1}=0,\qquad
- a_{pq}=(-1)^{q+1}\binom{p+q}{p}\zeta(p+q+1)
- \quad(p+q>0).
+[\wst]\sF_{x^{a}yv'}=\one_{a=4}\,[\vst]\sF_{v'}+h_a\,\one_{v'=\ew},
 \]
-The second formula follows from the axis $q=0$. The corresponding coefficients of $\Psi^{-1}$ are $-a_{pq}$. Cutting at the inserted $x^a$ gives
-\[
- h_a=[x^4yx^2]H_a=
-       \mathbf1_{a\le2}a_{4,2-a}-\mathbf1_{a\le4}a_{4-a,2}
-\]
-with absent terms omitted. For $a=0,1,2,3,4$ the values are respectively
-$0,15\zeta(6),5Y_5,3\zeta(4),X$ and all later ones vanish. Now
-\[
- [W]F_{x^a y v'}=\mathbf1_{a=4}[V]F_{v'}+h_a\mathbf1_{v'=e}.
-\]
-In particular the two terms cancel for $a=4,v'=e$. If $b_0,b_1,b_2$ denote the columns of $B_*^\tr$, the nonzero projections of $\tau^{|v|}F_v$ are
+where the two terms correspond to the two occurrences of $y$ in
+$\wst=x^{4}\cdot y\cdot\vst=x^{4}yx^{2}\cdot y$ at which the middle factor of
+$\sH_a\,y\,\sF_{v'}$ can be placed. In particular the two terms cancel for
+$a=4$, $v'=\ew$. If $b_0,b_1,b_2$ denote the columns of $B_*^{\tr}$, the
+nonzero projections of $\tau^{|v|}\sF_v$ are as follows:
 \[
 \begin{array}{c|ccccc}
-v&e&xy&x^2y&x^3y&W\\ \hline
-\text{projection}&b_0&b_2/20160&-b_1&-b_2/2400&-b_2/5 .
+v & \ew & xy & x^{2}y & x^{3}y & x^{4}yx^{2}y\\ \hline
+\text{Projection}\rule{0pt}{2.6ex} & b_0 & b_2/20160 & -b_1 & -b_2/2400 & -b_2/5
 \end{array}
 \]
-We used $\zeta(4)=\tau^4/1440$ and $\zeta(6)=-\tau^6/60480$. The image is precisely the required rational span. This proves \eqref{eq:named} by duality. Both blocks satisfy \eqref{eq:N} with normalized entries in $\A$.
+We used $\zeta(4)=\tau^{4}/1440$ and $\zeta(6)=-\tau^{6}/60480$: the third
+coordinates of the last four projections are $-3\tau^{2}\zeta(6)$,
+$-\tau^{3}\zeta(5)$, $-\tfrac35\tau^{4}\zeta(4)$, and $-\tfrac15\tau^{8}$. The
+image is precisely the required rational span. This proves \eqref{eq:blocks}
+by duality. Both blocks satisfy \eqref{eq:shape} with normalized entries in
+$\cA$.
 
-\subsection{The independent linear forms}
-Conjugation $u\mapsto D_w(t)^{-1}uD_w(t)$ gives $\Lie U$ a grading by strictly positive gaps $w_j-w_i$. An entry of $\log q$ as a linear form means $L\mapsto L_{ij}$ on $\Lie U$, evaluated at $\log q$. We use the following elementary consequence of rationality of the \emph{left} group.
+\subsection{The independent linear forms}\label{ss:forms}
+Conjugation $u\mapsto\Delta_w(t)^{-1}u\,\Delta_w(t)$ gives $\Lie U$ a grading
+by strictly positive gaps $w_j-w_i$. An entry of $\log q$ as a linear form
+means $L\mapsto L_{ij}$ on $\Lie U$, evaluated at $\log q$. We use the
+following elementary consequence of rationality of the \emph{left} group.
 
-\begin{lemma}\label{lem:rank}
-On the blocks for prime logarithms the $01$ entries of $\log q$ are linearly independent linear coordinates on the Lie algebra. On each $B_n$ the $01$ entry is nonzero as a linear form. On $B_*$ the $02$ entry of $\log q$ is nonzero as a linear form of degree eight.
+\begin{lemma}\label{lem:forms}
+On the blocks for prime logarithms the $01$ entries of $\log q$ are linearly
+independent linear coordinates on the Lie algebra. On each $B_n$ the $01$
+entry is nonzero as a linear form. On $B_*$ the $02$ entry of $\log q$ is
+nonzero as a linear form of degree eight.
 \end{lemma}
+
 \begin{proof}
-Work at a finite stage containing the desired blocks. Let $\varepsilon=D_w(-1)$ and $g=B\varepsilon B^{-1}\in G(\C)$. Since $G$ is defined over $\Q$, $\bar g g\in G(\C)$ and it has identity diagonal. On a block $\left(\begin{smallmatrix}1&z\\0&\tau^n\end{smallmatrix}\right)$ with $n$ odd and $z$ real,
+Work at a finite stage containing the desired blocks. Let
+$\varepsilon=\Delta_w(-1)$ and $g=B\varepsilon B^{-1}\in G(\CC)$; this is the
+element $h(-1,1)$ of the Hodge torus. Since $G$ is defined over $\QQ$,
+$\bar gg\in G(\CC)$ and it has identity diagonal. On a block
+$\bigl(\begin{smallmatrix}1&z\\0&\tau^{n}\end{smallmatrix}\bigr)$ with $n$ odd
+and $z$ real,
 \[
- g=\begin{pmatrix}1&-2z/\tau^n\\0&-1\end{pmatrix},
- \qquad \bar g g=\begin{pmatrix}1&-4z/\tau^n\\0&1\end{pmatrix}.
+g=\begin{pmatrix}1&-2z/\tau^{n}\\0&-1\end{pmatrix},\qquad
+\bar gg=\begin{pmatrix}1&-4z/\tau^{n}\\0&1\end{pmatrix},
 \]
-The right element $B^{-1}\bar g g B$ therefore belongs to $U$ and its upper entry is $-4z$. This proves the assertion on each $B_n$.
+because $\overline{\tau^{n}}=-\tau^{n}$. The right element $B^{-1}\bar ggB$
+therefore belongs to $U$ and its upper entry is $-4z$. Its logarithm is an
+element of $\Lie U\otimes\CC$ on which the $01$ entry of the block takes the
+value $-4z$. This proves the assertion on each $B_n$ since $\zeta(n)\ne0$.
 
-For a finite list of prime logarithms apply every $\sigma\in\Aut(\C/\Q)$ to the left element $\bar g g$. The resulting matrices are still in the left group with identity diagonal. The projected right logarithms contain the vectors
+For a finite list of prime logarithms apply every $\sigma\in\Aut(\CC/\QQ)$ to
+the left element $\bar gg$. The resulting matrices are still in the left group
+with identity diagonal. The projected right logarithms contain the vectors
 \[
-             -4\tau\bigl(\sigma(\log p/\tau)\bigr)_p .
+-4\tau\bigl(\sigma(\log p/\tau)\bigr)_{p} .
 \]
-The complex span before the common scalar is stable under all automorphisms over $\Q$ and hence has a basis over $\Q$ because its reduced row echelon form is fixed and $\C^{\Aut(\C/\Q)}=\Q$. The fixed field assertion follows by extending embeddings of algebraic numbers and by changing a transcendence basis. A proper span would give a nonzero rational relation among the $\log p$, contrary to unique factorization of rational integers after clearing denominators and exponentiating.
+The complex span before the common scalar is stable under all automorphisms
+over $\QQ$ and hence has a basis over $\QQ$ because its reduced row echelon
+form is fixed and $\CC^{\Aut(\CC/\QQ)}=\QQ$. The fixed field assertion follows
+by extending embeddings of algebraic numbers and by changing a transcendence
+basis. A proper span would give a nonzero rational relation among the
+$\log p$, contrary to unique factorization of rational integers after clearing
+denominators and exponentiating. Hence the span is everything, and the $01$
+entries of the prime blocks are linearly independent on $\Lie U$.
 
-On $B_*$ the same calculation on the consecutive two-dimensional subquotients yields nonzero $01$ and $12$ entries of the right logarithm, proportional respectively to $X$ and $Y_5$. Their degrees are $3$ and $5$. The homogeneous components in these degrees therefore project to nonzero multiples of the matrix units $E_{01}$ and $E_{12}$ on this block. Indeed, the $12$ block is $\tau^3$ times a step of gap five and the two sign changes cancel in $\bar g g$. The two projections are $-4XE_{01}$ and $-4Y_5 E_{12}$, so their bracket projects to $16XY_5E_{02}\ne0$. This argument does not presuppose any independence of $D$.
+On $B_*$ the same calculation on the consecutive two-dimensional subquotients
+yields nonzero $01$ and $12$ entries of the right logarithm, proportional
+respectively to $\zeta(3)$ and $\zeta(5)$. Their degrees are $3$ and $5$. The
+homogeneous components in these degrees, which again lie in
+$\Lie U\otimes\CC$, therefore project to nonzero multiples of the matrix units
+$E_{01}$ and $E_{12}$ on this block. Indeed, the $12$ block is $\tau^{3}$
+times a step of gap five and the two sign changes cancel in $\bar gg$. The two
+projections are $-4\zeta(3)E_{01}$ and $-4\zeta(5)E_{12}$, so their bracket
+projects to $16\,\zeta(3)\zeta(5)E_{02}\ne0$. The bracket is an element of
+$\Lie U\otimes\CC$ of degree eight, so the $02$ entry is a nonzero linear form
+in that degree. This argument does not presuppose any independence of $D$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:names} and the presentations of Theorem~\ref{thm:main}]
-Use the prime logarithm forms, one form for each odd $n\ge3$, and the degree-eight form of Lemma~\ref{lem:rank}. They are independent by the grading and the finite-list assertion. Extend them to a homogeneous basis of the direct limit of the Lie duals. Its evaluation on $\log q$ gives polynomial variables in \eqref{eq:A} and Proposition~\ref{prop:ambient}.
+\begin{proof}[Proof of Theorem~\ref{thm:variables} and the presentations of Theorem~\ref{thm:extension}]
+Use the prime logarithm forms, one form for each odd $n\ge3$, and the
+degree-eight form of Lemma~\ref{lem:forms}. They are independent by the
+grading and the finite-list assertion: forms of different degrees are
+independent, the degrees are $1$ for the prime logarithms, $n$ for $B_n$, and
+$8$ for $B_*$, and in degree one independence is the first assertion of the
+lemma. Extend them to a homogeneous basis of the direct limit of the Lie
+duals. Its evaluation on $\log q$ gives polynomial variables in
+\eqref{eq:Asplit} and Proposition~\ref{prop:splitting}.
 
-For a two-dimensional block the corresponding variable is $z+a\tau^n$ for $a\in k$, by \eqref{eq:q}. Replace it by $z$. On $B_*$ put $a=(p^{-1})_{01}$, $b=(p^{-1})_{12}$ and $c=(p^{-1})_{02}$ on that block. Then
-\[
- \begin{aligned}
- q_{01}&=X+a\tau^3,& q_{12}&=Y_5+b\tau^5,\\
- (\log q)_{02}&=-D/5+a\tau^3Y_5+c\tau^8-\tfrac12q_{01}q_{12}.
- \end{aligned}
-\]
-The last variable can be replaced by $D$ since the coefficient $-1/5$ is a unit and the other terms involve only $\tau,X,Y_5$. These triangular substitutions and their inverses involve finitely many variables at each coordinate. They work over $k[\tau]$ and over $R_A$.
+For a two-dimensional block the corresponding variable is $z+a\tau^{n}$ for
+$a\in k$, by \eqref{eq:q}. Replace it by $z$. On $B_*$ let
+$a=(\beta^{-1})_{01}$, $b=(\beta^{-1})_{12}$, and $c=(\beta^{-1})_{02}$ be the
+entries of $\beta^{-1}$ on that block. Then
+\begin{gather*}
+q_{01}=\zeta(3)+a\tau^{3},\qquad q_{12}=\zeta(5)+b\tau^{5},\\
+(\log q)_{02}=-D/5+a\tau^{3}\zeta(5)+c\tau^{8}-\tfrac12\,q_{01}q_{12} .
+\end{gather*}
+The last variable can be replaced by $D$ since the coefficient $-1/5$ is a
+unit and the other terms involve only $\tau,\zeta(3),\zeta(5)$, that is,
+$\tau$ and variables already prescribed. These triangular substitutions and
+their inverses involve finitely many variables at each coordinate. They work
+over $k[\tau]$ and over $R_A$. The resulting set of variables is the set $Y$
+of Theorem~\ref{thm:extension}.
 
-Collecting all unprescribed variables into the coefficient algebra gives the asserted $R$. For a prime ideal $\mathfrak q\subset k[\mathcal S]$, the quotient of $\PP$ by its extension is $R\otimes_k(k[\mathcal S]/\mathfrak q)$, a domain. Here we use that a tensor product of two $k$-domains over an algebraically closed field is a domain. This follows by reduction to finitely generated subalgebras and irreducibility of products of varieties. In particular each coordinate is a prime element.
+Collecting all unprescribed variables into the coefficient algebra gives the
+asserted $R$. For a prime ideal $\fq\subset k[\cS]$, the quotient of $\cP$ by
+its extension is $R\otimes_k(k[\cS]/\fq)$, a domain. Here we use that a tensor
+product of two $k$-domains over an algebraically closed field is a domain.
+This follows by reduction to finitely generated subalgebras and irreducibility
+of products of varieties. In particular each coordinate is a prime element.
 \end{proof}
-\section{Characters and the divisors of the Tate period}\label{sec:CM}
 
-Identify $\Gamma=\Hom_{\Q}(k,\C)$ with $\Gal(k/\Q)$ and let $c$ be complex conjugation. A label $n:\Gamma\to\N$ is \emph{admissible} if it depends only on the images of finitely many $z\in k$ such that
-$\gamma(\bar z)=\overline{\gamma(z)}$ for every $\gamma\in\Gamma$. It is \emph{balanced of weight $w$} if
+% ---------------------------------------------------------------- sec6
+\section{Characters and the divisors of the Tate period}\label{sec:tate}
+
+It remains to understand how $\tau$ and its powers factor in $\cP$. The
+guiding idea is that a divisor of $\tau^{r}$ is a function on a period torsor
+that has no zeros there, and that a function without zeros on a torsor under
+a connected group is an eigenfunction: the group multiplies it by a character
+$\chi$. The characters that arise in this way are determined by the exponents
+of the Hodge cocharacter $\mu$ and of its conjugates under the automorphisms
+of $\CC$. These exponents form a function $n$ on the Galois group, which we
+call a label. Effectivity makes the label nonnegative, polarizations force
+the values at $\gamma$ and $c\gamma$ to add up to a constant, and abelian
+varieties with complex multiplication realize every label subject to these
+constraints and a finiteness condition. The divisors of $\tau^{r}$, taken up
+to factors in $k^{\times}$, are thereby put in bijection with the labels of
+this kind bounded by $r$, and multiplication of divisors becomes addition of
+labels.
+
+Identify $\Gamma=\Hom_{\QQ}(k,\CC)$ with $\Gal(k/\QQ)$ and let $c$ be complex
+conjugation. A \emph{label} is a function $n:\Gamma\to\NN$. Here $0\in\NN$.
+
+\begin{definition}
+A label $n$ is \emph{admissible} if and only if it depends only on the images
+of finitely many $z\in k$ such that $\gamma(\bar z)=\overline{\gamma(z)}$ for
+every $\gamma\in\Gamma$. It is \emph{balanced of weight $w$} if and only if
 \begin{equation}\label{eq:balanced}
-                       n(\gamma)+n(c\gamma)=w
-                       \quad(\gamma\in\Gamma).
+n(\gamma)+n(c\gamma)=w\qquad(\gamma\in\Gamma).
 \end{equation}
-Here $0\in\N$. A type is an admissible label of weight one. Write $a\sim b$ if $a/b\in k^\times$ for nonzero numbers $a,b$.
+A \emph{type} is an admissible label that is balanced of weight one.
+\end{definition}
 
-\begin{theorem}\label{thm:cm}
-There are nonzero periods $m(n)\in\PP$ indexed by the admissible balanced labels, unique up to $k^\times$ for the character specified below. They satisfy
+Thus a type takes the values $0$ and $1$ only, and it is the indicator
+function of a set that contains exactly one element of each pair
+$\{\gamma,c\gamma\}$. The sum of balanced labels of weights $w$ and $w'$ is
+balanced of weight $w+w'$, and the constant label $r\one$ is balanced of
+weight $2r$. Recall that $a\sim b$ means $a/b\in k^{\times}$ for nonzero
+numbers $a,b$.
+
+\begin{theorem}\label{thm:tate}
+There are nonzero periods $\omega(n)\in\cP$ indexed by the admissible balanced
+labels, unique up to $k^{\times}$ for the character specified below. They
+satisfy
 \[
-       m(0)\sim1,\qquad m(\mathbf1)\sim\tau,\qquad
-       m(n+n')\sim m(n)m(n').
+\omega(0)\sim1,\qquad \omega(\one)\sim\tau,\qquad
+\omega(n+n')\sim\omega(n)\,\omega(n') .
 \]
-Distinct labels give distinct classes. For $0\ne a\in\PP$ and $r\ge0$,
+Distinct labels give distinct classes. For $0\ne a\in\cP$ and $r\ge0$,
 \[
- a\mid \tau^r
- \quad\Longleftrightarrow\quad
- a\sim m(n)\ \text{for some admissible balanced }n
-                         \text{ with }0\le n\le r.
+a\mid\tau^{r}\quad\Longleftrightarrow\quad a\sim\omega(n)\ \text{for some
+admissible balanced $n$ with }0\le n\le r .
 \]
-The irreducibles among all these divisors are precisely the classes of types. None of the divisors is prime.
+The irreducibles among all these divisors are precisely the classes of types.
+None of the divisors is prime.
 \end{theorem}
 
-The length and CM decomposition of divisors of powers of $\pi$ are also treated in \cite[Theorem 4.3]{Goel}. We give the character argument to fix the indexing and to exhibit one system for both algebras.
+The length and CM decomposition of divisors of powers of $\tau$ are also
+treated in \cite[Theorem~4.3]{Goel}. We give the character argument to fix the
+indexing and to exhibit one system for both algebras.
 
-\subsection{A divisor is an eigenfunction}
-Suppose $ab=\tau^r$. Choose one finite sum as in Lemma~\ref{lem:scale} containing the Tate line and writing $a=f(B)$, $b=f'(B)$ as polynomials in inverse entries. Let $\lambda:G\to\Gm$ be the rational character on the Tate line. On the inverse torsor $\T$ the product $ff'$ is the $r$th power of the Tate coordinate. In particular $f$ is a unit on $\T$.
+\subsection{A divisor is an eigenfunction}\label{ss:eigen}
+Suppose $ab=\tau^{r}$ with $a,b\in\cP$. Choose one finite sum as in the proof
+of Lemma~\ref{lem:scaling} containing the Tate line and writing $a=f(B)$,
+$b=\tilde f(B)$ as polynomials in inverse entries. Let $\lambda:G\to\Gm$ be
+the rational character on the Tate line. On the inverse torsor $\cT$ the
+product $f\tilde f$ is the $r$th power of the Tate coordinate. In particular
+$f$ is a unit on $\cT$.
 
-\begin{lemma}\label{lem:eigen}
-There is a character $\chi:G_k\to\Gm$ with $f(gx)=\chi(g)f(x)$ on $\T$.
+\begin{lemma}\label{lem:character}
+There is a character $\chi:G_k\to\Gm$ with $f(gx)=\chi(g)f(x)$ on $\cT$.
 \end{lemma}
+
 \begin{proof}
-For each coefficientwise conjugate $\eta$ of the Hodge torus by an automorphism of $\C/\Q$, the function $f(\eta(s,t)x)$ is a unit in the Laurent polynomial ring over $\C[\T]$. Since the coefficient ring is a domain, this unit is a monomial in $s,t$ multiplied by $f(x)$, as evaluation at $(1,1)$ shows. Thus each such torus preserves the line spanned by $f$. Their closed generated subgroup is $G_\C$. Indeed it is defined over $\Q$ by invariance under all field automorphisms and contains the original Hodge torus. Descent of the closed subgroup can also be seen by taking reduced row echelon bases of its degree-bounded equations in matrix and inverse entries. The stabilizer of the line is closed, so the assertion follows. Evaluation on a $k$-point of $\T$ defines the character over $k$.
+For each coefficientwise conjugate $\eta$ of the Hodge torus by an
+automorphism of $\CC/\QQ$, the function $f(\eta(s,t)x)$ is a unit in the
+Laurent polynomial ring over $\CC[\cT]$. Since the coefficient ring is a
+domain, this unit is a monomial in $s,t$ multiplied by $f(x)$, as evaluation
+at $(1,1)$ shows. Thus each such torus preserves the line spanned by $f$.
+Their closed generated subgroup is $G_{\CC}$. Indeed it is defined over $\QQ$
+by invariance under all field automorphisms and contains the original Hodge
+torus. Descent of the closed subgroup can also be seen by taking reduced row
+echelon bases of its degree-bounded equations in matrix and inverse entries.
+The stabilizer of the line is closed, so the assertion follows. Evaluation on
+a $k$-point of $\cT$ defines the character over $k$.
 \end{proof}
 
-Passage to a larger finite list pulls back the character along a surjection. All comparisons of characters can consequently be made on one joint group. Define
+Passage to a larger finite list pulls back the character along a surjection.
+All comparisons of characters can consequently be made on one joint group.
+Define
 \begin{equation}\label{eq:label}
-   n_a(\gamma)=\langle{}^\gamma\chi,\mu\rangle,\qquad
-             ({}^\gamma\chi)(\mu(z))=z^{n_a(\gamma)} .
+n_a(\gamma)=\langle\conj{\gamma}{\chi},\mu\rangle,\qquad
+(\conj{\gamma}{\chi})(\mu(z))=z^{\,n_a(\gamma)} .
 \end{equation}
-The superscript acts on coefficients. Equivalently use $\chi$ on the coefficientwise conjugate $\,{}^{\widetilde\gamma^{-1}}\mu$, where $\widetilde\gamma$ extends $\gamma$ to $\C$. All exponents of $\mu$ on the capturing system are nonnegative. Evaluating $f$ along this conjugate at $B$ is polynomial in $z$, so $n_a\ge0$. Applying the same argument to $b$ gives $n_a+n_b=r$.
+The superscript acts on coefficients. Equivalently use $\chi$ on the
+coefficientwise conjugate $\conj{\tilde\gamma^{-1}}{\mu}$, where $\tilde\gamma$
+extends $\gamma$ to $\CC$. All exponents of $\mu$ on the capturing system are
+nonnegative. Evaluating $f$ along this conjugate at $B$ is polynomial in $z$,
+so $n_a\ge0$. Applying the same argument to $b$ gives $n_a+n_b=r$; here we
+use that the character of $\tau^{r}$ is $\lambda^{r}$, that $\lambda$ is
+rational, and that $\langle\lambda,\mu\rangle=1$.
 
-\subsection{Polarization and finite dependence}
-We include details of the conjugation issue, since $c$ need not commute with an arbitrary element of $\Gamma$.
+\subsection{Polarization and finite dependence}\label{ss:polarization}
+We include details of the conjugation issue, since $c$ need not commute with
+an arbitrary element of $\Gamma$.
 
-\begin{lemma}\label{lem:polar}
-For the character above there is a single $w\ge0$ such that, for every $\gamma\in\Gamma$,
-\begin{equation}\label{eq:polar}
-              {}^\gamma\chi\,{}^{c\gamma}\chi=\lambda^w .
+\begin{lemma}\label{lem:balanced}
+For the character above there is a single $w\ge0$ such that, for every
+$\gamma\in\Gamma$,
+\begin{equation}\label{eq:product}
+\conj{\gamma}{\chi}\cdot\conj{c\gamma}{\chi}=\lambda^{w} .
 \end{equation}
-The label $n_a$ is admissible and balanced. Two such characters with the same label agree.
+The label $n_a$ is admissible and balanced. Two such characters with the same
+label agree.
 \end{lemma}
+
 \begin{proof}
-The character $\chi$ occurs as a one-dimensional subquotient of a finite sum of tensor powers of the Betti representation. Explicitly, expand $f(gB)$ as $L(gv)$ in such a representation, using one copy for each monomial. In the span of the translates of $v$, quotient by the common kernel of $L\circ g$ for all $g$. Since $L(gv)=f(B)\chi(g)$, the class of $v$ is nonzero and transforms by $\chi$. Intersect with the weight filtration and take the first step giving a nonzero image in this line. Then $\chi$ occurs in a pure graded piece of weight $w$. Its Galois conjugates occur in that same rational representation.
+The character $\chi$ occurs as a one-dimensional subquotient of a finite sum
+of tensor powers of the Betti representation. Explicitly, expand $f(gB)$ as
+$\phi(gv)$ for a vector $v$ and a linear form $\phi$ in such a representation,
+using one copy for each monomial. In the span of the translates of $v$,
+quotient by the common kernel of $\phi\circ g$ for all $g$. Since
+$\phi(gv)=f(B)\chi(g)$, the class of $v$ is nonzero and transforms by $\chi$.
+Intersect with the weight filtration and take the first step giving a nonzero
+image in this line. Then $\chi$ occurs in a pure graded piece of weight $w$.
+Its Galois conjugates occur in that same rational representation.
 
-The pure piece has a rational polarization $Q$ with multiplier $\lambda^w$. Indeed the pairing takes values in $\Q(-w)$ and the character identity for the pairing holds on the Hodge torus, hence on its rational closure. Any complex $G$-stable subspace $L_0$ has a stable complement given by the $Q$-annihilator of $\overline{L_0}$. Indeed let $C=h(i,-i)$ be the Weil operator. If $0\ne y\in L_0$ belongs to the right annihilator, then $\ell=C^{-1}y\in L_0$ and $Q(\bar\ell,C\ell)=0$, contradicting positivity. This splits the subquotients in question. For a nonzero eigenvector $v_\gamma$ of character $\,{}^\gamma\chi$, the Weil operator is scalar on its line. Positivity gives $Q(\bar v_\gamma,v_\gamma)\ne0$. The two characters must therefore multiply to $\lambda^w$, proving \eqref{eq:polar}.
+The pure piece has a rational polarization $Q$ with multiplier $\lambda^{w}$.
+Indeed the pairing takes values in $\QQ(-w)$ and the character identity for
+the pairing holds on the Hodge torus, hence on its rational closure. Any
+complex $G$-stable subspace $L_0$ has a stable complement given by the
+$Q$-annihilator of $\overline{L_0}$. Indeed let $C=h(i,-i)$ be the Weil
+operator. If $0\ne y\in L_0$ belongs to the right annihilator, then
+$\ell=C^{-1}y\in L_0$ and $Q(\bar\ell,C\ell)=0$, contradicting positivity.
+This splits the subquotients in question. For a nonzero eigenvector
+$v_\gamma$ of character $\conj{\gamma}{\chi}$, the Weil operator is scalar on
+its line. Positivity gives $Q(\bar v_\gamma,v_\gamma)\ne0$. The vector
+$\bar v_\gamma$ has character $\conj{c\gamma}{\chi}$. The two characters must
+therefore multiply to $\lambda^{w}$, proving \eqref{eq:product}.
 
-Take a finite Galois extension through which the orbit of $\chi$ factors. Applying $\delta$ to the coefficients in \eqref{eq:polar} and evaluating on $\mu$ yields
+Take a finite Galois extension through which the orbit of $\chi$ factors.
+Applying $\delta$ to the coefficients in \eqref{eq:product} and evaluating on
+$\mu$ yields
 \[
-             n_a(\delta\gamma)+n_a(\delta c\gamma)=w
-                           \quad(\delta,\gamma\in\Gamma).
+n_a(\delta\gamma)+n_a(\delta c\gamma)=w\qquad(\delta,\gamma\in\Gamma).
 \]
-Hence every conjugate of $c$ acts on the argument of $n_a$ by complementing its value. Products of two such involutions preserve it. In the finite Galois group quotient by the normal subgroup generated by these products, complex conjugation is central. The fixed field of that subgroup therefore consists of numbers satisfying the commutation condition above, and $n_a$ factors through this finite quotient. This proves admissibility and \eqref{eq:balanced}.
+Hence every conjugate of $c$ acts on the argument of $n_a$ by complementing
+its value. Products of two such involutions preserve it. In the finite Galois
+group quotient by the normal subgroup generated by these products, complex
+conjugation is central. The fixed field of that subgroup therefore consists
+of numbers satisfying the commutation condition above, and $n_a$ factors
+through this finite quotient. This proves admissibility and
+\eqref{eq:balanced}.
 
-Finally the second torus exponent of $\,{}^\gamma\chi$ is its first exponent after complex conjugation. This follows on the pure graded piece, where conjugation exchanges Hodge bidegrees. Equal labels therefore give equal restrictions to all conjugates of the Hodge torus. These generate $G$ as in Lemma~\ref{lem:eigen}.
+Finally the second torus exponent of $\conj{\gamma}{\chi}$ is its first
+exponent after complex conjugation. This follows on the pure graded piece,
+where conjugation exchanges Hodge bidegrees. Equal labels therefore give
+equal restrictions to all conjugates of the Hodge torus. These generate $G$
+as in Lemma~\ref{lem:character}.
 \end{proof}
 
-Equal characters imply proportional periods over $k$ since the ratio of the two functions is constant on the joint torsor and can be evaluated at a $k$-point. Conversely a scalar relation holds on the locus and forces equal characters.
+Equal characters imply proportional periods over $k$ since the ratio of the
+two functions is constant on the joint torsor and can be evaluated at a
+$k$-point. Conversely a scalar relation holds on the locus and forces equal
+characters. Taking $r=0$ already gives $\cP^{\times}=k^{\times}$: if $ab=1$
+then $n_a+n_b=0$, so $n_a=0$ is the label of the trivial character, and
+$a\sim1$.
 
-\subsection{Realization of the labels}
-\begin{proof}[Proof of Theorem~\ref{thm:cm}]
-A type factors through the embeddings of a finite CM field $E$. Indeed take the normal closure of the field generated by the test numbers and $i$. For a test number $z$ (or $i$) we have $c\gamma\delta(z)=\gamma\delta c(z)=\gamma c\delta(z)$. Complex conjugation commutes with the Galois action there, and is nontrivial. Its fixed field is totally real and the extension is totally imaginary quadratic. Thus the type defines a CM type $\Phi$ on $E$.
+\subsection{Realization of the labels}\label{ss:realization}
+It remains to produce, for every admissible balanced label, a period with
+that label. Types come from abelian varieties with complex multiplication,
+and a general label is a sum of types.
 
-Use the frame of Proposition~\ref{prop:geo}(3) and the row $b^\tr$ from \eqref{eq:pure} at the distinguished inclusion of $E$. For each $\gamma$, the row $\gamma(b)^\tr$ is an eigenrow of $h_V(s,t)$, of eigenvalue $s$ if $\gamma|_E\in\Phi$ and $t$ otherwise. This is the inverse transpose of \eqref{eq:rot}. Hence $b^\tr$ is an eigenrow for every conjugate of the Hodge torus, and so for the generated group. Writing $b^\tr g=\chi(g)b^\tr$ and applying a lift of $\gamma$ to the coefficients gives $\gamma(b)^\tr g=({}^\gamma\chi)(g)\gamma(b)^\tr$ as an identity in $g$ since the group is rational. Choose a nonzero entry of $b^\tr B_V$. This is an element of $\PP$ whose character has precisely the required label. The complementary type gives the complementary label. Their product is proportional to $\tau$ by the character argument. The argument comparing characters applies to these eigenrows directly, since their two exponents are explicit.
+\begin{proof}[Proof of Theorem~\ref{thm:tate}]
+A type factors through the embeddings of a finite CM field $E$. Indeed take
+the normal closure of the field generated by the test numbers and $i$. For a
+test number $z$ (or $i$) we have
+$c\gamma\delta(z)=\gamma\delta c(z)=\gamma c\delta(z)$. Complex conjugation
+commutes with the Galois action there, and is nontrivial. Its fixed field is
+totally real and the extension is totally imaginary quadratic. Thus the type
+defines a CM type $\Phi$ on $E$.
 
-For a label of weight $w$, orient each pair $(\gamma,c\gamma)$ by $\gamma(i)=i$. On this side take the $j$th indicator to be $\mathbf1_{j\le n(\gamma)}$, $1\le j\le w$. On the other side take its complement. Each indicator is admissible and the sum is $n$. Define $m(n)$ as the product of the corresponding periods, using the empty product for $0$. Character uniqueness proves independence of the decomposition up to scalar, multiplicativity, and injectivity. When $n\le r$, the complementary label $r-n$ gives the other factor of $\tau^r$. Conversely Lemmas~\ref{lem:eigen} and \ref{lem:polar} identify any divisor with its realized label.
+Use the frame of Proposition~\ref{prop:inputs}(3) and the row $b^{\tr}$ from
+\eqref{eq:J} at the distinguished inclusion of $E$. For each $\gamma$, the
+row $\gamma(b)^{\tr}$ is an eigenrow of $h_V(s,t)$, of eigenvalue $s$ if
+$\gamma|_E\in\Phi$ and $t$ otherwise. This is the inverse transpose of
+\eqref{eq:rotation}. Hence $b^{\tr}$ is an eigenrow for every conjugate of the
+Hodge torus, and so for the generated group. Writing
+$b^{\tr}g=\chi(g)b^{\tr}$ and applying a lift of $\gamma$ to the coefficients
+gives $\gamma(b)^{\tr}g=(\conj{\gamma}{\chi})(g)\,\gamma(b)^{\tr}$ as an
+identity in $g$ since the group is rational. Choose a nonzero entry of
+$b^{\tr}B_V$. This is an element of $\cP$ whose character has precisely the
+required label. The complementary type gives the complementary label. Their
+product is proportional to $\tau$ by the character argument. The argument
+comparing characters applies to these eigenrows directly, since their two
+exponents are explicit.
 
-Weights add, and weight zero gives precisely units. The layer decomposition shows that the atoms are precisely the weight-one classes. There are at least two different complementary pairs of types, for example those obtained from $\Q(i)$ and $\Q(\sqrt{-2})$. A type divides $\tau$, but cannot divide either member of a different pair since both are irreducible and the labels differ. Thus no type is prime. A prime divisor of a Tate power would have to be one of these atoms, proving the last assertion.
+For a label of weight $w$, orient each pair $(\gamma,c\gamma)$ by
+$\gamma(i)=i$. On this side take the $j$th indicator to be
+$\one_{j\le n(\gamma)}$, $1\le j\le w$. On the other side take its complement.
+Each indicator is admissible and the sum is $n$. Define $\omega(n)$ as the
+product of the corresponding periods, using the empty product for $0$.
+Character uniqueness proves independence of the decomposition up to scalar,
+multiplicativity, and injectivity. When $n\le r$, the complementary label
+$r-n$ gives the other factor of $\tau^{r}$. Conversely
+Lemmas~\ref{lem:character} and~\ref{lem:balanced} identify any divisor with
+its realized label.
+
+Weights add, and weight zero gives precisely units. The layer decomposition
+shows that the atoms are precisely the weight-one classes. There are at least
+two different complementary pairs of types, for example those obtained from
+$\QQ(i)$ and $\QQ(\sqrt{-2})$. A type divides $\tau$, but cannot divide either
+member of a different pair since both are irreducible and the labels differ.
+Thus no type is prime. A prime divisor of a Tate power would have to be one
+of these atoms, proving the last assertion.
 \end{proof}
-\begin{corollary}\label{cor:units}
-The unit group is $\PP^\times=k^\times$. In particular $1/\pi\notin\PP$.
-\end{corollary}
-\begin{proof}
-A unit divides $\tau^0$. The only allowed label in Theorem~\ref{thm:cm} for $r=0$ is the zero label.
-Conversely all nonzero scalars are units. If $1/\pi$ belonged to $\PP$, the period $\tau=2\pi i$ would be a unit, contradicting its nonzero label $\mathbf1$.
-\end{proof}
-\subsection{Euler's lemniscatic product}
-For $j=0,2$ put $E_j=\int_0^1 x^j(1-x^4)^{-1/2}\,\dd x$.
-These are effective periods, since $E_j$ is the area of the rational semialgebraic set
-$0<x<1$, $y>0$, $y^2(1-x^4)<x^{2j}$.
-The substitution $t=x^4$ gives $E_j=\tfrac14\mathrm B((j+1)/4,1/2)$.
-The gamma recurrence gives Euler's identity \cite[(3.1)]{Moll}
-\[
- E_0E_2=\frac{\pi\Gamma(1/4)}{16\Gamma(5/4)}=\frac{\pi}{4},
- \qquad \tau=8i E_0E_2 .
-\]
-In fact $2E_0$ is the real period of $y^2=4x^3-4x$ in \cite[Example 14.4.3]{HMS}.
-By Chudnovsky's theorem as recalled after \cite[Example 14.4.4]{HMS}, $2E_0$ and $\pi$ are algebraically independent.
-Since $k(E_0,E_2)=k(E_0,\pi)$, both $E_j$ are transcendental, hence nonunits.
-Their labels have positive weights adding to two.
-Theorem~\ref{thm:cm} therefore makes each an irreducible, nonprime divisor of $\tau$.
 
-\section{Prime ideals and the exceptional fibre}\label{sec:fibre}
+% ---------------------------------------------------------------- sec7
+\section{Prime ideals and the exceptional fibre}\label{sec:primes}
 
-\begin{lemma}\label{lem:extend}
-Suppose $A=k[\tau,Y]$ and $\PP=R_A[Y]$ are the polynomial presentations above. If $\mathfrak p$ is a prime ideal of $A$, then $\mathfrak p\PP$ is prime exactly when $\tau\notin\mathfrak p$.
+The presentations $A=k[\tau,Y]$ and $\cP=R_A[Y]$ say that $\cP$ is obtained
+from $A$ by enlarging the coefficients from $k[\tau]$ to $R_A$. If $R_A$ were
+a polynomial ring over $k[\tau]$, every prime ideal of $A$ would extend to a
+prime ideal. It is not, and the lemma below locates the failure exactly. Where
+$\tau$ is invertible the scaling map of Lemma~\ref{lem:scaling} lets one
+replace the coordinate $\tau$ of $R_A$ by an independent parameter, which
+separates the two tensor factors and reduces primality to the fact that a
+tensor product of domains over $k$ is a domain. On the fibre $\tau=0$ this is
+impossible, because $\tau$ is a product of two nonunits of $R_A$.
+
+\begin{lemma}\label{lem:primes}
+Suppose $A=k[\tau,Y]$ and $\cP=R_A[Y]$ are the polynomial presentations above.
+If $\fp$ is a prime ideal of $A$, then $\fp\cP$ is prime exactly when
+$\tau\notin\fp$.
 \end{lemma}
+
 \begin{proof}
-Put $I=\mathfrak p\PP$ and $L=A/\mathfrak p$. Suppose first $\tau\notin\mathfrak p$. The domain $R_A$ is torsion-free, hence flat, over the principal ideal domain $k[\tau]$. Since $\PP=R_A\otimes_{k[\tau]}A$, the extension $A\to\PP$ is flat. Multiplication by $\tau$ is injective on $L$, hence also on $\PP/I$. In particular $I$ is saturated with respect to $\tau$.
+Put $I=\fp\cP$ and $L=A/\fp$. Suppose first $\tau\notin\fp$. The domain $R_A$
+is torsion-free, hence flat, over the principal ideal domain $k[\tau]$. Since
+$\cP=R_A\otimes_{k[\tau]}A$, the extension $A\to\cP$ is flat. Multiplication
+by $\tau$ is injective on $L$, hence also on $\cP/I=\cP\otimes_AL$. In
+particular $I$ is saturated with respect to $\tau$.
 
-Put $V=\PP[1/\tau]$. Given $ab\in I$, choose a finite certificate
+Put $\Pt=\cP[1/\tau]$. Given $ab\in I$, choose a finite certificate
 \[
-                ab=\sum_{j=1}^m h_j f_j,\qquad
-              h_j\in\PP,\quad f_j\in\mathfrak p .
+ab=\sum_{j=1}^{m}h_jf_j,\qquad h_j\in\cP,\quad f_j\in\fp .
 \]
-Apply Lemma~\ref{lem:scale} to all coefficients of $a,b,h_j$ in their presentations as polynomials in $Y$ over $R_A$. Write $R_F$ for the resulting algebra and set $R_0=R_F\cap R_A$. There is a homomorphism
+Apply Lemma~\ref{lem:scaling} to all coefficients of $a,b,h_j$ in their
+presentations as polynomials in $Y$ over $R_A$, obtaining $S$ and $\Theta$. Set
+$R_0=S\cap R_A$. There is a homomorphism
 \[
- R_0[Y]\longrightarrow V\otimes_k L,\qquad
- r\longmapsto H(r)(\tau^{-1}\otimes\bar\tau),\qquad
- y\longmapsto 1\otimes\bar y
+R_0[Y]\longrightarrow\Pt\otimes_kL,\qquad
+r\longmapsto\Theta(r)(\tau^{-1}\otimes\bar\tau),\qquad y\longmapsto1\otimes\bar y ,
 \]
-where coefficients of $H(r)$ lie in the first factor and bars denote reduction in $L$. The element $\tau$ maps to $1\otimes\bar\tau$, so all the $f_j$ go to zero. The destination is a domain. Applying the same construction to a hypothetical certificate for $1\in I$ proves properness. In the displayed certificate either $a$ or $b$ maps to zero. Compose with the multiplication map to $V/IV$ induced by the given inclusion of $A$ in $\PP$. This specializes the scaling parameter to $1$ and hence returns the original factor modulo $IV$. Saturation gives $a\in I$ or $b\in I$.
+where coefficients of $\Theta(r)$ lie in the first factor, the scaling
+parameter $z$ is specialized to $\tau^{-1}\otimes\bar\tau$, and bars denote
+reduction in $L$. The element $\tau$ maps to $1\otimes\bar\tau$, so every
+element $f$ of $A$ maps to $1\otimes\bar f$ and all the $f_j$ go to zero. The
+destination is a domain. Applying the same construction to a hypothetical
+certificate for $1\in I$ proves properness. In the displayed certificate
+either $a$ or $b$ maps to zero. Compose with the multiplication map to
+$\Pt/I\Pt$ induced by the given inclusion of $A$ in $\cP$. This specializes
+the scaling parameter to $1$ and hence returns the original factor modulo
+$I\Pt$. Saturation gives $a\in I$ or $b\in I$.
 
-Now suppose $\tau\in\mathfrak p$. Choose $\tau=uv$ with $u,v$ nonunits by Theorem~\ref{thm:cm}. Both belong to $R_A$ by polynomial degree. The map
+Now suppose $\tau\in\fp$. Choose $\tau=uv$ with $u,v$ nonunits by
+Theorem~\ref{thm:tate}. Both belong to $R_A$ by polynomial degree. The map
 \[
-      R_A[Y]\longrightarrow(\PP/\tau\PP)\otimes_k L,\quad
-      r\longmapsto(r\bmod\tau)\otimes1,\quad y\longmapsto1\otimes\bar y
+R_A[Y]\longrightarrow(\cP/\tau\cP)\otimes_kL,\qquad
+r\longmapsto(r\bmod\tau)\otimes1,\qquad y\longmapsto1\otimes\bar y
 \]
-kills $I$. Both factors survive since neither is in $\tau\PP$ by cancellation, and tensoring with $L$ over $k$ preserves nonzero vectors. Their product belongs to $I$. This excludes primality.
+kills $I$. Both factors survive since neither is in $\tau\cP$ by
+cancellation, and tensoring with $L$ over $k$ preserves nonzero vectors. Their
+product belongs to $I$. This excludes primality.
 \end{proof}
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
-A polynomial in any set of variables uses only finitely many. Irreducible factorizations in a finite polynomial subring over $k$ persist on adjoining more indeterminates. Thus $A$ is factorial. For each irreducible $f_j$ not associated to $\tau$, the prime ideal $(f_j)$ omits $\tau$. Lemma~\ref{lem:extend} proves that $f_j$ is prime in $\PP$.
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:extension}]
+A polynomial in any set of variables uses only finitely many. Irreducible
+factorizations in a finite polynomial subring over $k$ persist on adjoining
+more indeterminates. Thus $A$ is factorial. For each irreducible $f_j$ not
+associated to $\tau$, the prime ideal $(f_j)$ omits $\tau$.
+Lemma~\ref{lem:primes} proves that $f_j$ is prime in $\cP$.
 
-If $a b=f$, each retained prime divides one factor. Allocate it to that side and cancel, continuing with multiplicities until the remaining product is associated to $\tau^m$. Theorem~\ref{thm:cm} now gives all divisors, and conversely each listed subproduct times an allowed Tate divisor divides $f$. In an irreducible factorization each retained prime must occur up to a unit. The remaining factors have labels of weight one with sum the constant function $m$, whose weight is $2m$. A decomposition of that label into types gives existence. This proves the formula $r+2m$ and the asserted shape.
+If $ab=f$, each retained prime divides one factor. Allocate it to that side
+and cancel, continuing with multiplicities until the remaining product is
+associated to $\tau^{m}$. Theorem~\ref{thm:tate} now gives all divisors, and
+conversely each listed subproduct times an allowed Tate divisor divides $f$.
+In an irreducible factorization each retained prime must occur up to a unit.
+The remaining factors have labels of weight one with sum the constant label
+$m\one$, whose weight is $2m$; so there are $2m$ of them. A decomposition of
+that label into types gives existence. This proves the formula $r+2m$ and the
+asserted shape. The equality $\cP^{\times}=k^{\times}$ was proved in
+Section~\ref{ss:polarization}.
 \end{proof}
 
-\begin{remark}
-For example $\zeta(3)^2+\log 2$ is prime in $\PP$ because in the smaller polynomial presentation it is monic of degree one in the coordinate $\log 2$, with constant term independent of that coordinate. The element $\tau$ has distinct factorizations of length two. The length formula concerns elements of $\A$ and $\B$ factored in the ambient ring. The element-wise bound of Theorem~\ref{thm:atomic} does not imply equality of lengths throughout $\PP$.
+\begin{remark}\label{rem:examples}
+For example $\zeta(3)^{2}+\log2$ is prime in $\cP$ because in the smaller
+polynomial presentation it is monic of degree one in the coordinate $\log2$,
+with constant term independent of that coordinate. The element $\tau$ has
+distinct factorizations of length two. The length formula concerns elements of
+$\cA$ and $\cB$ factored in the ambient ring. The uniform bound of
+Theorem~\ref{thm:bfd} for a fixed element does not imply equality of lengths
+throughout $\cP$.
 \end{remark}
-\clearpage
-\appendix
-\section{Geometric sources}\label{sec:sources}
-The following locators refer to the Lean sources for family 382 \cite{OAI}. Their common base URL is
-{\footnotesize\par\noindent\url{https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence}\par}
 
-Take the namespace \lean{OAI.NumberTheory.Transcendence} and append \lean{.assembled} to each declaration in the first column. Each file reference links to the corresponding proof in the \lean{Proofs} directory. Append \lean{.lean} to the file names. These are the external theorem applications in Corollary~\ref{cor:source}.
+% ---------------------------------------------------------------- back
+\appendix
+
+\section{Geometric sources}\label{app:sources}
+\enlargethispage{28pt}% two lines: keeps the table with its heading
+
+The following locators refer to \cite{ATG} at the fixed revision
+\begin{center}
+\href{https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence}{\lean{2c4c41bc28c6b9ea621a8ca587988cfff55c269c}}.
+\end{center}
+Take the namespace \lean{OAI.NumberTheory.Transcendence} and append
+\lean{.assembled} to each declaration in the first column. Each file reference
+links to the corresponding proof in the \lean{Proofs} directory. These are the
+external theorem applications in Corollary~\ref{cor:finitesource}.
 
 \begin{center}
-\begingroup\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.24}
-\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
 \toprule
 Declaration & File & Lines\\
 \midrule
-\texttt{MumfordTate.ArchTheorem}&\up{Proofs/GeometricPeriodFields}{1749}{GeometricPeriodFields}&1749--1753\\
-\texttt{KZ.CellCapture}&\up{Proofs/ComparisonAndExponentials}{925}{ComparisonAndExponentials}&925--932\\
-\texttt{Geo.LogComparison}&\up{Proofs/GeometricPeriodFields}{454}{GeometricPeriodFields}&454--460\\
-\texttt{Exponential.Siegel.RealizeType}&\up{Proofs/PeriodsAndApproximation}{155}{PeriodsAndApproximation}&155--157\\
-\texttt{Exponential.Siegel.CMArithmetic}&\up{Proofs/PeriodsAndApproximation}{133}{PeriodsAndApproximation}&133--138\\
-\texttt{Theta.Algebraize}&\up{Proofs/PeriodsAndApproximation}{83}{PeriodsAndApproximation}&83--86\\
-\texttt{RealizationTheory}&\up{Proofs/CommonPeriodFields}{303}{CommonPeriodFields}&303--308\\
-\texttt{MotiveMatch}&\up{Proofs/CommonPeriodFields}{310}{CommonPeriodFields}&310--320\\
-\texttt{MumfordTate.ArchTheory}&\up{Proofs/GeometricPeriodFields}{907}{GeometricPeriodFields}&907--912\\
-\texttt{KZ.CellReverse}&\up{Proofs/ComparisonAndExponentials}{934}{ComparisonAndExponentials}&934--940\\
-\texttt{Curves.FreeLine}&\up{Proofs/CurvePeriodFoundations}{40}{CurvePeriodFoundations}&40--42\\
-\texttt{MixedTate.MTGeo}&\up{Proofs/CommonPeriodFields}{456}{CommonPeriodFields}&456--459\\
-\texttt{MixedTate.MTPaths}&\up{Proofs/CommonPeriodFields}{418}{CommonPeriodFields}&418--422\\
+\lean{MumfordTate.ArchTheorem} & \href{\tns/Proofs/GeometricPeriodFields.lean\#L1749}{GeometricPeriodFields} & 1749--1753\\
+\lean{KZ.CellCapture} & \href{\tns/Proofs/ComparisonAndExponentials.lean\#L925}{ComparisonAndExponentials} & 925--932\\
+\lean{Geo.LogComparison} & \href{\tns/Proofs/GeometricPeriodFields.lean\#L454}{GeometricPeriodFields} & 454--460\\
+\lean{Exponential.Siegel.RealizeType} & \href{\tns/Proofs/PeriodsAndApproximation.lean\#L155}{PeriodsAndApproximation} & 155--157\\
+\lean{Exponential.Siegel.CMArithmetic} & \href{\tns/Proofs/PeriodsAndApproximation.lean\#L133}{PeriodsAndApproximation} & 133--138\\
+\lean{Theta.Algebraize} & \href{\tns/Proofs/PeriodsAndApproximation.lean\#L83}{PeriodsAndApproximation} & 83--86\\
+\lean{RealizationTheory} & \href{\tns/Proofs/CommonPeriodFields.lean\#L303}{CommonPeriodFields} & 303--308\\
+\lean{MotiveMatch} & \href{\tns/Proofs/CommonPeriodFields.lean\#L310}{CommonPeriodFields} & 310--320\\
+\lean{MumfordTate.ArchTheory} & \href{\tns/Proofs/GeometricPeriodFields.lean\#L907}{GeometricPeriodFields} & 907--912\\
+\lean{KZ.CellReverse} & \href{\tns/Proofs/ComparisonAndExponentials.lean\#L934}{ComparisonAndExponentials} & 934--940\\
+\lean{Curves.FreeLine} & \href{\tns/Proofs/CurvePeriodFoundations.lean\#L40}{CurvePeriodFoundations} & 40--42\\
+\lean{MixedTate.MTGeo} & \href{\tns/Proofs/CommonPeriodFields.lean\#L456}{CommonPeriodFields} & 456--459\\
+\lean{MixedTate.MTPaths} & \href{\tns/Proofs/CommonPeriodFields.lean\#L418}{CommonPeriodFields} & 418--422\\
 \bottomrule
-\end{tabular*}
-\endgroup
+\end{tabular}
 \end{center}
 
-For the comparison convention see \src{Groups/RSys/Defs}{263} and \src{MumfordTate/G/ArchDefs}{20}. For capture use \src{MumfordTate/KZ/Capture}{55} and \src{MumfordTate/Realization/ArchPol}{29}. The class \lean{ArchTheory} extends \lean{FrameMixed}, as required in the filtration argument.
+For the comparison convention see
+\href{\tns/Groups/RSys/Defs.lean\#L263}{\pth{Groups/RSys/Defs}} and
+\href{\tns/MumfordTate/G/ArchDefs.lean\#L20}{\pth{MumfordTate/G/ArchDefs}}.
+For capture use
+\href{\tns/MumfordTate/KZ/Capture.lean\#L55}{\pth{MumfordTate/KZ/Capture}} and
+\href{\tns/MumfordTate/Realization/ArchPol.lean\#L29}{\pth{MumfordTate/Realization/ArchPol}}.
+The class \lean{ArchTheory} extends \lean{FrameMixed}, as required in the
+filtration argument.
 
-\begingroup\raggedright
-For the marked CM model use \src{Exponential/CM/Realize}{112}, then \src{MixedTate/AV/RAPI}{155} and \src{MixedTate/AV/XMatch}{31}. The model assertion used here omits the exponential-theory hypothesis. For the path system and the matrix convention see \src{MixedTate/MT/API}{30} and \src{MixedTate/TMatrix/Sys}{28}. For the traversal and the straight series see \src{Curves/Integrals/Traverse}{423} and \src{Curves/Integrals/Straight}{51}.\par\endgroup
-\clearpage
-\section{Formalization and scope}\label{sec:status}
+For the marked CM model use
+\href{\tns/Exponential/CM/Realize.lean\#L112}{\pth{Exponential/CM/Realize}},
+then \href{\tns/MixedTate/AV/RAPI.lean\#L155}{\pth{MixedTate/AV/RAPI}} and
+\href{\tns/MixedTate/AV/XMatch.lean\#L31}{\pth{MixedTate/AV/XMatch}}. The
+model assertion used here omits the exponential-theory hypothesis.
 
-The Lean definition \lean{PeriodFactor.Numbers.P} takes the subalgebra of $\C$ generated over the algebraic closure of $\Q$ in $\C$ by the absolutely convergent integrals of Section~1. Thus the statements about divisors concern actual complex numbers.
+For the path system and the matrix convention see
+\href{\tns/MixedTate/MT/API.lean\#L30}{\pth{MixedTate/MT/API}} and
+\href{\tns/MixedTate/TMatrix/Sys.lean\#L28}{\pth{MixedTate/TMatrix/Sys}}. For
+the traversal and the straight series see
+\href{\tns/Curves/Integrals/Traverse.lean\#L423}{\pth{Curves/Integrals/Traverse}}
+and
+\href{\tns/Curves/Integrals/Straight.lean\#L51}{\pth{Curves/Integrals/Straight}}.
+
+\medskip
+\noindent\emph{Verification note.} The family-382 release documentation
+\cite{ATG} excludes the monodromy theorem for period relations from its
+Comparator statements. Running those statements alone therefore does not check
+the input~\eqref{eq:torsor}. The thirteen declarations tabulated above are all
+taken directly from the pinned Lean sources at revision
+\lean{2c4c41bc28c6b9ea621a8ca587988cfff55c269c}. The formal proof of
+\lean{FiniteSource} applies every one of them, and~\eqref{eq:torsor} is
+supplied by the first, \lean{MumfordTate.ArchTheorem.assembled}.
+The numerical theorem therefore depends on the upstream proofs of these
+declarations; authors and referees should check this dependency directly
+against the pinned repository when checking the upstream build. The build
+described in Appendix~\ref{app:formal} is a local verification record. It is
+not a separate clean rebuild of all dependencies, a Comparator certificate
+for~\eqref{eq:torsor}, or external peer review.
+
+\section{Formalization and scope}\label{app:formal}
+
+The Lean definition \lean{PeriodFactor.Numbers.P} takes the subalgebra of
+$\CC$ generated over the algebraic closure of $\QQ$ in $\CC$ by the absolutely
+convergent integrals of Section~\ref{sec:intro}. Thus the statements about
+divisors concern actual complex numbers.
 
 \subsection{The source}
-Write $p=\lean{MumfordTate.HGeometric}$. In the namespace \lean{NumericalBridge}, the theorem \lean{finiteSource_HGeometric} proves $\lean{FiniteSource}\ p$. There are seven fields. The first four are tensor closure, comparison, capture of the rational integrals, and realization of marked CM types. The last three are the path requirements proved in Corollary~\ref{cor:source}. The same $p$ works for all seven fields. Existential quantification gives \lean{HasFiniteSource}.
+Write $p$ for the predicate \lean{MumfordTate.HGeometric}. In the namespace
+\lean{NumericalBridge}, the theorem \lean{finiteSource_HGeometric} proves
+\lean{FiniteSource}~$p$. There are seven fields. The first four are tensor
+closure, comparison, capture of the rational integrals, and realization of
+marked CM types. The last three are the path requirements proved in
+Corollary~\ref{cor:finitesource}. The same $p$ works for all seven fields.
+Existential quantification gives \lean{HasFiniteSource}.
 
-One difference between the proofs lies in the choice of inertia vectors. In Section~\ref{sec:path} we use a finite logarithm. In the formal proof we interpolate $\exp(m\tau X_i)$ at integral values of $m$ in the truncated word algebra. The coefficient of $m$ is $\tau X_i$. Since the interpolation matrix is rational, this gives a vector in the rational span of the loops. The bound on each normalized entry is \lean{Segment.entry_gap}.
+One difference between the proofs lies in the choice of inertia vectors. In
+Section~\ref{sec:paths} we use a finite logarithm. In the formal proof we
+interpolate $\exp(m\tau X_i)$ at integral values of $m$ in the truncated word
+algebra. The coefficient of $m$ is $\tau X_i$. Since the interpolation matrix
+is rational, this gives a vector in the rational span of the loops. The bound
+on each normalized entry is \lean{Segment.entry_gap}.
 
 \subsection{The numerical conclusions}
-These are the two definitions from \lean{Presentations.lean} and
-\lean{ExactConclusion.lean} in the namespace \lean{NumericalBridge},
-with \lean{PeriodFactor.Numbers} open. Only line breaks have been adjusted.
-\begingroup\leancode
-\begin{verbatim}
-def Paper : Prop :=
-  Target ∧ Simultaneous.Statement ∧ Simultaneous.JointLaw ∧ BoundedPeriods ∧
-    ∀ J : Ideal (Algebra.adjoin k (Set.range Simultaneous.value)), J.IsPrime →
-      (J.map (Algebra.adjoin k (Set.range Simultaneous.value)).val.toRingHom).IsPrime
+The following declarations in \lean{NumericalBridge} have no hypotheses. We
+abbreviate the namespace \lean{PeriodFactor.Numbers} by $N$.
 
-def Conclusions : Prop :=
-  Paper ∧ ExactPresentation.Joint ∧ Question73
-\end{verbatim}
-\endgroup
-The following declarations in \lean{NumericalBridge} have no hypotheses. We abbreviate the namespace \lean{PeriodFactor.Numbers} by $N$.
 \begin{center}
-\small
-\begin{tabular*}{.96\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
 \toprule
 File & Theorem & Conclusion\\
 \midrule
 \lean{FiniteConclusion} & \lean{hasFiniteSource} & \lean{HasFiniteSource}\\
-\lean{FullConclusion} & \lean{numerical_target} & $N$.\lean{Target}\\
+\lean{FullConclusion} & \lean{numerical_target} & $N$\lean{.Target}\\
 \lean{PaperClosed} & \lean{paper} & \lean{Paper}\\
 \lean{ExactClosed} & \lean{conclusions} & \lean{Conclusions}\\
 \lean{ExactClosed} & \lean{answer73} & \lean{Question73}\\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{center}
-The original \lean{Target} includes both numerical laws, the CM classification of Tate divisors, primality of $\log 2,\zeta(3),D$, and Corollary~\ref{cor:22}. The theorem \lean{paper} adds the prescribed family $\mathcal S$, extension of prime ideals from $k[\mathcal S]$, and a degree on $\PP$ additive on nonzero products that bounds the number of nonunit factors. The stronger \lean{conclusions} also records the evaluation maps. For each presentation the map takes $C(r)$ to the given coefficient $r$ and $X_j$ to the chosen variable. Both presentations use the same CM system. The last row extracts atomicity and the two irreducibility assertions of \cite[Open Question 7.3]{Goel}.
 
-\clearpage
-\subsection{What the checks establish}
-The statements above use project definitions. For an independent reading of the mathematical claims, the single file \lean{inspection/EffectivePeriods.lean} imports only Mathlib. It defines $\PP$ from integrals over Boolean combinations of strict polynomial inequalities. It specifies the numbers by their complex values, the two algebras by their generators and the CM labels by finite dependence. Its final proposition in the namespace \lean{PeriodQuestion} is
-\begingroup\leancode
-\begin{verbatim}
-def numericalResults : Prop :=
-  principalResults ∧ Laws.joint ∧ degreeBound ∧ lengthExample ∧ eulerExample
-\end{verbatim}
-\endgroup
-The proof in \lean{EffectiveProof.lean} identifies the two definitions of the ring and derives this proposition from the project. The shorter theorem \lean{answer} gives atomicity and bounded lengths for the ring, as well as primality and irreducibility for the elements with complex values $\log 2$ and $\zeta(3)$. The axiom reports include
-\begingroup\leancode
-\begin{verbatim}
-'PeriodQuestion.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PeriodQuestion.full' depends on axioms: [propext, Classical.choice, Quot.sound]
-\end{verbatim}
-\endgroup
-The same three axioms occur in the five rows above and in \lean{PeriodOrbit.inverse_locus}. The formal degree bound uses an additive degree. The expression $ed$ for a chosen presentation in Theorem~\ref{thm:atomic} is justified by the argument in Section~2. The Euler identity is checked. The application of Chudnovsky's theorem to the two factors is a separate argument.
+The original \lean{Target} includes both numerical laws, the CM classification
+of Tate divisors, primality of $\log2,\zeta(3),D$, and
+Corollary~\ref{cor:example}. The theorem \lean{paper} adds the prescribed
+family $\cS$, extension of prime ideals from $k[\cS]$, and a degree on $\cP$
+additive on nonzero products that bounds the number of nonunit factors. The
+stronger \lean{conclusions} also records the evaluation maps. For each
+presentation the map takes $C(r)$ to the given coefficient $r$ and $X_j$ to
+the chosen variable. Both presentations use the same CM system. The last row
+extracts atomicity and the two irreducibility assertions of
+\cite[Open Question~7.3]{Goel}.
 
-\subsection{Reproduction}
-The selected build compiled 3,061 upstream modules and 497 local modules in Lean 4.34.1. The latter include a module collecting 299 assembly declarations copied verbatim from the pinned sources. The archive includes the extraction script, the exact diff for nine upstream files and the source hashes. The changes concern elaboration, transparency of two aliases and one local heartbeat budget. The mathematical statements of the thirteen inputs are unchanged. All local modules passed kernel replay with the compiled dependencies imported. The inspection modules were checked separately. We do not claim a second independent rebuild of all dependencies, a Comparator certificate for \eqref{eq:torsor}, or external peer review.
+\subsection{Verification}
+Lean~4.34.1 checked the selected proofs of all thirteen results of
+Appendix~\ref{app:sources} and their application to the numerical theorem. The
+build used 3,061 upstream modules and 497 local modules, including 299
+assembly declarations copied from the pinned sources. We adjusted proof
+elaboration, alias transparency, and a local heartbeat budget in nine upstream
+files. The mathematical statements are unchanged. The archive records these
+changes and the source hashes.
 
-The script \lean{reproduction/check_inputs.py} compares the sources with the recorded build inputs, regenerates the selected declarations and applies and reverses the patch in a temporary directory. For a separate check of the statement, \lean{inspection/check_statement.py} compiles and replays the definitions in a Mathlib environment. The command \lean{verify.py selected --inspect} in the build instructions includes the proofs. Source comparison alone does not check a proof.
+The local modules passed kernel replay. The axiom reports for the five rows
+contain only propositional extensionality, classical choice, and quotient
+soundness. The formal proof uses finite comparison matrices, gradings, and
+derivations. The algebraic group arguments in Sections~\ref{sec:splitting}
+to~\ref{sec:tate} give a separate exposition of the numerical results. The
+verification applies to the Lean statements.
 
-\medskip\noindent\textit{Proof archive and source diff.} Both files are fixed by the same repository revision. Start with the archive README for the source checks, compilation and kernel replay.
-\par\smallskip
-{\footnotesize\raggedright\noindent\url{https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip}\par
-\noindent\url{https://github.com/alirezmota-zo/effective-periods/blob/0d267905b359914634e987a6f85da9341eaf33d7/proof/reproduction/upstream.diff}\par}
+\begin{sloppypar}
+For a shorter statement, \lean{inspection/EffectivePeriods.lean} imports only
+Mathlib. It defines the ring using strict polynomial inequalities,
+complements, and intersections. In \lean{inspection/EffectiveProof.lean},
+\lean{same_ring} identifies the rings and \lean{answer} proves the result for
+\lean{Complex.log 2} and \lean{riemannZeta 3}. Both additional modules passed
+replay.
+\end{sloppypar}
 
-\smallskip
-\noindent SHA-256 of the proof archive
-\par\noindent{\leanmono b29f62a8ff1ba83290e24e14e047697e35e592d2d65c6a66f96d677a4581fb31}
 \section*{Contributions}
-Ali Reza Motavalli proposed the research programme, suggested avenues of investigation and examined the relevance of existing results to the proof. OpenAI's ChatGPT developed the arguments, prepared the Lean formalization and drafted the manuscript.
 
-\clearpage
-\begin{thebibliography}{99}
-\footnotesize\raggedright\setlength{\itemsep}{4pt}
-\bibitem{AAZ} D.~D. Anderson, D.~F. Anderson and M. Zafrullah, \emph{Factorization in integral domains}, J. Pure Appl. Algebra \textbf{69} (1990), 1--19. \url{https://doi.org/10.1016/0022-4049(90)90074-R}
-\bibitem{Andre} Y. Andr\'e, \emph{An introduction to motivic zeta functions of motives}, Clay Math. Proc. \textbf{12} (2010), 3--17. \url{https://www.claymath.org/wp-content/uploads/2022/03/cmip012c.pdf}
-\bibitem{Brown} F.~C.~S. Brown, \emph{On the decomposition of motivic multiple zeta values}, 2011. \url{https://arxiv.org/abs/1102.1310v2}
-\bibitem{Goel} D. Goel, \emph{Kontsevich--Zagier's (2001) period field is purely transcendental and pinpoints where Hilbert's tenth problem breaks}, preprint, 13 December 2026. \url{https://hexagonmath.org/pdf/2612.01990v1}
-\bibitem{HMS} A. Huber and S. M\"uller-Stach, \emph{Periods and Nori Motives}, Ergebnisse der Mathematik und ihrer Grenzgebiete, 3.~Folge, vol.~65, Springer, 2017. \url{https://doi.org/10.1007/978-3-319-50926-6} Numbering follows version 6. \url{https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/buch-v6.pdf}
-\bibitem{KZ} M. Kontsevich and D. Zagier, \emph{Periods}, in \emph{Mathematics Unlimited---2001 and Beyond}, Springer, 2001, 771--808. \url{https://doi.org/10.1007/978-3-642-56478-9_39}
-\bibitem{Milne} J. S. Milne, \emph{Algebraic Groups. The Theory of Group Schemes of Finite Type over a Field}, Cambridge Studies in Advanced Mathematics 170, Cambridge University Press, 2017. \url{https://www.jmilne.org/math/Books/iAG2022.pdf}
-\bibitem{Moll} V.~H. Moll, P.~A. Neill, J.~L. Nowalsky and L. Solanilla, \emph{A property of Euler's elastic curve}, Elem. Math. \textbf{55} (2000), 156--162. \url{https://ems.press/content/serial-article-files/45156}
-\bibitem{OAI} OpenAI, \emph{Arithmetic tensor geometry, periods and transcendence}, Lean release notes, family 382, December 2026. See the scope and the list of Comparator statements. \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md}
-\bibitem{Mon} OpenAI, \emph{Monodromy and algebraic relations among periods}, 9 December 2026. \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}
-\bibitem{MT} OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, 9 December 2026. \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}
-\bibitem{Zeta} OpenAI, \emph{Algebraic independence of odd zeta values}, 9 December 2026. \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}
-\bibitem{Shimura} G. Shimura, \emph{The periods of abelian varieties with complex multiplication and the special values of certain zeta functions}, M\'em. Soc. Math. France (N.S.) \textbf{2} (1980), 103--106. \url{https://www.numdam.org/article/MSMF_1980_2_2__103_0.pdf}
-\bibitem{Zhang} J. Zhang, \emph{A conditional proof of the transcendence of odd zeta values and rational approximations by polynomial division}, 13 December 2026. \url{https://hexagonmath.org/pdf/2612.01560v1}
+Ali Reza Motavalli proposed the research programme, suggested avenues of
+investigation, and examined the relevance of existing results to the proof.
+OpenAI's ChatGPT developed the arguments, prepared the Lean formalization, and
+drafted the manuscript. The exposition of the revised version preserves the
+theorems, proofs, and formalization of the first version.
+
+\begin{thebibliography}{9}
+
+\bibitem{Goel}
+D.~Goel, \emph{Kontsevich--Zagier's (2001) period field is purely
+transcendental and pinpoints where Hilbert's tenth problem breaks}, preprint,
+13 December 2026,
+\href{https://hexagonmath.org/pdf/2612.01990v1}{Hexagon 2612.01990v1}.
+
+\bibitem{Milne}
+J.~S. Milne, \emph{Algebraic Groups. The Theory of Group Schemes of Finite
+Type over a Field}, Cambridge Studies in Advanced Mathematics 170, Cambridge
+University Press, 2017.
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf}{Corrected text}.
+
+\bibitem{ATG}
+OpenAI,
+\href{\repo/lean/docs/382.md}{\emph{Arithmetic tensor geometry, periods and transcendence}},
+OpenAI Math Release, family 382, December 2026.
+\href{https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence}{Lean sources}
+at the revision in Appendix~\ref{app:sources}.
+
+\bibitem{Mon}
+OpenAI,
+\href{\repo/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+OpenAI Math Release preprint, 11 December 2026 edition.
+
+\bibitem{Odd}
+OpenAI,
+\href{\repo/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}},
+OpenAI Math Release preprint, 11 December 2026 edition.
 
 \end{thebibliography}
+
+
 \end{document}
