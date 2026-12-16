@@ -1,6 +1,6 @@
 # Prime elements and factorization in the ring of effective periods
 
-**Ali Reza Motavalli** · 15 December 2026, revised 17 December 2026 · Independent research preprint
+**Ali Reza Motavalli** MBBS MSc MA MHPE · 15 December 2026, revised 17 December 2026 · Independent research preprint
 
 [Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
 
