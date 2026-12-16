@@ -1,6 +1,6 @@
 # Prime elements and factorization in the ring of effective periods
 
-**Ali Reza Motavalli** · 15 December 2026 · Independent research preprint
+**Ali Reza Motavalli** · 15 December 2026, revised 17 December 2026 · Independent research preprint
 
 [Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
 
@@ -19,7 +19,7 @@ The proof uses Lean 4.34.1 and the [pinned arithmetic tensor geometry developmen
 
 Kernel replay covered the local modules with compiled imports. This is a local verification record. It does not establish a separate clean rebuild of the entire dependency graph, Comparator verification of the monodromy theorem or external peer review. The group arguments in Sections 4–6 are a separate exposition of results reached by a matrix argument in Lean.
 
-The [proof revision cited in the PDF](https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7) records the source, archive and upstream diff. To typeset the article, install DejaVu Sans Mono and run `tectonic Effective-Periods.tex`.
+The [proof revision](https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7) records the source, archive and upstream diff. To typeset the article, run `pdflatex Effective-Periods.tex` twice.
 
 ## Contributions
 
