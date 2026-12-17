@@ -146,7 +146,11 @@ that do not contain $2\pi i$, so that the exceptional locus is the Tate divisor.
 For every nonzero element of either algebra we give the length of its
 irreducible factorizations and the factors that can occur, with factors taken
 in $\cP$. A separate weight argument gives bounded factorization in $\cP$.
-Lean~4.34.1 verifies the numerical theorem, including its geometric input.
+The main input is a Mumford--Tate form of Grothendieck's period conjecture
+taken from that series, which has not been refereed. A local Lean~4.34.1 build
+checks these results together with that input; it has not been independently
+reproduced, and the algebraic group proofs given here are a separate,
+unformalized exposition.
 \end{abstract}
 
 \maketitle
@@ -187,7 +191,7 @@ invert $\tau$ in its definition.
 
 The last sentence is the source of the phenomena studied here. In $\cP$ the
 Tate period $\tau$ is not a unit, and it is not irreducible either. Euler's
-lemniscate identity
+lemniscate identity \cite[(3.1)]{Moll}
 \[
 \int_{0}^{1}\frac{\dd t}{\sqrt{1-t^{4}}}\;\cdot\int_{0}^{1}\frac{t^{2}\,\dd t}{\sqrt{1-t^{4}}}
 \;=\;\frac{\pi}{4}
@@ -328,6 +332,9 @@ Apply Theorem~\ref{thm:extension} with $m=10$ and $f_1=f_2=\zeta(3)$.
 \end{proof}
 
 \subsection{Relation to earlier results}\label{ss:earlier}
+Our integral definition of $\cP$ follows Kontsevich and Zagier
+\cite[\S1.1]{KZ}. Huber and M\"uller-Stach \cite[Theorem~12.2.1]{HMS} compare
+the integral and cohomological descriptions of effective periods.
 The inputs from arithmetic tensor geometry are the archimedean comparison,
 realization, and path results of \cite{ATG,Mon,Odd}, which at the time of
 writing are preprint releases that have not yet undergone formal peer
@@ -338,17 +345,34 @@ not reproved here. The first statement identifies the $k$-Zariski closure of a p
 matrix with a full coset of its Mumford--Tate group. This is a statement of the
 form predicted by Grothendieck's period conjecture, with the Mumford--Tate
 group in the role of the motivic Galois group, and every independence and
-primality assertion below rests on it. What is proved in this paper is the
-passage from these inputs to divisibility in $\cP$.
+primality assertion below rests on it. The classical motivic formulation uses
+a torsor under the motivic Galois group \cite[\S1.4]{Andre}. What is proved in
+this paper is the passage from these inputs to divisibility in $\cP$.
 
 The distinction between a field and its effective subring is essential. The
 results on algebraic independence in \cite{Odd} by themselves give no
-divisibility statement in $\cP$. Goel \cite[Theorem~4.3]{Goel} treats CM
+divisibility statement in $\cP$. Zhang \cite[\S3.1, Theorem~3.1]{Zhang} proves
+joint algebraic independence of $\pi$, the logarithms of primes and the odd
+zeta values from $\zeta(3)$ onwards under a hypothesis~(F). Its two clauses are
+a fixed-line test and compatibility of the $2$-adic realization with diagrams
+of cochains. Here the orbit identity~\eqref{eq:torsor} lets us test relations
+on the whole group. We obtain the logarithm and zeta blocks from truncated
+paths already in $\cH$ by Proposition~\ref{prop:inputs}(4), so we need no
+separate identification of their $2$-adic subobjects. Neither clause of (F)
+enters as an additional premise. The proof still depends on the upstream
+comparison and path theorems. The extra step from algebraic independence to
+divisibility is the splitting over the effective ring in
+Proposition~\ref{prop:splitting}.
+
+For the multiplicative relations of CM periods modulo algebraic factors see
+Shimura \cite[Theorem~1]{Shimura}. Goel \cite[Theorem~4.3]{Goel} treats CM
 divisors of powers of $\tau$ and the units after localization. His Question~7.3
 asks about atomicity and about irreducibility of $\log 2$ and $\zeta(3)$.
 Theorems~\ref{thm:variables} and~\ref{thm:bfd} answer both questions
-affirmatively. The bound is specific to each element. We make no assertion of
-a uniform bound on elasticity for the whole ring.
+affirmatively and make $\cP$ a bounded factorization domain in the sense of
+Anderson, Anderson and Zafrullah \cite{AAZ}. The bound is specific to each
+element. We make no assertion of a uniform bound on elasticity for the whole
+ring.
 
 \subsection{Proof strategy}\label{ss:strategy}
 The argument has three layers, which we describe in order of increasing
@@ -422,8 +446,9 @@ otherwise, and $M^{\tr}$ is the transpose of a matrix $M$.
 % ---------------------------------------------------------------- sec2
 \section{Geometric inputs and finite comparison loci}\label{sec:inputs}
 
-We specify the results used from \cite{ATG}. Appendix~\ref{app:sources} records
-the precise declarations. We use only the archimedean realization at $k$ and
+We specify the results used from \cite{ATG}. Appendix~\ref{app:sources}
+identifies the precise geometric inputs in the Lean sources for
+\cite{Mon,MT,Odd}. We use only the archimedean realization at $k$ and
 the stated geometric constructions. In particular we do not assume a
 factorization or independence assertion for the numbers in
 Theorem~\ref{thm:variables}.
@@ -1069,8 +1094,13 @@ B_n=\begin{pmatrix}1&\zeta(n)\\0&\tau^{n}\end{pmatrix}\quad(n\ge3\text{ odd}),
 \qquad
 B_*=\begin{pmatrix}1&\zeta(3)&-D/5\\0&\tau^{3}&\tau^{3}\zeta(5)\\0&0&\tau^{8}\end{pmatrix}.
 \end{equation}
-The first is also given by the polylogarithm step at unity in \cite{ATG}. We
-verify both directly. A degree-preserving surjective de Rham projection with
+The first is also given by the polylogarithm step at unity in \cite{ATG}.
+Brown's increasing-index convention gives $\zeta(3,5)=D$
+\cite[(2.6)]{Brown}. For his choice of motivic basis,
+$\phi^{B}(\zeta^{\mathfrak m}(3,5))=-5f_5f_3$ \cite[(6.2)]{Brown}. Thus the
+motivic lift $-\zeta^{\mathfrak m}(3,5)/5$ of the entry $-D/5$ maps to the word
+$f_5f_3$. Here juxtaposition denotes concatenation; the shuffle product of the
+two letters is $f_5f_3+f_3f_5$. We verify both blocks directly. A degree-preserving surjective de Rham projection with
 algebraic entries defines a quotient of Tate systems if it carries the source
 rational column span onto the target one. Indeed its Betti representative is
 then rational and surjective, and in de Rham coordinates it intertwines the
@@ -1707,7 +1737,21 @@ OpenAI's ChatGPT developed the arguments, prepared the Lean formalization, and
 drafted the manuscript. The exposition of the revised version preserves the
 theorems, proofs, and formalization of the first version.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{AAZ}
+D.~D. Anderson, D.~F. Anderson and M.~Zafrullah, \emph{Factorization in
+integral domains}, J.~Pure Appl. Algebra \textbf{69} (1990), 1--19.
+\href{https://doi.org/10.1016/0022-4049(90)90074-R}{doi:10.1016/0022-4049(90)90074-R}.
+
+\bibitem{Andre}
+Y.~Andr\'e, \emph{An introduction to motivic zeta functions of motives}, Clay
+Math. Proc. \textbf{12} (2010), 3--17.
+\href{https://www.claymath.org/wp-content/uploads/2022/03/cmip012c.pdf}{Volume at the Clay Mathematics Institute}.
+
+\bibitem{Brown}
+F.~C.~S. Brown, \emph{On the decomposition of motivic multiple zeta values},
+2011, \href{https://arxiv.org/abs/1102.1310v2}{arXiv:1102.1310v2}.
 
 \bibitem{Goel}
 D.~Goel, \emph{Kontsevich--Zagier's (2001) period field is purely
@@ -1715,11 +1759,29 @@ transcendental and pinpoints where Hilbert's tenth problem breaks}, preprint,
 13 December 2026,
 \href{https://hexagonmath.org/pdf/2612.01990v1}{Hexagon 2612.01990v1}.
 
+\bibitem{HMS}
+A.~Huber and S.~M\"uller-Stach, \emph{Periods and Nori Motives}, Ergebnisse der
+Mathematik und ihrer Grenzgebiete, 3.~Folge, vol.~65, Springer, 2017.
+\href{https://doi.org/10.1007/978-3-319-50926-6}{doi:10.1007/978-3-319-50926-6}.
+Numbering follows
+\href{https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/buch-v6.pdf}{version~6}
+of the manuscript.
+
+\bibitem{KZ}
+M.~Kontsevich and D.~Zagier, \emph{Periods}, in \emph{Mathematics
+Unlimited---2001 and Beyond}, Springer, 2001, 771--808.
+\href{https://doi.org/10.1007/978-3-642-56478-9_39}{doi:10.1007/978-3-642-56478-9\_39}.
+
 \bibitem{Milne}
 J.~S. Milne, \emph{Algebraic Groups. The Theory of Group Schemes of Finite
 Type over a Field}, Cambridge Studies in Advanced Mathematics 170, Cambridge
 University Press, 2017.
 \href{https://www.jmilne.org/math/Books/iAG2022.pdf}{Corrected text}.
+
+\bibitem{Moll}
+V.~H. Moll, P.~A. Neill, J.~L. Nowalsky and L.~Solanilla, \emph{A property of
+Euler's elastic curve}, Elem. Math. \textbf{55} (2000), 156--162.
+\href{https://doi.org/10.1007/s000170050081}{doi:10.1007/s000170050081}.
 
 \bibitem{ATG}
 OpenAI,
@@ -1733,10 +1795,26 @@ OpenAI,
 \href{\repo/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
 OpenAI Math Release preprint, 11 December 2026 edition.
 
+\bibitem{MT}
+OpenAI,
+\href{\repo/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{\emph{The Mumford--Tate conjecture for abelian varieties}},
+OpenAI Math Release preprint, 11 December 2026 edition.
+
 \bibitem{Odd}
 OpenAI,
 \href{\repo/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}},
 OpenAI Math Release preprint, 11 December 2026 edition.
+
+\bibitem{Shimura}
+G.~Shimura, \emph{The periods of abelian varieties with complex multiplication
+and the special values of certain zeta functions}, M\'em. Soc. Math. France
+(N.S.) \textbf{2} (1980), 103--106.
+\href{https://doi.org/10.24033/msmf.286}{doi:10.24033/msmf.286}.
+
+\bibitem{Zhang}
+J.~Zhang, \emph{A conditional proof of the transcendence of odd zeta values and
+rational approximations by polynomial division}, preprint, 13 December 2026,
+\href{https://hexagonmath.org/pdf/2612.01560v1}{Hexagon 2612.01560v1}.
 
 \end{thebibliography}
 
