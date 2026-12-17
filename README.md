@@ -4,7 +4,7 @@
 
 [Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
 
-The numerical theorem concerns the ring of effective Kontsevich–Zagier periods inside the complex numbers, before inverting the Tate period. It gives an element-wise bound on factorization lengths and proves primality of the prime logarithms, odd zeta values from ζ(3) onwards and the double zeta value $\sum_{0<r<s}r^{-3}s^{-5}$. The two presentations give prime-ideal and factorization laws for the algebras described in the paper.
+The numerical theorem concerns the ring of effective Kontsevich–Zagier periods inside the complex numbers, before inverting the Tate period. It gives an element-wise bound on factorization lengths and proves primality of the prime logarithms, odd zeta values from ζ(3) onwards and the double zeta value $\sum_{0<r<s}r^{-3}s^{-5}$. The two presentations give prime-ideal and factorization laws for the algebras described in the paper. The paper states these results as conditional on its Hypothesis 2.1, the geometric inputs quoted from the unrefereed arithmetic tensor geometry series; the main item is a Mumford–Tate form of Grothendieck's period conjecture.
 
 ## Proof and verification
 
