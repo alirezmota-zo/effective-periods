@@ -1,0 +1,513 @@
+% Compile twice with pdfLaTeX. Text and mathematics use Latin Modern.
+% Format: papers/Two-Zeros.tex in github.com/alirezmota-zo/zohre-identity.
+%
+% Source: the 13-page manuscript of 17 December 2026 (Gemini 4 Neon).
+% Every theorem, proof and number of that manuscript is kept. Changes made
+% while typesetting this edition:
+%  1. Theorem 1.2(1), abstract, Section 2.1: "weight-1 effective motive" now
+%     reads "effective motive that is pure of weight 1", and the proof says
+%     why such a linear combination is not a unit.
+%  2. Section 2: the definition of the Mumford-Tate group, dropped from the
+%     manuscript, is restored.
+%  3. Proposition 2.4: the polarization identity is stated for every Galois
+%     conjugate of the character, as the conclusion requires.
+%  4. Proposition 3.1: the functor is made covariant by composing with
+%     duality, and compatibility with the de Rham realization is attributed
+%     to [13, Chapter 10].
+%  5. Section 3: the definitions of words and of res_0, dropped from the
+%     manuscript, are restored; "path composition at c is trivial" now says
+%     that there is no change of direction at c.
+%  6. Introduction: "other than up to a scalar" now reads "other than
+%     tau_m up to a scalar".
+%  7. Lemma 6.1: one clause says why u_m and v_m lie in R_R.
+%  8. Proof of Theorem 1.1: the step that collects the variables outside S^m
+%     into R is restored.
+%  9. Open question 1: the unproved claim that a period of a non-CM elliptic
+%     curve is prime after inverting tau_m is removed.
+% 10. References [10] and [22] carry the bibliographic data of the earlier
+%     edition [17]; [17] carries its DOI; [7] is now cited.
+% 11. "Use of AI tools" is now Section 9.1, "Contributions".
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto,hyperfootnotes=false]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={Prime elements and factorization in the ring of effective motivic periods},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{Prime elements and factorization in the ring of effective motivic periods}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\newcommand{\blfootnote}[1]{\begingroup\let\@makefnmark\relax\let\@thefnmark\relax\@footnotetext{#1}\endgroup}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries Prime elements and factorization in the ring\\ of effective motivic periods\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 17, 2026\quad\textperiodcentered\quad unconditional motivic preprint\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+% fields, groups and categories
+\newcommand{\Q}{\mathbb Q}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\mot}{\mathrm{mot}}
+\newcommand{\MTg}{\mathrm{MT}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\MM}{\mathbf{MM}_{\mathrm{Nori}}}
+\newcommand{\MMeff}{\mathbf{MM}^{\mathrm{eff}}_{\mathrm{Nori}}}
+\newcommand{\MT}{\mathbf{MT}}
+\newcommand{\DM}{\mathbf{DM}_{\mathrm{gm}}}
+\newcommand{\DMeff}{\mathbf{DM}^{\mathrm{eff}}_{\mathrm{gm}}}
+\newcommand{\Vect}{\mathbf{Vec}}
+\newcommand{\CMTAV}{\mathcal C_{\mathrm{MT+AV}}}
+% rings of periods and their elements
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\RR}{R_{\mathcal R}}
+\newcommand{\Pm}{\mathcal P^{\m,+}_{\circ}}
+\newcommand{\Pfull}{\mathcal P^{\m,+}}
+\newcommand{\PMT}{\mathcal P^{\m,+}_{\mathrm{MT+AV}}}
+\newcommand{\Am}{\mathcal A^{\m}}
+\newcommand{\Bm}{\mathcal B^{\m}}
+\newcommand{\Sm}{\mathcal S^{\m}}
+\newcommand{\Lm}{L^{\m}}
+\newcommand{\tm}{\tau_{\m}}
+\newcommand{\zm}{\zeta^{\m}}
+\newcommand{\Zm}{Z^{\m}}
+\newcommand{\Dm}{D^{\m}}
+\newcommand{\logm}{\log^{\m}}
+\newcommand{\Imot}{I^{\m}}
+\newcommand{\om}{\omega^{\m}}
+\newcommand{\um}{u_{\m}}
+\newcommand{\vm}{v_{\m}}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\Tm}{\cT^{\m}}
+\newcommand{\Tmo}{\cT^{\m,\circ}}
+\newcommand{\Gmo}{G^{\circ}_{\mot}}
+\newcommand{\Go}[1]{G^{\circ}_{\mot,#1}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\chr}{char}
+% references in the style of Two-Zeros.tex, with automatic numbers
+\newcounter{zref}
+\newenvironment{zrefs}{%
+ \section*{References}
+ \begingroup\fontsize{9}{11}\selectfont
+ \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+}{\par\endgroup}
+\newcommand{\iv}[1]{\par\noindent\hangindent=2.1em\hangafter=1\refstepcounter{zref}\label{ref:#1}\makebox[2.1em][l]{[\thezref]}\ignorespaces}
+\newcommand{\zr}[1]{\ref{ref:#1}}
+\newcommand{\zc}[2][]{[\zr{#2}\if\relax\detokenize{#1}\relax\else, #1\fi]}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+
+\frontmatterZ{Let \(\Pm\) be the connected ring of effective Nori motivic periods over \(\Qbar\subset\C\), in which the motivic Tate period \(\tm\) (evaluating to \(2\pi\ii\)) is not inverted. We prove unconditionally that the motivic logarithms of the rational primes, the motivic odd zeta values \(\zm(2r+1)\) (\(r\ge1\)), and \(\zm(5,3)\) occur simultaneously as polynomial variables of \(\Pm\) over a \(\Qbar\)-subalgebra containing \(\tm\); in particular, each of them is a prime element of \(\Pm\). We determine which prime ideals of two larger algebras of iterated integrals extend to prime ideals of \(\Pm\): exactly those that do not contain \(\tm\), so that the exceptional locus is the Tate divisor. We further prove unconditionally that the unit group of \(\Pm\) is \(\Qbar^{\times}\), that \(\Pm\) is a bounded factorization domain (hence atomic), and that every nonzero period of a pure effective motive of weight \(1\) is irreducible; yet \(\Pm\) has infinite elasticity, realized already by two CM elliptic curves. Inside the effective subring \(\PMT\subset\Pm\) generated by mixed Tate motives and abelian varieties, we use Andr\'e's theorem on \(1\)-motives to classify all divisors of \(\tm^{s}\) via complex multiplication types and obtain the exact length \(r+2s\) of every irreducible factorization of a nonzero element of either algebra of iterated integrals. All results concern motivic periods and say nothing about complex numbers without injectivity of the period map; under Grothendieck's period conjecture, they transfer directly to the Kontsevich--Zagier ring of effective complex periods.}
+\blfootnote{\emph{2020 Mathematics Subject Classification.} Primary 14C15, 13F15; Secondary 11J81, 14C30, 11M32, 13A05, 11G15, 14L15. \emph{Key words and phrases.} Effective motivic periods, Nori motives, prime elements, bounded factorization domains, elasticity, iterated integrals, multiple zeta values, Grothendieck's period conjecture, Mumford--Tate groups, complex multiplication.}
+
+\section{Introduction}
+Algebraic independence is a statement about fields. Primality is a statement about rings, and it can be lost when a ring is enlarged: a polynomial variable need not stay prime. For example, the inclusion \(k[T]\hookrightarrow k[u,v]\) given by \(T=uv\) is injective, and the image of \(T\) is reducible. An analogous issue arises for periods. Algebraic independence of a family of zeta values does not decide whether a particular member divides a product of two unrelated periods without dividing either factor. The answer depends on the ring in which divisibility is tested.
+
+This paper is motivated by questions on the factorization theory of the Kontsevich--Zagier ring \(\cP\) of effective complex periods. Goel \zc[Open Question 7.3]{Goel} asked whether \(\cP\) is atomic and whether \(\log2\) and \(\zeta(3)\) are irreducible in \(\cP\); in \zc[Theorem 4.3]{Goel}, Goel also studied divisors of powers of \(\tau=2\pi\ii\) arising from complex multiplication periods. Under conditional transcendence assumptions, Zhang \zc{Zhang} proved joint algebraic independence results for classical periods. In an earlier conditional preprint \zc{Mot}, we addressed these questions in \(\cP\) assuming an unrefereed period-torsor hypothesis; \S\S~\ref{sec:paths}--\ref{sec:tate} of the present paper adapt the algebraic-group constructions of \zc{Mot} to the unconditional motivic setting.
+
+Throughout, fix an embedding \(k=\Qbar\subset\C\), let \(\tau=2\pi\ii\), and let
+\[
+ D=\sum_{1\le j<n}\frac1{j^{3}n^{5}}.
+\]
+Thus \(D=\zeta(5,3)\) in the decreasing-index convention, in which the exponent of the larger summation index is written first. Let \(\MM(k)\) be the \(\Q\)-linear neutral Tannakian category of Nori motives over \(k\) \zc{HMS}, with Betti realization \(\omega_B\colon\MM(k)\to\Vect_{\Q}\), de Rham realization \(\omega_{\dR}\colon\MM(k)\to\Vect_k\), and canonical comparison isomorphism \(\comp\colon\omega_B\otimes_{\Q}\C\xrightarrow{\sim}\omega_{\dR}\otimes_k\C\). We define \(\MMeff(k)\) to be the smallest subquotient-closed abelian subcategory of \(\MM(k)\) containing the relative cohomology motives \(H^{i}(X,Y)\) for pairs of algebraic \(k\)-varieties \(Y\subset X\) (\(i\ge0\), with no Tate twists) and closed under direct sums and tensor products. (As noted in \zc{Andre}, it is open whether the effective Nori category defined directly from diagrams in \zc{HMS} embeds fully into \(\MM(k)\); working with the subquotient-closed subcategory avoids this issue.)
+
+For each object \(V\in\MM(k)\), let \(G_{\mot,V}=\Aut^{\otimes}(\omega_B|_{\langle V\rangle})\) be its motivic Galois group over \(\Q\), and let \(\Tm_V=\Isom^{\otimes}(\omega_{\dR}|_{\langle V\rangle},\omega_B|_{\langle V\rangle})\) be the inverse comparison torsor over \(k\). Let \(\Go{V}\) be the identity component of \(G_{\mot,V}\), and let \(\Tmo_V\subset\Tm_V\) be the connected component containing the complex comparison point \(B_V=\comp_V^{-1}\in\Tm_V(\C)\). We write \(\bB_V\) for the universal inverse comparison matrix of regular functions on \(\Tmo_V\) (evaluating to \(B_V\) at the complex point). We define the \emph{connected ring of effective Nori motivic periods}
+\[
+ \Pm\subset\varinjlim_{V}\cO(\Tmo_V)
+\]
+as the \(k\)-subalgebra generated by the matrix entries of \(\bB_V\) for all \(V\in\MMeff(k)\) (in particular, all such \(V\) satisfy \(F^{0}V_{\C}=V_{\C}\)); compare the rings of motivic periods of \zc{BrownNotes}. By Lemma~\ref{lem:torsors}, \(\Pm\) is an integral domain over \(k\), equipped with the period evaluation homomorphism \(\per\colon\Pm\to\cP\subset\C\) into the Kontsevich--Zagier ring \(\cP\) of effective complex periods [\zr{KZ}, \zr{HMS}], sending the motivic Tate period \(\tm\) (attached to \(\Q(-1)\)) to \(2\pi\ii\). (See Remark~\ref{rem:full} for the relation between \(\Pm\) and the full effective Nori period ring \(\Pfull\).)
+
+In \(\Pm\) the Tate period \(\tm\) is not a unit, and it is not irreducible either. The motivic polarization \(\bigwedge^{2}H^{1}(E)\cong\Q(-1)\) on the CM elliptic curve \(E\colon y^{2}=1-t^{4}\) (which has complex multiplication by \(\Z[\ii]\)) factors \(\tm\) as a nonzero algebraic scalar times a product of two effective weight-one periods. Theorem~\ref{thm:cm} classifies all factorizations of this kind inside the mixed Tate and abelian subring: the irreducible divisors of the powers of \(\tm\) are periods attached to CM types, none of them is prime, and all irreducible factorizations of \(\tm^{s}\) have the same length \(2s\). Away from \(\tm=0\) nothing of the sort happens: an irreducible element of either of the two algebras of iterated integrals introduced below, other than \(\tm\) up to a scalar, remains prime in \(\Pm\) (Theorem~\ref{thm:ext}).
+
+\subsubsection*{Terminology} Let \(\cO\) be an integral domain. Two elements are \emph{associated} if and only if each divides the other, that is, if and only if they differ by a unit factor. A nonzero nonunit \(a\) is \emph{irreducible} (an \emph{atom}) if and only if \(a=bc\) implies that \(b\) or \(c\) is a unit. It is \emph{prime} if and only if \(a\mid bc\) implies \(a\mid b\) or \(a\mid c\); equivalently, if and only if the ideal \((a)\) is prime. Every prime element is irreducible. The converse can fail, and it does fail in \(\Pm\). The domain \(\cO\) is \emph{atomic} if and only if every nonzero nonunit is a product of irreducibles. It is a \emph{bounded factorization domain} \zc{AAZ} if and only if for every nonzero \(a\) there is an integer \(b(a)\) that bounds the number of factors in every expression of \(a\) as a product of nonunits. The length of a factorization into irreducibles is its number of factors. In an atomic domain \(\cO\), the \emph{elasticity} of a nonzero nonunit \(a\) is \(\rho(a)=L(a)/\ell(a)\), where \(L(a)\) and \(\ell(a)\) are the supremum and infimum of lengths of irreducible factorizations of \(a\), and \(\rho(\cO)=\sup_a\rho(a)\).
+
+For \(\alpha\in k^{\times}\), the motivic logarithm \(\logm\alpha\in\Pm\) is the effective motivic period of the Kummer \(1\)-motive attached to a fixed path from \(1\) to \(\alpha\) in \(\Gm(\C)\) (unique up to \(\Z\)-multiples of \(\tm\), which does not affect the generated \(k\)-algebras below; for rational primes \(p\), we take the real segment \([1,p]\)).
+
+\subsubsection*{Main results} All results of this paper are unconditional in \(\MM(k)\) and rely only on standard published literature.
+
+\begin{theorem}[Simultaneous polynomial variables]\label{thm:var} Put
+\[
+ \Sm=\{\logm p: p\textup{ a rational prime}\}\cup\{\zm(2r+1): r\ge1\}\cup\{\Dm\},
+\]
+where \(\Dm=\zm(5,3)\). There exists a \(k\)-subalgebra \(R\subset\Pm\) containing \(\tm\) such that evaluation induces an isomorphism
+\[
+ R[X_s\mid s\in\Sm]\longrightarrow\Pm,\qquad X_s\longmapsto s.
+\]
+Every prime ideal of \(k[\Sm]\) extends to a prime ideal of \(\Pm\). In particular each element displayed in \(\Sm\) is prime in \(\Pm\).\end{theorem}
+
+\begin{theorem}[Units, bounded factorization, and infinite elasticity]\label{thm:bfd} The unit group of \(\Pm\) is \(k^{\times}\). Moreover:
+\begin{enumerate}
+\item For each \(a\in\Pm\setminus\{0\}\) there is an integer \(b(a)\) such that \(a=a_1\cdots a_r\) with all \(a_j\) nonunits implies \(r\le b(a)\). In particular every nonzero nonunit has a factorization into irreducibles, \(\Pm\) is a bounded factorization domain and hence atomic, and every nonzero \(k\)-linear combination of entries of \(\bB_V\) for an effective motive \(V\) that is pure of weight \(1\) is irreducible in \(\Pm\).
+\item Despite being a bounded factorization domain, \(\Pm\) has infinite elasticity: \(\rho(\Pm)=\infty\).
+\end{enumerate}\end{theorem}
+
+In particular, \(\Pm\) answers the motivic analogue of Goel's \zc[Open Question 7.3]{Goel} affirmatively. The proof of (1) in \S~\ref{sec:torsors} gives \(b(a)=ed\), where \(e\) is the degree of a polynomial that expresses \(a\) through the entries of \(\bB_V\) for \(V\in\MMeff(k)\) and \(d\) is the largest weight occurring in \(V\).
+
+\subsection{The two algebras and the mixed Tate and abelian subring}
+For positive integers \(n_1,\dots,n_l\) with \(n_l>1\), let \(\Zm(n_1,\dots,n_l)\) be the motivic multiple zeta value that lifts
+\[
+ \sum_{0<j_1<\cdots<j_l}j_1^{-n_1}\cdots j_l^{-n_l}.
+\]
+This multiple zeta value has weight \(n_1+\cdots+n_l\) and depth \(l\). In this notation \(\Zm(n)=\zm(n)\) and \(\Dm=\Zm(3,5)\). Let \(\Am\subset\Pm\) be generated over \(k\) by \(\tm\), all \(\logm\alpha\) (\(\alpha\in k^{\times}\)), and all these motivic multiple zeta values. Let \(\Bm\subset\Pm\) be obtained by adjoining to \(\Am\) the convergent motivic iterated integrals \(\Imot(a,b;w)\) along straight segments from \(a\) to \(b\) in \(\A^{1}_k\setminus\{w_1,\dots,w_d\}\), where \(a,b,w_j\in k\), \(a\ne b\), no \(w_j\) lies on the open segment from \(a\) to \(b\), and \(w_1\ne a\), \(w_d\ne b\).
+
+\begin{definition}\label{def:pres} Let \(C\subseteq C'\) be integral domains and let \(Y\subset C'\) be a set. We say that \(C'=C[Y]\) is a \emph{polynomial presentation} if and only if the homomorphism of \(C\)-algebras from the polynomial ring \(C[T_y\mid y\in Y]\) to \(C'\) that sends \(T_y\) to \(y\) is an isomorphism.\end{definition}
+
+\begin{theorem}[Extension and factorization]\label{thm:ext} For each \(\cR\in\{\Am,\Bm\}\) there exist a set \(Y\subset\cR\) containing \(\Sm\) and a \(k\)-subalgebra \(\RR\subset\Pm\) containing \(\tm\) such that
+\[
+ \cR=k[\tm,Y],\qquad\Pm=\RR[Y]
+\]
+are polynomial presentations, with \(\tm\) a variable in the first presentation. The choices for the two algebras may differ.
+\begin{enumerate}
+\item If \(\fp\) is a prime ideal of \(\cR\), then \(\fp\Pm\) is prime if and only if \(\tm\notin\fp\).
+\item Write \(0\ne f\in\cR\) in the form \(f=u\tm^{s}f_1\cdots f_r\), \(u\in k^{\times}\), where each \(f_j\) is irreducible in \(\cR\) and is not associated to \(\tm\). The \(f_j\) are prime in \(\Pm\). Every divisor of \(f\) in \(\Pm\) is, up to \(k^{\times}\), a subproduct of the \(f_j\) times a divisor of \(\tm^{s}\), and every irreducible factorization of \(f\) in \(\Pm\) has length at most \(r+2s\).
+\end{enumerate}\end{theorem}
+
+Part (1) says that the only obstruction to extending a prime ideal from \(\cR\) to \(\Pm\) is the divisor \(\tm=0\), which we call the \emph{Tate divisor}. Let \(\CMTAV\subset\MM(k)\) be the Tannakian subcategory generated by \(\MT(k)\) (defined in \S~\ref{sec:paths}) and \(H^{1}(A)\) for abelian varieties \(A/k\), and let \(\PMT\subset\Pm\) be generated over \(k\) by the entries of \(\bB_V\) for \(V\in\CMTAV\cap\MMeff(k)\).
+
+\begin{theorem}[Exact CM classification in \(\PMT\)]\label{thm:cm} Theorems~\ref{thm:var}, \ref{thm:bfd}, and~\ref{thm:ext} hold verbatim with \(\PMT\) in place of \(\Pm\). Moreover:
+\begin{enumerate}
+\item There are nonzero periods \(\om(n)\in\PMT\) indexed by the admissible balanced labels \(n\colon\Gal(k/\Q)\to\N\) (Definition~\ref{def:label}), unique up to \(k^{\times}\). They satisfy \(\om(0)\sim1\), \(\om(1)\sim\tm\), and \(\om(n+n')\sim\om(n)\om(n')\). Distinct labels give distinct classes. For \(0\ne a\in\PMT\) and \(s\ge0\),
+\[
+ a\mid\tm^{s}\iff a\sim\om(n)\textup{ for some admissible balanced }n\textup{ with }0\le n\le s.
+\]
+The irreducibles among all these divisors are precisely the classes of types. None of the divisors is prime.
+\item Every irreducible factorization of \(f=u\tm^{s}f_1\cdots f_r\in\cR\) in \(\PMT\) has exact length \(r+2s\), consisting (up to order and \(k^{\times}\)) of \(f_1,\dots,f_r\) together with \(2s\) weight-one CM factors whose product is associated to \(\tm^{s}\).
+\end{enumerate}\end{theorem}
+
+\begin{corollary}[Numerical periods under Grothendieck's period conjecture]\label{cor:num} Theorems~\ref{thm:var}--\ref{thm:cm} concern motivic periods and say nothing about complex numbers without injectivity of \(\per\colon\Pm\to\cP\subset\C\). If \(\per\) is injective (which follows from the standard Nori--Kontsevich form of Grothendieck's period conjecture asserting injectivity of \(\per\colon\Pfull\to\C\)), then \(\per\) is an isomorphism of \(k\)-algebras and Theorems~\ref{thm:var}, \ref{thm:bfd}, and~\ref{thm:ext} hold for \(\cP\); in particular \(\log p\), \(\zeta(2r+1)\) (\(r\ge1\)), and \(\zeta(5,3)\) are prime in \(\cP\), and \(\cP\) is a bounded factorization domain of infinite elasticity with \(\cP^{\times}=k^{\times}\).\end{corollary}
+
+\subsection{Scope, novelty, and proof strategy}
+Algebraic independence of \(\logm p\), \(\zm(2r+1)\), and \(\Dm\) inside the mixed Tate ring \(\Am\) is classical [\zr{DG}, \zr{BrownMTM}], and multiplicative relations among CM periods are classical [\zr{Shimura}, \zr{Deligne}, \zr{Goel}]. What is new here is the passage to divisibility in the full \emph{unlocalized} effective ring \(\Pm\): proving unconditionally that \((\Pm)^{\times}=k^{\times}\), that \(\Pm\) is a bounded factorization domain of infinite elasticity, that \(\Pm\) splits as a polynomial ring over \(\RR\) without inverting \(\tm\), and that \(\tm=0\) is the exact obstruction to extending prime ideals from \(\Am\) or \(\Bm\) to \(\Pm\).
+
+\subsubsection*{Proof strategy} Every effective period is a polynomial in the entries of universal inverse comparison matrices \(\bB_V\) for \(V\in\MMeff(k)\), evaluating at the complex comparison point to \(B_V\). Moving along curves in the connected torsor \(\Tmo_V\) (a \(\Go{V}\)-torsor over \(k\)) gives local scaling (Lemma~\ref{lem:scaling}) and bounded factorization (\S~\ref{sec:torsors}). For path matrices, removing \(\tm^{|v|}\) from column \(v\) and counting remaining letters controls every entry (Proposition~\ref{prop:entries}), allowing us to split off the pro-unipotent coordinates without denominators (Proposition~\ref{prop:splitting}). Linear forms on \(\Lie U_{\mot}\) then prescribe \(\Sm\) (Lemma~\ref{lem:forms}), while character and polarization arguments classify \(\tm\)-divisors in \(\CMTAV\) via Andr\'e's theorem \zc{Andre}.
+
+\subsubsection*{Notation} Rings are commutative with \(1\), and \(\N=\{0,1,2,\dots\}\). We write \(a\sim b\) if \(a/b\in k^{\times}\). For a word \(u\), \(|u|\) is its length, \([u]F\) its coefficient in a series \(F\), and \(\emptyset\) the empty word. The symbol \(\one_c\) is \(1\) if \(c\) holds and \(0\) otherwise, and \(M^{\top}\) is the transpose of a matrix \(M\).
+
+\section{Connected motivic torsors, weights, and local scaling}\label{sec:torsors}
+For \(V\in\MM(k)\), its Betti realization carries a mixed Hodge structure with Deligne splitting \(V_{\C}=\bigoplus_{p,q}I^{p,q}\), Hodge filtration \(F^{r}=\bigoplus_{p\ge r}I^{p,q}\), and weight filtration \(W_j=\bigoplus_{p+q\le j}I^{p,q}\). Let \(h_V(s,t)\) act on \(I^{p,q}\) by \(s^{p}t^{q}\), and set \(\mu_V(s)=h_V(s,1)\) and \(C_V(s)=h_V(s,s)\). The Mumford--Tate group \(G_{\MTg,V}\) is the smallest \(\Q\)-algebraic subgroup of \(\GL(\omega_B(V))\) whose \(\C\)-points contain the image of \(h_V\); in particular \(\mu_V(z),C_V(z)\in G_{\MTg,V}(\C)\) for \(z\in\C^{\times}\). Because Deligne's splitting is functorial and compatible with tensor products, \(h_V(s,t)\) defines a tensor automorphism of \(\omega_B|_{\langle V\rangle}\otimes\C\), so \(h_V(s,t)\in G_{\mot,V}(\C)\) and \(G_{\MTg,V}\) is a closed subgroup of \(G_{\mot,V}\). Since the Hodge torus is connected, \(G_{\MTg,V}\) is connected, and the Hodge realization gives a closed immersion \(G_{\MTg,V}\hookrightarrow\Go{V}\).
+
+\begin{lemma}[Connected torsors and domain structure]\label{lem:torsors} For each \(V\in\MM(k)\), let \(\Tmo_V\subset\Tm_V\) be the connected component containing \(B_V\).
+\begin{enumerate}
+\item \(\Tmo_V\) is a geometrically irreducible \(k\)-variety and a torsor under \(\Go{V}\).
+\item Whenever \(V\in\langle V'\rangle\), the restriction map \(\pi\colon\Tmo_{V'}\to\Tmo_V\) is a surjective morphism of \(k\)-varieties, and \(\Go{V'}\to\Go{V}\) is surjective.
+\item The ring \(\Pm\) (and hence \(\PMT\)) is an integral domain over \(k\).
+\end{enumerate}\end{lemma}
+\begin{proof} Over the algebraically closed field \(k\) of characteristic \(0\), \(G_{\mot,V}\) is a smooth linear algebraic group, so its identity component \(\Go{V}\) is connected and geometrically irreducible. Since \(\Tm_V\) is a \(G_{\mot,V}\)-torsor over \(k\), its connected components are the \(\Go{V}\)-orbits, each defined over \(k\) and isomorphic to \(\Go{V}\) as a \(k\)-variety. This proves (1).
+
+For (2), \(V\in\langle V'\rangle\) induces a surjective homomorphism \(\rho\colon G_{\mot,V'}\twoheadrightarrow G_{\mot,V}\) and a \(G_{\mot,V'}\)-equivariant morphism \(\Tm_{V'}\to\Tm_V\) sending \(B_{V'}\) to \(B_V\). The connected image \(\rho(\Go{V'})\) has finite index in \(G_{\mot,V}\), hence equals \(\Go{V}\). Since \(\pi(\Tmo_{V'})\) is connected and contains \(B_V\), it lies in \(\Tmo_V\); equivariance under \(\Go{V'}\twoheadrightarrow\Go{V}\) forces surjectivity of \(\pi\).
+
+For (3), surjectivity of \(\pi\) makes the pullback maps \(\cO(\Tmo_V)\hookrightarrow\cO(\Tmo_{V'})\) injective, so the directed union \(\Pm\) is an integral domain.\end{proof}
+
+\begin{remark}\label{rem:full} Whether \(G_{\mot}(k)\) is connected is open in general (though it holds on \(\MT(k)\)). Restriction from \(\Tm_V\) to \(\Tmo_V\) yields a surjective \(k\)-algebra map \(\Pfull\twoheadrightarrow\Pm\) through which \(\per\) factors, and which is an isomorphism if \(G_{\mot}(k)\) is connected. Both the Betti realization of \(\MM(k)\) and \(\Tmo_V\) depend a priori on the chosen embedding \(k=\Qbar\hookrightarrow\C\).\end{remark}
+
+A \(k\)-point \(\beta\in\Tmo_V(k)\) identifies \(\Tmo_V\) with \(\beta H^{\circ}_{\mot,V}\), where \(H^{\circ}_{\mot,V}=\beta^{-1}\Go{V}\beta=B_V^{-1}\Go{V}B_V\) is the right group over \(k\). We use the characteristic-zero theory of linear algebraic groups as in \zc{Milne}.
+
+\begin{lemma}[Triviality of \(W_0\) inside \(\MMeff(k)\)]\label{lem:W0} Every \(V\in\MMeff(k)\) carries a canonical motivic weight filtration \(W_{\bullet}V\) inside \(\MMeff(k)\) with \(W_{-1}V=0\), and \(W_0(V)\cong\Q(0)^{\oplus r}\). In particular, \(\Go{V}\) acts trivially on \(W_0(V)\).\end{lemma}
+\begin{proof} By Bondarko \zc{Bondarko}, Voevodsky's category \(\DMeff(k,\Q)\) carries the Chow weight structure whose heart consists of effective Chow motives, and any cohomological functor to an abelian category yields a functorial weight spectral sequence. Applying this to Harrer's contravariant Nori realization functor \(\DMeff(k,\Q)\to D^{b}(\MMeff(k))\) \zc[Theorem 7.4.17]{Harrer} (cf.\ \zc[Chapter 10]{HMS} and \zc{IM}) endows \(\MM(k)\) with a canonical weight filtration \(W_{\bullet}\) compatible with the Betti mixed Hodge structure. For any pair of algebraic \(k\)-varieties \(Y\subset X\) and \(i\ge0\), the weight-graded pieces of \(H^{i}(X,Y)\) are subquotients of cohomology of effective Chow motives; hence \(W_{-1}H^{i}(X,Y)=0\), and \(W_0H^{i}(X,Y)\) is a subquotient of a summand of \(H^{0}(Z)\) for a smooth projective \(k\)-variety \(Z\). Since \(k=\Qbar\) is algebraically closed, \(H^{0}(Z)\cong\Q(0)^{\oplus|\pi_0(Z)|}\) is trivial, so \(W_0H^{i}(X,Y)\) is trivial.
+
+Because \(\MMeff(k)\) is the smallest subquotient-closed abelian subcategory of \(\MM(k)\) containing the generators \(H^{i}(X,Y)\) and closed under direct sums and tensor products, every \(V\in\MMeff(k)\) satisfies \(W_{-1}V=0\). Since \(W_0\) is exact on \(\MMeff(k)\) and satisfies \(W_0(V_1\otimes V_2)\cong W_0(V_1)\otimes W_0(V_2)\) when \(W_{-1}=0\), and trivial motives are closed under sums, tensors, and subquotients, \(W_0(V)\cong\Q(0)^{\oplus r}\). Thus \(\Go{V}\) acts trivially on \(W_0(V)\).\end{proof}
+
+\begin{proposition}[Units and weight positivity]\label{prop:units} In \(\Pm\):
+\begin{enumerate}
+\item \((\Pm)^{\times}=k^{\times}\).
+\item Every nonunit divisor \(a\in\Pm\) of \(\tm^{s}\) is an eigenfunction of \(\Gmo\) whose character \(\chi_a\) occurs in a pure graded piece of weight \(w\ge1\). Consequently, every factorization of \(\tm^{s}\) into nonunits in \(\Pm\) has length at most \(2s\).
+\end{enumerate}\end{proposition}
+\begin{proof} Suppose \(ab=\tm^{s}\) with \(a,b\in\Pm\) and \(s\ge0\). Choose \(V\in\MMeff(k)\) (containing \(\Q(-1)\)) such that \(a=f(\bB_V)\) and \(b=\tilde f(\bB_V)\) for polynomials \(f,\tilde f\) over \(k\). Since \(f\tilde f=\tm^{s}\) has no zeros on \(\Tmo_V\), \(f\) is a unit in \(\cO(\Tmo_V)\).
+
+Identifying \(\Tmo_V\cong\Go{V}\) via a \(k\)-point, Rosenlicht's lemma \zc{Rosenlicht} gives a character \(\chi_a\colon\Go{V,k}\to\Gm\) such that \(f(gx)=\chi_a(g)f(x)\) on \(\Tmo_V\). Expanding \(f(g\bB_V)\) as \(\phi(gv)\) in a finite sum of tensor powers \(W=\bigoplus_{j=1}^{N}V^{\otimes e_j}\in\MMeff(k)\), \(\chi_a\) occurs as a \(1\)-dimensional \(\Go{V,k}\)-subquotient of \(W_k\). Intersecting with \(W_{\bullet}\) and taking the smallest \(w\ge0\) with nonzero image, \(\chi_a\) occurs in \(\gr^{W}_{w}(W)_k\).
+
+Restrict \(\chi_a\) to \(G_{\MTg,V}\hookrightarrow\Go{V}\), set \(\psi=\chi_a|_{G_{\MTg,V,k}}\), and define \(n_a(\gamma)=\langle{}^{\gamma}\psi,\mu_V\rangle\) for \(\gamma\in\Gal(k/\Q)\). Since \(F^{0}V_{\C}=V_{\C}\), all exponents of \(\mu_V\) are nonnegative, so \(n_a\ge0\). Let \(\lambda\) be the Tate character with \(\langle\lambda,\mu_V\rangle=1\). Every conjugate \({}^{\gamma}\psi\) also occurs in \(\gr^{W}_{w}(W)_k\), because \(\gr^{W}_{w}(W)\) is defined over \(\Q\). If \(v\ne0\) lies in the \({}^{\gamma}\psi\)-eigenspace of \(\gr^{W}_{w}(W)_{\C}\), then \(v\) has a single Hodge bidegree \((p,q)\) with \(p+q=w\), and \(\overline v\) lies in the \({}^{c\gamma}\psi\)-eigenspace of bidegree \((q,p)\) (\(c\) complex conjugation). A polarization \(Q\colon\gr^{W}_{w}(W)\otimes\gr^{W}_{w}(W)\to\Q(-w)\) is \(G_{\MTg,V}\)-equivariant and satisfies \(Q(v,\overline v)\ne0\), giving \({}^{\gamma}\psi\cdot{}^{c\gamma}\psi=\lambda^{w}\) and hence \(n_a(\gamma)+n_a(c\gamma)=w\).
+
+For \(s=0\), \(n_a+n_b=0\) with \(n_a,n_b\ge0\) gives \(n_a=0\) and \(w=0\); by Lemma~\ref{lem:W0}, \(\chi_a=1\), so \(a\in k^{\times}\). For a nonunit divisor \(a\) of \(\tm^{s}\), \(a\notin k^{\times}\) gives \(\chi_a\ne1\), so \(w\ge1\) by Lemma~\ref{lem:W0}. Since weights add on products and \(\tm^{s}\) has weight \(2s\), any factorization of \(\tm^{s}\) into \(r\) nonunits satisfies \(r\le\sum_{j=1}^{r}w_j=2s\).\end{proof}
+
+\begin{lemma}[Local scaling]\label{lem:scaling} For each finite subset \(F\subset\Pm\) there is a \(k\)-subalgebra \(S\subset\Pm\) containing \(F\) and \(\tm\), with a \(k\)-algebra homomorphism \(\Theta\colon S\to S[z]\) that becomes the identity of \(S\) at \(z=1\) and satisfies \(\Theta(\tm)=z\tm\).\end{lemma}
+\begin{proof} Choose \(V\in\MMeff(k)\) containing \(\Q(-1)\) whose universal inverse comparison entries generate \(S=k[\bB_V]\) containing \(F\) and \(\tm\). Let \(G=\Go{V}\) and \(H=B_V^{-1}GB_V\). Since \(\mu_V(z)\in G(\C)\) for \(z\ne0\) and \(F^{0}V_{\C}=V_{\C}\), \(B_V^{-1}\mu_V(z)B_V\) is a polynomial matrix over \(\C\) lying in \(H(\C)\) for \(z\ne0\), equal to \(1\) at \(z=1\), with entry \(z\) on the Tate line and determinant \(z^{e}\) for some \(e\in\N\).
+
+By the Nullstellensatz, the polynomial equations over \(k\) prescribing \(L(1)=1\), entry \(z\) on the Tate line, \(\det L(z)=z^{e}\), and membership of \(L(z)\) in \(H\) (substituting \(z^{-e}\) for \((\det L)^{-1}\)) admit a \(k\)-rational polynomial matrix solution \(L(z)\). For every \(z_0\in k^{\times}\), \(\bB_VL(z_0)\) lies in \(\Tmo_V\), so every relation \(r(\bB_V)=0\) over \(k\) satisfies \(r(\bB_VL(z))=0\) identically in \(z\). Right multiplication \(\bB_V\mapsto\bB_VL(z)\) therefore defines \(\Theta\colon S\to S[z]\) with the required properties.\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:bfd}}{Theorem 1.2}(1)}\label{ss:bfd}
+By Proposition~\ref{prop:units}(1), \((\Pm)^{\times}=k^{\times}\). Fix \(a\in\Pm\setminus\{0\}\) and write \(a=F(\bB_V)\) for a polynomial \(F\) over \(k\) of total degree \(e\) and \(V\in\MMeff(k)\) of largest weight \(d\) (adjoining \(\Q(0)\) if needed). Let \(a=a_1\cdots a_r\) be a factorization into nonunits; none lies in \(k\). Enlarge \(V\) to \(V'\in\MMeff(k)\) so that \(a_j=F_j(\bB_{V'})\) for all \(j\). Set \(B=B_{V'}\) and \(C(z)=h_{V'}(z,z)\in G_{\MTg,V'}(\C)\subset\Go{V'}(\C)\). Since \(V'\) is effective, \(p\ge0\) and Hodge symmetry gives \(q\ge0\), so all weights \(p+q\) are nonnegative. Thus \(C(z)\) is polynomial in \(z\) with \(C(1)=1\), and \(C(0)\) projects onto \(W_0(V')\). By Lemma~\ref{lem:W0}, \(gC(0)=C(0)\) for all \(g\in\Go{V'}\).
+
+Put \(b_0=C(0)B\). Since \(\Tmo_{V'}\) is irreducible (Lemma~\ref{lem:torsors}(1)), its \(k\)-points are dense, and each \(F_j\) is non-constant on \(\Tmo_{V'}\), there exists \(b_1=gB\in\Tmo_{V'}(k)\) (\(g\in\Go{V'}(\C)\)) with \(F_j(b_1)\ne F_j(b_0)\) for all \(j\). Along the curve \(z\mapsto gC(z)B\), each polynomial \(F_j(gC(z)B)\) has degree at least \(1\) in \(z\) and is nonzero, so degrees add and
+\[
+ r\le\sum_{j=1}^{r}\deg_zF_j(gC(z)B)=\deg_zF(gC(z)B|_V)\le ed.
+\]
+Thus every nonzero nonunit has a factorization into irreducibles (taking a decomposition into nonunits of maximal length).
+
+Finally let \(V\) be effective and pure of weight \(1\) (\(d=1\)), and let \(a\) be a nonzero \(k\)-linear combination of entries of \(\bB_V\) (\(e=1\)). Then \(b(a)=1\). Moreover \(a\) is not a unit: \(C_V(z)\) acts on \(V\) as multiplication by \(z\), so \(a(C_V(z)x)=za(x)\) on \(\Tmo_V\), which no nonzero constant satisfies. Hence \(a\) is irreducible in \(\Pm\).\qed
+
+\section{Motivic path matrices with controlled entries}\label{sec:paths}
+\begin{proposition}[Mixed Tate Nori realization]\label{prop:tate} For every number field \(K\subset k=\Qbar\), there is an exact \(\Q\)-linear tensor functor from Deligne--Goncharov's category \(\MT(K)\) \zc{DG} to \(\MM(k)\), compatible with Betti and de Rham realizations and the comparison isomorphism, which sends every object whose weight-graded pieces are direct sums of \(\Q(-n)\) (\(n\ge0\)) into \(\MMeff(k)\).\end{proposition}
+\begin{proof} By Harrer \zc[Theorem 7.4.17]{Harrer}, there is a contravariant triangulated tensor functor \(\DMeff(K,\Q)\to D^{b}(\MMeff(K))\) that computes singular cohomology, extending to \(\DM(K,\Q)\to D^{b}(\MM(K))\) by inverting the Tate object. By \zc[Chapter 10]{HMS} it is compatible with the realization in absolute Hodge motives, hence with the de Rham realization and the comparison isomorphism. Composing with duality on \(\MT(K)\subset\DM(K,\Q)\), passing to \(H^{0}\) and base-changing along \(K\hookrightarrow k\) gives a covariant \(\Q\)-linear functor \(\MT(K)\to\MM(k)\). Because a pure Tate object \(\Q(-n)\) goes to \(\Q(-n)\) in cohomological degree \(0\), induction on weight length yields exactness and monoidality. By Voevodsky's cancellation theorem \zc{Voevodsky}, \(\DMeff(K,\Q)\hookrightarrow\DM(K,\Q)\) is fully faithful. The dual of an object with graded pieces \(\Q(-n)\) (\(n\ge0\)) has graded pieces \(\Q(n)\) (\(n\ge0\)), so it lies in the effective subcategory, and the object itself maps into \(\MMeff(k)\).\end{proof}
+
+Define \(\MT(k)\subset\MM(k)\) to be the Tannakian subcategory generated by the images of \(\MT(K)\) under Proposition~\ref{prop:tate} over all number fields \(K\subset k\).
+
+Let \((\xi_i)_{i\in I}\) be a finite family of distinct points of \(k\setminus(0,1)\), and choose a number field \(K\subset k\) containing all \(\xi_i\). Words are monomials \(i_d\cdots i_1=X_{i_d}\cdots X_{i_1}\) in noncommuting letters \(X_i\) (\(i\in I\)), and series in these letters are truncated by length as needed. By Deligne--Goncharov \zc[Th\'eor\`eme 4.4]{DG}, the truncated motivic fundamental groupoid path torsor between any two rational or tangential basepoints on \(\A^{1}_K\setminus\{\xi_i\}\) lies in \(\MT(K)\), with path composition and local monodromy at \zc[(4.2) and (4.4.1)]{DG}. By Proposition~\ref{prop:tate}, its cohomological path motive (weights \(0,2,4,\dots\)) lies in \(\MT(k)\cap\MMeff(k)\). Its dual---the homological path system---has nonpositive weights \(0,-2,-4,\dots\), Hodge operator \(\diag((st)^{-|u|})\), and comparison matrix \(P_0\) block lower triangular in increasing word length with diagonal blocks \(\tm^{|v|}\) times the identity.
+
+\subsection{Filtration and shuffle regularization}
+Let \(\Phi\) be the generating series of the straight motivic traversal from \((0,1)\) to \((1,-1)\), with the right factor traversed first [\zr{DG}, \zr{Goncharov}]. When \(\xi_{i_1}\ne0\) and \(\xi_{i_d}\ne1\), \([i_d\cdots i_1]\Phi=\Imot(0,1;(\xi_{i_1},\dots,\xi_{i_d}))\). Let \(\Lm_h\subset\Bm\) be the \(k\)-subalgebra generated by \(\tm\), all convergent motivic segment integrals of lengths \(1,\dots,h\), all convergent motivic multiple zeta values of weight at most \(h\), and (for \(h\ge1\)) all \(\logm\alpha\) (\(\alpha\in k^{\times}\)). Thus \(\Lm_0=k[\tm]\) and \(\bigcup_{h\ge0}\Lm_h=\Bm\).
+
+\begin{lemma}\label{lem:shuffle} Every word \(u\) satisfies \([u]\Phi\in\Lm_{|u|}\). For the binary alphabet \(x=0\), \(y=1\), these coefficients lie in \(\Am\) with the same length bound using only its generators, and for \(n_l>1\),
+\begin{equation}\label{eq:mzv}
+ [x^{n_l-1}y\cdots x^{n_1-1}y]\Phi=(-1)^{l}\Zm(n_1,\dots,n_l).
+\end{equation}\end{lemma}
+\begin{proof} By Proposition~\ref{prop:tate} and [\zr{DG}, \zr{Goncharov}], \(\Phi\) is group-like, so its word coefficients form a shuffle character: \([u]\Phi\cdot[v]\Phi=\sum_{w\in\Sh(u,v)}[w]\Phi\). Moreover, \([x]\Phi=0\) (if \(0\in\{\xi_i\}\)) and \([y]\Phi=0\) (if \(1\in\{\xi_i\}\)). A word with no leading \(y\) over \(1\) and no trailing \(x\) over \(0\) is convergent, so \([u]\Phi\in\Lm_{|u|}\). Shuffling \(y\) with \(y^{r-1}v\) (\(r\ge1\), \(v\) not starting with \(y\) and having no trailing \(x\)) gives \(r\) copies of \(y^{r}v\) plus words of the same length with fewer leading \(y\)'s and no trailing \(x\); since \([y]\Phi\cdot[y^{r-1}v]\Phi=0\), induction on \(r\) reduces to words not starting with \(y\). In the same way, shuffling \(v'x^{r-1}\) with \(x\) reduces trailing \(x\)'s. In the binary case, motivic multiple zeta values give \eqref{eq:mzv} with weight equal to word length, and the shuffle reduction stays in \(\Am\).\end{proof}
+
+\subsection{Inertia basis and normalized entries}
+Let \(S\) be the antipode on the completed word algebra sending a word \(u\) to \((-1)^{|u|}\) times its reversal, so \(S(F)=F^{-1}\) for group-like traversal series \(F\). For each puncture \(\xi_i\), choose a Gaussian integer \(c\) off all poles so that both open segments \(0\to c\) and \(c\to\xi_i\) avoid all poles. For a straight leg \(a\to b\), affine normalization \(z\mapsto(z-a)/(b-a)\) gives the straight motivic traversal \(\Phi_{a,b}\) from \((a,b-a)\) to \((b,a-b)\), with \(\Phi=\Phi_{0,1}\). Since \(c\) is not a pole, composing the two legs at \(c\) \zc[(4.2)]{DG} involves no change of direction, while turning the tangent at \(0\) from \(1\) to \(c\) has series \(E=\exp((\logm c)\res_0)\) [\zr{DG}, \zr{Goncharov}], where \(\res_0\) is the letter over \(0\) if \(0\) is a puncture and \(0\) otherwise. Put
+\[
+ C_i=\Phi_{c,\xi_i}\Phi_{0,c}E
+\]
+(and \(C_x=1\), \(C_y=\Phi\) in the binary case). By Lemma~\ref{lem:shuffle}, \([u]C_i\in\Lm_{|u|}\) for every word \(u\).
+
+\begin{proposition}[Normalized entries]\label{prop:entries} At cutoff \(d\), define for \(|u|,|v|\le d\):
+\[
+ G_i=S(C_i)X_iC_i,\qquad F_v=\Phi G_{v_1}\cdots G_{v_r},\qquad M_{u,v}=\tm^{|v|}[u]F_v\quad(r=|v|).
+\]
+Then \(M\) is the comparison matrix of the truncated homological motivic path system in a rational Betti basis. Its empty column is the truncated \(\Phi\), and for \(g=|u|-|v|>0\),
+\begin{equation}\label{eq:entries}
+ M_{u,v}/\tm^{|v|}\in\Lm_g.
+\end{equation}
+For the binary connectors only the generators of \(\Am\) are needed.\end{proposition}
+\begin{proof} Since \(\Phi\) and \(C_i\) have constant term \(1\), the lowest-degree term of \(F_v\) is \(v\), so \(M\) is block lower triangular with diagonal \(\tm^{|v|}\). At cutoff \(d\), the positive loop about \(\xi_i\) has series \(U_i=\exp(\tm X_i)\) \zc[(4.4.1)]{DG}, and \((U_i-1)^{d+1}=0\) gives
+\[
+ \tm X_i=\sum_{j=1}^{d}\frac{(-1)^{j+1}}{j}(U_i-1)^{j}.
+\]
+Conjugating by \(C_i\) places \(\tm G_i\) in the \(\Q\)-span of loops at \((0,1)\), so every column of \(M\) lies in the rational path Betti space. Comparing column spans with \(P_0\) shows \(M^{-1}P_0\) is rational and invertible, so \(M\) represents the same system. Finally, every nonzero term of \([u]F_v\) uses one letter for each of the \(|v|\) inserted \(X_{v_j}\), leaving \(g=|u|-|v|\) letters distributed across \(\Phi\), \(S(C_{v_j})\), and \(C_{v_j}\); Lemma~\ref{lem:shuffle} gives \eqref{eq:entries}.\end{proof}
+
+\section{A polynomial factor of the whole ring}\label{sec:split}
+Fix \(\cR\in\{\Am,\Bm\}\). Dualizing each homological path comparison \(M\) from Proposition~\ref{prop:entries} gives a cohomological motive in \(\MT(k)\cap\MMeff(k)\) (Proposition~\ref{prop:tate}) with universal inverse comparison \(\bB=M^{\top}\). Collect the duals of the binary matrices at all cutoffs, \(\Q(-1)\), the Kummer blocks \(\bB_z=\bigl(\begin{smallmatrix}1&z\\0&\tm\end{smallmatrix}\bigr)\) (\(z=\logm\alpha\), \(\alpha\in k^{\times}\)), the quotient blocks of \S~\ref{sec:vars}, and (for \(\cR=\Bm\)) the duals of the remaining matrices of Proposition~\ref{prop:entries}.
+
+In increasing degree order, each selected universal inverse comparison has the form
+\begin{equation}\label{eq:form}
+ \bB=\Delta_w(\tm)N,\qquad\Delta_w(t)=\diag(t^{w_j}),\qquad N_{ij}=\delta_{ij}\ \textup{ if }w_j\le w_i,
+\end{equation}
+where \(N\) is unipotent and upper triangular by degree with entries in \(\cR\) (Proposition~\ref{prop:entries}), and all such \(N\) together with \(\tm\) generate \(\cR\).
+
+At a finite stage (including \(\Q(-1)\)), the motivic right group \(H=H^{\circ}_{\mot}\) satisfies
+\[
+ H=\Delta_w(\Gm)\ltimes U,\qquad U=\ker(t\colon H\to\Gm),
+\]
+with \(U\) unipotent. Choosing compatible \(k\)-points \(\beta\) of the selected torsors with Tate coordinate \(1\) (Lemma~\ref{lem:torsors}(2)), there is a unique \(q\in U(\cO(\Tmo))\) with \(\bB=\beta\Delta_w(\tm)q\), so
+\begin{equation}\label{eq:q}
+ q=\Delta_w(\tm)^{-1}\beta^{-1}\Delta_w(\tm)N,\qquad N=\Delta_w(\tm)^{-1}\beta\Delta_w(\tm)q.
+\end{equation}
+Since each nonzero entry contributed by \(\beta^{\pm1}\) acquires a factor \(\tm^{w_j-w_i}\) with \(w_j-w_i\ge0\), the entries of \(q\) are polynomials over \(k\) in \(\tm\) and the entries of \(N\), and conversely. Passing to the limit gives
+\begin{equation}\label{eq:limit}
+ \cR=k[\tm]\otimes_kk[U_{\infty}],\qquad k[U_{\infty}]=\varinjlim k[U],
+\end{equation}
+where \(k[U_{\infty}]\) is the symmetric algebra on \(\varinjlim(\Lie U)^{*}\) via the polynomial isomorphisms \(\exp\) and \(\log\) in characteristic \(0\) \zc[Chapter 14]{Milne}.
+
+\begin{proposition}[Pro-unipotent splitting without denominators]\label{prop:splitting} In the notation of \eqref{eq:limit}, there is a \(k\)-subalgebra \(\RR\subset\Pm\) containing \(\tm\) such that multiplication is an isomorphism
+\[
+ \RR\otimes_kk[U_{\infty}]\xrightarrow{\ \sim\ }\Pm.
+\]\end{proposition}
+\begin{proof} Enlarge the selected list by countably many objects of \(\MMeff(k)\) whose entries generate \(\Pm\), writing \(K_j\) for the enlarged connected right groups and \(W_j=R_u(K_j)\), alongside \(H_j\) and \(U_j=R_u(H_j)\). By Lemma~\ref{lem:torsors}(2), the projections \(K_j\to H_j\) and \(K_{j+1}\to K_j\) are surjective homomorphisms of connected linear algebraic groups in characteristic \(0\), so they induce surjections \(W_j\twoheadrightarrow U_j\) and \(W_{j+1}\twoheadrightarrow W_j\).
+
+Choose a \(k\)-linear retraction of \(\varinjlim(\Lie U_j)^{*}\hookrightarrow\varinjlim(\Lie W_j)^{*}\). Precomposition gives a natural linear section on Lie algebras, and composing with \(\log\) and \(\exp\) gives a morphism of pro-varieties \(s\colon U_{\infty}\to W_{\infty}\) with \(s(1)=1\), polynomial in coordinates.
+
+Let \(\cX=\Spec\Pm\). Right multiplication \(\bB'\mapsto\bB'w\) is polynomial without determinant denominators, extending the \(W_{\infty}\)-action to \(\cX\). The inclusion \eqref{eq:limit} defines \(\rho\colon\cX\to U_{\infty}\). Computing \(q=\Delta_w(\tm)^{-1}\beta^{-1}\bB\) in \(\Pm[1/\tm]\otimes_kk[W_{\infty}]\) gives \(\rho(xw)=\rho(x)\overline w\) (where \(\overline w\) is the projection of \(w\) to \(U_{\infty}\)); by \eqref{eq:q} both sides lie in \(\Pm\otimes_kk[W_{\infty}]\), which injects into its localization, so equivariance holds on \(\cX\) without inverting \(\tm\).
+
+With \(\cX_0=\rho^{-1}(1)\), the mutually inverse maps
+\[
+ \cX_0\times U_{\infty}\longrightarrow\cX,\quad(x_0,u)\longmapsto x_0s(u),\qquad
+ \cX\longrightarrow\cX_0\times U_{\infty},\quad x\longmapsto(xs(\rho(x))^{-1},\rho(x))
+\]
+yield \(\RR\otimes_kk[U_{\infty}]\simeq\Pm\) by pulling back \(k[\cX_0]\) along the first component of the second map. Because each \(W_j\) is unipotent, it has no nontrivial character to \(\Gm\), so \(W_{\infty}\) fixes \(\tm\) and \(\tm\in\RR\).\end{proof}
+
+\section{Prescribing the motivic variables}\label{sec:vars}
+\subsection{Two quotients of the binary path system}
+We realize \(\zm(n)\) (\(n\ge3\) odd) and \(\Dm=\zm(5,3)\) in small quotients of the binary path system:
+\begin{equation}\label{eq:blocks}
+ \bB_n=\begin{pmatrix}1&\zm(n)\\0&\tm^{n}\end{pmatrix}\quad(n\ge3\textup{ odd}),\qquad
+ \bB_*=\begin{pmatrix}1&\zm(3)&-\Dm/5\\0&\tm^{3}&\tm^{3}\zm(5)\\0&0&\tm^{8}\end{pmatrix}.
+\end{equation}
+By Deligne--Goncharov \zc[Proposition 2.14]{DG} (full faithfulness of the Hodge realization on \(\MT(\Q)\) with essential image stable under subobjects) and Proposition~\ref{prop:tate}, a degree-preserving surjective de Rham projection with rational entries that carries the source rational Betti column span onto the target one defines a quotient in \(\MT(k)\); dualizing gives the effective cohomological motive.
+
+With the binary connectors \(C_x=1\), \(C_y=\Phi\), we have \(G_x=x\) and \(G_y=\Phi^{-1}y\Phi\). All nonconstant pure \(x\)-coefficients of \(\Phi\) and \(\Phi^{-1}\) vanish since \([x]\Phi=0\) and \(\Phi\) is a shuffle character. For nonempty \(v\), \([x^{n-1}y]F_v=\one_{v=x^{n-1}y}\): a pure \(x\) input ends in \(x\), while for \(v=x^{a}yv'\) we have \(F_{x^{a}yv'}=H_ayF_{v'}\) with \(H_a=\Phi x^{a}\Phi^{-1}\), and \([x^{n-1}y]H_ayF_{v'}=[x^{n-1}]H_a\cdot[\emptyset]F_{v'}=\one_{a=n-1}\one_{v'=\emptyset}\). Together with \eqref{eq:mzv}, projecting \(f\mapsto([\emptyset]f,-[x^{n-1}y]f)^{\top}\) gives the rational column span of \(\bB_n^{\top}\); duality gives \(\bB_n\).
+
+For \(\bB_*\), put \(v_*=x^{2}y\) and \(w_*=x^{4}yx^{2}y\), so \([v_*]\Phi=-\zm(3)\) and \([w_*]\Phi=\Zm(3,5)=\Dm\) by \eqref{eq:mzv}. Project at cutoff \(8\) by \(f\mapsto([\emptyset]f,-[v_*]f,-[w_*]f/5)^{\top}\). Writing \(a_{pq}=[x^{p}yx^{q}]\Phi\), shuffling with \(x\) gives \((p+1)a_{p+1,q}+(q+1)a_{p,q+1}=0\), hence
+\[
+ a_{pq}=(-1)^{q+1}\binom{p+q}{p}\zm(p+q+1)\qquad(p+q>0),
+\]
+and \([x^{p}yx^{q}]\Phi^{-1}=-a_{pq}\). For \(h_a=[x^{4}yx^{2}]H_a\), only the two boundary splittings of \(x^{4}yx^{2}\) contribute: \(h_a=\one_{a\le2}a_{4,2-a}-\one_{a\le4}a_{4-a,2}\), giving \(0,15\zm(6),5\zm(5),3\zm(4),\zm(3)\) for \(a=0,1,2,3,4\) and \(0\) for \(a\ge5\). Moreover,
+\[
+ [w_*]F_{x^{a}yv'}=\one_{a=4}[v_*]F_{v'}+h_a\one_{v'=\emptyset}.
+\]
+Using \(\zm(4)=\tm^{4}/1440\) and \(\zm(6)=-\tm^{6}/60480\) [\zr{DG}, \zr{BrownMTM}], the nonzero projections of \(\tm^{|v|}F_v\) onto the rational column span of \(\bB_*^{\top}\) (with columns \(b_0,b_1,b_2\)) are:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(v\) & \(\emptyset\) & \(xy\) & \(x^{2}y\) & \(x^{3}y\) & \(x^{4}yx^{2}y\)\\
+\midrule
+Projection of \(\tm^{|v|}F_v\) & \(b_0\) & \(b_2/20160\) & \(-b_1\) & \(-b_2/2400\) & \(-b_2/5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Duality therefore yields \(\bB_*\) (cf.\ \zc[(6.2)]{BrownDec}).
+
+\subsection{The independent linear forms}
+\begin{lemma}\label{lem:forms} On the blocks for prime logarithms \(\logm p\), the \(01\)-entries of \(\log q\) are linearly independent linear forms on \(\Lie U_{\mot}\). On each \(\bB_n\) (\(n\ge3\) odd), the \(01\)-entry is nonzero as a linear form. On \(\bB_*\), the \(02\)-entry of \(\log q\) is nonzero as a linear form of degree \(8\).\end{lemma}
+\begin{proof} At a finite stage evaluated at the complex comparison point \(B\), we have \(G_{\MTg}(\C)\subset\Gmo(\C)\). Let \(\epsilon=\Delta_w(-1)\) and \(g=B\epsilon B^{-1}=h(-1,1)\in G_{\MTg}(\C)\subset\Gmo(\C)\). Since \(\Gmo\) is defined over \(\Q\), \(\overline gg\in\Gmo(\C)\) has identity diagonal. On \(\bigl(\begin{smallmatrix}1&z\\0&\tau^{n}\end{smallmatrix}\bigr)\) (\(n\) odd, \(z\in\R\)), \(\overline{\tau^{n}}=-\tau^{n}\) gives
+\[
+ g=\begin{pmatrix}1&-2z/\tau^{n}\\0&-1\end{pmatrix},\qquad
+ \overline gg=\begin{pmatrix}1&-4z/\tau^{n}\\0&1\end{pmatrix},
+\]
+so \(B^{-1}\overline ggB\in U_{\mot}(\C)\) has logarithm in \(\Lie U_{\mot}\otimes\C\) with \(01\)-entry \(-4z\). Since \(\zeta(n)\ne0\), this proves the claim on each \(\bB_n\).
+
+For a finite set of rational primes \(p\), applying \(\sigma\in\Aut(\C/\Q)\) to \(\overline gg\) yields projected right logarithms containing \(-4\tau(\sigma(\log p/\tau))_p\). Since \(\{(\sigma(\log p/\tau))_p\}\) has \(\Aut(\C/\Q)\)-stable complex span and \(\C^{\Aut(\C/\Q)}=\Q\), the span is defined over \(\Q\) and must be the full space (otherwise unique factorization of integers would fail). Thus the prime logarithm forms are linearly independent.
+
+On \(\bB_*\), the same calculation on the two consecutive \(2\)-dimensional subquotients gives homogeneous elements of \(\Lie U_{\mot}\otimes\C\) of degrees \(3\) and \(5\) projecting to \(-4\zeta(3)E_{01}\) and \(-4\zeta(5)E_{12}\) (the two sign changes on the \(12\)-block cancel in \(\overline gg\)). Their bracket has degree \(8\) and projects to \(16\zeta(3)\zeta(5)E_{02}\ne0\).\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:var} and the presentations of Theorem~\ref{thm:ext}] By Lemma~\ref{lem:forms} and the degree grading on \(\Lie U_{\mot}\) (degrees \(1\), odd \(n\ge3\), and \(8\)), the linear forms for \(\logm p\), \(\bB_n\), and \(\bB_*\) are linearly independent. Extend them to a homogeneous basis of \(\varinjlim(\Lie U_j)^{*}\); evaluating at \(\log q\) gives polynomial variables for \(\cR\) over \(k[\tm]\) and for \(\Pm\) over \(\RR\) by \eqref{eq:limit} and Proposition~\ref{prop:splitting}. On each \(2\)-dimensional block we replace \(z+a\tm^{n}\) (\(a\in k\)) by \(z\); on \(\bB_*\), with \(a=(\beta^{-1})_{01}\), \(b=(\beta^{-1})_{12}\), \(c=(\beta^{-1})_{02}\), we have \(q_{01}=\zm(3)+a\tm^{3}\), \(q_{12}=\zm(5)+b\tm^{5}\), and
+\[
+ (\log q)_{02}=-\Dm/5+a\tm^{3}\zm(5)+c\tm^{8}-\tfrac12q_{01}q_{12},
+\]
+so we replace \((\log q)_{02}\) by \(\Dm\). These triangular substitutions preserve polynomial presentations over \(k[\tm]\) and \(\RR\), giving \(Y\). Collecting the variables of \(Y\setminus\Sm\) into \(R\) gives \(R[X_s\mid s\in\Sm]\cong\Pm\). For any prime ideal \(\fq\subset k[\Sm]\), \(\Pm/\fq\Pm\cong R\otimes_k(k[\Sm]/\fq)\) is a domain because a tensor product of two \(k\)-domains over an algebraically closed field is a domain.\end{proof}
+
+\section{Prime ideal extension and the Tate divisor}\label{sec:tate}
+\begin{lemma}\label{lem:tate} Let \(\cR=k[\tm,Y]\) and \(\Pm=\RR[Y]\) be the polynomial presentations of Theorem~\ref{thm:ext}. If \(\fp\) is a prime ideal of \(\cR\), then \(\fp\Pm\) is prime if and only if \(\tm\notin\fp\).\end{lemma}
+\begin{proof} Put \(I=\fp\Pm\) and \(L=\cR/\fp\). If \(\tm\notin\fp\), then since \(\RR\) is torsion-free over the PID \(k[\tm]\), \(\Pm=\RR\otimes_{k[\tm]}\cR\) is flat over \(\cR\). Multiplication by \(\tm\) is injective on \(L\), hence on \(\Pm/I\), so \(I\) is saturated with respect to \(\tm\).
+
+Let \(\cP_{\tau}=\Pm[1/\tm]\). Given \(ab=\sum_{j=1}^{m}h_jf_j\) with \(h_j\in\Pm\) and \(f_j\in\fp\), apply Lemma~\ref{lem:scaling} to the \(\RR\)-coefficients of \(a,b,h_j\) to get \(S\) and \(\Theta\colon S\to S[z]\), and put \(R_0=S\cap\RR\). The homomorphism
+\[
+ \Psi\colon R_0[Y]\longrightarrow\cP_{\tau}\otimes_kL,\qquad r\longmapsto\Theta(r)(\tm^{-1}\otimes\overline{\tm}),\qquad y\longmapsto1\otimes\overline y
+\]
+sends \(\tm\) to \(1\otimes\overline{\tm}\), hence kills every \(f_j\). Since \(\cP_{\tau}\otimes_kL\) is a domain, \(\Psi(a)=0\) or \(\Psi(b)=0\) (and applying the same argument to \(1\in I\) shows \(I\) is proper). Composing with \(\cP_{\tau}\otimes_kL\to\cP_{\tau}/I\cP_{\tau}\) specializes \(z\) to \(1\) and recovers the factor modulo \(I\cP_{\tau}\); saturation gives \(a\in I\) or \(b\in I\).
+
+If \(\tm\in\fp\), consider the CM elliptic curve \(E\colon y^{2}=1-t^{4}\) over \(k\) with \(V=H^{1}(E)\in\MMeff(k)\). The automorphism \((t,y)\mapsto(\ii t,y)\) gives a \(\Z[\ii]\)-action by algebraic correspondences splitting \(V_k=V_+\oplus V_-\) into \(1\)-dimensional \(G_{\mot,V,k}\)-stable eigenspaces of Hodge types \((1,0)\) and \((0,1)\). The motivic polarization \(\bigwedge^{2}H^{1}(E)\cong\Q(-1)\) implies \(\det(\bB_V)\sim\tm\), so adapting bases to \(V_+\oplus V_-\) makes \(\bB_V\) diagonal with nonzero entries \(\um,\vm\) satisfying \(\um\vm\sim\tm\) and \(\um,\vm\notin k^{\times}\) (complementary weight-one types). Both lie in \(\RR\), because their product has degree \(0\) in \(Y\). Rescaling \(\um\) gives \(\tm=\um\vm\). The map
+\[
+ \RR[Y]\longrightarrow(\Pm/\tm\Pm)\otimes_kL,\qquad r\longmapsto(r\bmod\tm)\otimes1,\qquad y\longmapsto1\otimes\overline y
+\]
+kills \(I\), while neither \(\um\) nor \(\vm\) lies in \(\tm\Pm\) (by cancellation, as neither is a unit). Thus \(I\) is not prime.\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:ext}] Since \(\cR=k[\tm,Y]\) is a polynomial ring over \(k\), it is a unique factorization domain. For each irreducible \(f_j\) not associated to \(\tm\), \((f_j)\) omits \(\tm\), so \(f_j\) is prime in \(\Pm\) by Lemma~\ref{lem:tate}. In any factorization \(ab=f=u\tm^{s}f_1\cdots f_r\) in \(\Pm\), each prime \(f_j\) divides one of \(a\) or \(b\); cancelling all \(f_j\) leaves a divisor of \(\tm^{s}\). By Proposition~\ref{prop:units}(2), any factorization of \(\tm^{s}\) into nonunits has length at most \(2s\), so every irreducible factorization of \(f\) has length at most \(r+2s\).\end{proof}
+
+\section{Exact CM classification in the mixed Tate and abelian Nori subring}\label{sec:cm}
+Work inside \(\CMTAV\subset\MM(k)\) with effective period subring \(\PMT\subset\Pm\). Because \(\CMTAV\) is closed under sums, tensors, duals, and subquotients, contains \(\MT(k)\) and \(H^{1}(E)\) for \(E\colon y^{2}=1-t^{4}\), and its effective objects lie in \(\MMeff(k)\), Theorems~\ref{thm:var}, \ref{thm:bfd}, and~\ref{thm:ext} pass verbatim to \(\PMT\). Let \(\Gamma=\Gal(k/\Q)\) and let \(c\in\Gamma\) be complex conjugation.
+
+\begin{definition}\label{def:label} A \emph{label} is a function \(n\colon\Gamma\to\N\). It is \emph{admissible} if it factors through \(\Gal(K/\Q)\) for a finite Galois extension \(K/\Q\) inside \(k\) that is either a CM field or totally real. It is \emph{balanced of weight \(w\)} if \(n(\gamma)+n(c\gamma)=w\) for all \(\gamma\in\Gamma\). A \emph{type} is an admissible label balanced of weight \(1\).\end{definition}
+
+\begin{lemma}\label{lem:char} For every \(V\in\CMTAV\), restriction along \(G_{\MTg,V}\hookrightarrow\Go{V}\) induces an injection on \(k\)-character groups:
+\[
+ \ker\bigl(X^{*}(\Go{V,k})\longrightarrow X^{*}(G_{\MTg,V,k})\bigr)=1.
+\]\end{lemma}
+\begin{proof} Let \(\chi\in\ker\bigl(X^{*}(\Go{V,k})\to X^{*}(G_{\MTg,V,k})\bigr)\), and let \(N\) be the kernel of \(G_{\mot,V}\to G_{\mot}(\gr^{W}V)\). Since \(N\) acts trivially on \(\gr^{W}V\), it is unipotent; in characteristic \(0\), \(N\) is connected with no nontrivial characters, so \(N\subset\Go{V}\) and \(\chi|_N=1\). Hence \(\chi\) factors through the image of \(\Go{V}\) in \(G_{\mot}(\gr^{W}V)\).
+
+Because \(V\in\CMTAV\) and every pure mixed Tate motive of weight \(2i\) is a direct sum of \(\Q(-i)\), \(\gr^{W}V\) lies in the Tannakian subcategory of \(\MM(k)\) generated by \(1\)-motives. By Andr\'e's theorem on \(1\)-motives \zc{Andre} (with [\zr{Arapura}, \zr{HMS}] identifying pure Nori motives with Andr\'e's motivated motives), \(G_{\mot}(\gr^{W}V)=G_{\MTg}(\gr^{W}V)\). That group is connected, so the image of \(\Go{V}\) is all of \(G_{\MTg}(\gr^{W}V)\). Since \(G_{\MTg,V}\to G_{\MTg}(\gr^{W}V)\) is surjective and \(\chi\) is trivial on \(G_{\MTg,V,k}\), we obtain \(\chi=1\).\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cm}] If \(ab=\tm^{s}\) in \(\PMT\), then as in Proposition~\ref{prop:units}, \(a\) is an eigenfunction of \(\Go{V}\) for a character \(\chi_a\) occurring in a polarizable pure graded piece of weight \(w\), and its Hodge label \(n_a(\gamma)=\langle{}^{\gamma}(\chi_a|_{G_{\MTg,V,k}}),\mu_V\rangle\) satisfies \(0\le n_a\le s\) and \(n_a(\gamma)+n_a(c\gamma)=w\). Applying \(\delta\in\Gamma\) to \({}^{\gamma}(\chi_a|_{G_{\MTg,V,k}})\cdot{}^{c\gamma}(\chi_a|_{G_{\MTg,V,k}})=\lambda^{w}\) gives \(n_a(\delta\gamma)+n_a(\delta c\gamma)=w\); quotienting the finite Galois group through which the orbit of \(\chi_a\) factors by the normal subgroup generated by products of two conjugates of \(c\) makes \(c\) central, proving admissibility. On the pure graded piece, conjugation exchanges Hodge bidegrees, so \(n_a\) determines \(\chi_a|_{G_{\MTg,V,k}}\), and Lemma~\ref{lem:char} uniquely determines \(\chi_a\) on \(\Go{V,k}\), hence \(a\) up to \(k^{\times}\).
+
+Conversely, every type defines a CM type \(\Phi\) on a finite CM Galois field \(E\subset k\). By Shimura--Taniyama \zc{ST}, there is an abelian variety \(A/k\) with CM by \(E\) of type \(\Phi\), giving \(V=H^{1}(A)\in\CMTAV\) and a nonzero period in \(\PMT\) realizing that type. Any admissible balanced label \(n\) of weight \(w\) decomposes as a sum of \(w\) types: orienting each pair \(\{\gamma,c\gamma\}\) by \(\gamma(\ii)=\ii\), take the \(j\)-th indicator (\(1\le j\le w\)) to be \(\one_{j\le n(\gamma)}\) on that side and its complement on the other. Multiplying the corresponding CM periods gives \(\om(n)\) with \(\om(n+n')\sim\om(n)\om(n')\), and for \(0\le n\le s\) the complementary label \(s-n\) satisfies \(\om(n)\om(s-n)\sim\tm^{s}\), establishing the bijection.
+
+Weights add, weight \(0\) gives \(k^{\times}\), and the layer decomposition shows the atoms among divisors of \(\tm^{s}\) are the weight-one types. None is prime: choosing a quadratic imaginary field \(E'\subset k\) not in the CM field of a type \(n\) gives a type \(n'\) distinct from \(n\) and \(1-n\), so \(\om(n)\om(1-n)\sim\tm\sim\om(n')\om(1-n')\) while \(\om(n)\) divides neither \(\om(n')\) nor \(\om(1-n')\). Finally, for \(f=u\tm^{s}f_1\cdots f_r\in\cR\), cancelling the \(r\) primes \(f_j\) leaves an associate of \(\tm^{s}\) of weight \(2s\), whose irreducible factors are \(2s\) weight-one CM types, giving length \(r+2s\).\end{proof}
+
+\section{Infinite elasticity of \texorpdfstring{\(\Pm\)}{the connected ring}}\label{sec:elastic}
+\begin{lemma}\label{lem:prime} Let \(G'\) be a connected linear algebraic group over an algebraically closed field \(k\) of characteristic \(0\), and let \(\chi\colon G'\to\Gm\) be a nontrivial character primitive in \(X^{*}(G')\) (not a proper power \(\psi^{d}\) with \(d\ge2\)). Then for any \(c_0\in k^{\times}\), \(1+c_0\chi\) is prime in \(k[G']\).\end{lemma}
+\begin{proof} Let \(K=\ker(\chi)\) with identity component \(K^{\circ}\). Since \(\chr(k)=0\), \(K\) is smooth, and \(G'/K^{\circ}\cong\Gm\) via a character \(\psi\) with \(\chi=\psi^{d}\) and \(|d|=[K:K^{\circ}]\). Primitivity forces \(|d|=1\), so \(K=K^{\circ}\) is smooth and connected, hence integral. Since \(\chi\colon G'\to\Gm\) is smooth, the fiber \(\chi^{-1}(-c_0^{-1})=\Spec(k[G']/(1+c_0\chi))\) is a translate of \(K\), hence integral, so \(1+c_0\chi\) is prime in \(k[G']\).\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bfd}(2)] Let \(E_1,E_2\) be elliptic curves over \(k\) with complex multiplication by \(\Q(\ii)\) and \(\Q(\sqrt{-2})\), respectively, and put \(V=H^{1}(E_1)\oplus H^{1}(E_2)\in\CMTAV\cap\MMeff(k)\). Over \(E=\Q(\ii,\sqrt{-2})\), \(\Gal(E/\Q)=\{1,\sigma_1,\sigma_2,c\}\), where \(\sigma_1(\ii)=\ii\), \(\sigma_1(\sqrt{-2})=-\sqrt{-2}\), \(\sigma_2(\ii)=-\ii\), \(\sigma_2(\sqrt{-2})=\sqrt{-2}\), and \(c=\sigma_1\sigma_2\). Choose nonzero weight-\(1\) periods \(u_1,v_1,u_2,v_2\in\PMT\) with \(u_1v_1=\tm=u_2v_2\) and Hodge labels on \((1,\sigma_1,\sigma_2,c)\) given by
+\[
+ n_{u_1}=(1,1,0,0),\quad n_{v_1}=(0,0,1,1),\quad n_{u_2}=(1,0,1,0),\quad n_{v_2}=(0,1,0,1).
+\]
+For every \(N\ge2\), define \(A_N=u_1^{N}+v_2^{N-1}v_1\) and \(B_N=u_1^{N}+u_2^{N-1}v_1\). Using \(u_2v_2=\tm=u_1v_1\),
+\[
+ A_NB_N=u_1^{N-1}H_N,\qquad H_N=u_1^{N+1}+\tm(u_2^{N-1}+v_2^{N-1})+v_1^{N+1}.
+\]
+Evaluating \(H_N\) along \(\mu_V(z)\) gives \(z\)-exponents \(N+1,N,1,0\), which are distinct for \(N\ge2\); hence \(H_N\ne0\) and \(H_N\notin k^{\times}\). Since \(u_1\) is irreducible and \(\Pm\) is atomic, \(L(A_NB_N)\ge N\).
+
+If \(A_N=XY\) in \(\Pm\), choose \(V'\in\MMeff(k)\) containing \(V\) with \(X,Y\in k[\bB_{V'}]\), connected group \(G'=\Go{V'}\), torsor \(\cT'=\Tmo_{V'}\), and projection \(\pi\colon\cT'\twoheadrightarrow\Tmo_V\). On \(\Tmo_V\), \(A_N=u_1^{N}(1+\chi_0)\) with \(\chi_0=v_2^{N-1}v_1u_1^{-N}\) of label \((-N,-1,1,N)\). Restricting to \(G_{\MTg,V'}\hookrightarrow G'\) gives \(1=n_{\chi_0}(\sigma_2)=d\cdot n_{\psi}(\sigma_2)\) if \(\pi^{*}(\chi_0)=\psi^{d}\), so \(d=1\) and \(\pi^{*}(\chi_0)\) is primitive. By Lemma~\ref{lem:prime}, \(1+\pi^{*}(\chi_0)\) is prime in \(k[\cT']\), so one of \(X,Y\)---say \(X\)---is a unit in \(k[\cT']\).
+
+By Rosenlicht's lemma, \(X\) is an eigenfunction of \(G'\) with balanced label \(n_X\) of weight \(w_X\ge0\). Because \(V'\) is effective, \(Y=X^{-1}\pi^{*}(A_N)\) is polynomial in \(z\) along every conjugate \(\tilde\gamma^{-1}\mu_{V'}(z)\). Since \((N,N,0,0)\) and \((0,N-1,1,N)\) differ at every \(\gamma\in\{1,\sigma_1,\sigma_2,c\}\), polynomiality forces \(0\le n_X(\gamma)\le\min(Nn_{u_1}(\gamma),(N-1)n_{v_2}(\gamma)+n_{v_1}(\gamma))\). At \(\gamma=1,c\) this gives \(n_X(1)=n_X(c)=0\), hence \(w_X=0\) and \(X\in k^{\times}\) by Lemma~\ref{lem:W0} and Proposition~\ref{prop:units}(1). Thus \(A_N\) is irreducible. The same argument for \(B_N\) (\(\chi_0'=u_2^{N-1}v_1u_1^{-N}\) has label \((-1,-N,N,1)\), and \(c\sigma_1=\sigma_2\) forces \(w_X=0\) at \(\sigma_1,\sigma_2\)) shows \(B_N\) is irreducible. Hence \(\ell(A_NB_N)=2\) and \(\rho(A_NB_N)\ge N/2\to\infty\).\end{proof}
+
+\section{Open questions}\label{sec:open}
+We conclude with two structural questions left open by our methods.
+\begin{enumerate}
+\item \emph{Primality of non-CM elliptic periods.} Let \(E/k\) be a non-CM elliptic curve with \(V=H^{1}(E)\) and \(\Go{V}=\GL_2\). A nonzero period \(\omega_1\) of \(E\) is irreducible in \(\Pm\) by Theorem~\ref{thm:bfd}(1). Is \(\omega_1\) prime in \(\Pm\)?
+\item \emph{Picard group.} What is the Picard group \(\Pic(\Pm)\)?
+\end{enumerate}
+
+\subsection{Contributions}
+Ali Reza Motavalli proposed the research programme. The arguments and text of this paper were produced with generative AI systems. Google's Gemini 4 Neon produced the motivic formulation and the manuscript. \S\S~\ref{sec:paths}--\ref{sec:tate} adapt an earlier version \zc{Mot}, whose arguments were developed with OpenAI's ChatGPT and whose exposition was revised with Anthropic's Claude. Claude also reviewed drafts of this version: Proposition~\ref{prop:tate} and the proofs of Lemmas~\ref{lem:W0} and~\ref{lem:char} follow its suggestions, as does the polarization step in Proposition~\ref{prop:units}. This edition was typeset with Claude Fable 5.2 on 17 December 2026. No AI system is an author.
+
+\begin{zrefs}
+\iv{AAZ} D. D. Anderson, D. F. Anderson and M. Zafrullah, \doi{10.1016/0022-4049(90)90074-R}{\emph{Factorization in integral domains}}, J. Pure Appl. Algebra 69 (1990), 1--19.
+\iv{Andre} Y. Andr\'e, \doi{10.1093/imrn/rny295}{\emph{A note on \(1\)-motives}}, Int. Math. Res. Not. IMRN 2021 (2021), no. 3, 2074--2080.
+\iv{Arapura} D. Arapura, \href{https://arxiv.org/abs/0801.0261}{\emph{An abelian category of motivic sheaves}}, Adv. Math. 233 (2013), 135--195.
+\iv{Bondarko} M. V. Bondarko, \href{https://arxiv.org/abs/0704.4003}{\emph{Weight structures vs. \(t\)-structures; weight filtrations, spectral sequences, and complexes (for motives and in general)}}, J. K-Theory 6 (2010), 387--504.
+\iv{BrownDec} F. C. S. Brown, \href{https://arxiv.org/abs/1102.1310}{\emph{On the decomposition of motivic multiple zeta values}}, Adv. Stud. Pure Math. 63 (2012), 31--58.
+\iv{BrownMTM} F. C. S. Brown, \emph{Mixed Tate motives over \(\Z\)}, Ann. of Math. (2) 175 (2012), 949--976.
+\iv{BrownNotes} F. C. S. Brown, \doi{10.4310/CNTP.2017.v11.n3.a2}{\emph{Notes on motivic periods}}, Commun. Number Theory Phys. 11 (2017), 557--655.
+\iv{Deligne} P. Deligne, \emph{Hodge cycles on abelian varieties} (notes by J. S. Milne), in Hodge Cycles, Motives, and Shimura Varieties, Lecture Notes in Math. 900, Springer, 1982, 9--100.
+\iv{DG} P. Deligne and A. B. Goncharov, \doi{10.1016/j.ansens.2004.11.001}{\emph{Groupes fondamentaux motiviques de Tate mixte}}, Ann. Sci. \'Ecole Norm. Sup. (4) 38 (2005), 1--56.
+\iv{Goel} D. Goel, \href{https://hexagonmath.org/pdf/2612.01990v1}{\emph{Kontsevich--Zagier's (2001) period field is purely transcendental and pinpoints where Hilbert's tenth problem breaks}}, preprint, 13 December 2026, Hexagon 2612.01990v1.
+\iv{Goncharov} A. B. Goncharov, \emph{Galois symmetries of fundamental groupoids and noncommutative geometry}, Duke Math. J. 128 (2005), 209--284.
+\iv{Harrer} D. Harrer, \href{https://arxiv.org/abs/1609.05516}{\emph{Comparison of the categories of motives defined by Voevodsky and Nori}}, Ph.D. thesis, Universit\"at Freiburg, 2016.
+\iv{HMS} A. Huber and S. M\"uller-Stach, \doi{10.1007/978-3-319-50926-6}{\emph{Periods and Nori Motives}}, Ergeb. Math. Grenzgeb. (3) 65, Springer, 2017.
+\iv{IM} F. Ivorra and S. Morel, \doi{10.4171/JEMS/1402}{\emph{The four operations on perverse motives}}, J. Eur. Math. Soc. 26 (2024), 4191--4272.
+\iv{KZ} M. Kontsevich and D. Zagier, \doi{10.1007/978-3-642-56478-9_39}{\emph{Periods}}, in Mathematics Unlimited---2001 and Beyond, Springer, 2001, 771--808.
+\iv{Milne} J. S. Milne, \emph{Algebraic Groups. The Theory of Group Schemes of Finite Type over a Field}, Cambridge Studies in Advanced Mathematics 170, Cambridge University Press, 2017.
+\iv{Mot} A. R. Motavalli, \doi{10.5281/zenodo.25311032}{\emph{Prime elements and factorization in the ring of effective periods}}, preprint, Zenodo, 17 December 2026; conditional edition at \href{https://github.com/alirezmota-zo/effective-periods}{github.com/alirezmota-zo/effective-periods}.
+\iv{Rosenlicht} M. Rosenlicht, \emph{Toroidal algebraic groups}, Proc. Amer. Math. Soc. 12 (1961), 984--988.
+\iv{Shimura} G. Shimura, \doi{10.24033/msmf.286}{\emph{The periods of abelian varieties with complex multiplication and the special values of certain zeta functions}}, M\'em. Soc. Math. France (N.S.) 2 (1980), 103--106.
+\iv{ST} G. Shimura and Y. Taniyama, \emph{Complex Multiplication of Abelian Varieties and its Applications to Number Theory}, Publ. Math. Soc. Japan 6, Mathematical Society of Japan, 1961.
+\iv{Voevodsky} V. Voevodsky, \href{https://arxiv.org/abs/math/0202012}{\emph{Cancellation theorem}}, Doc. Math. Extra Vol. Suslin (2010), 671--685.
+\iv{Zhang} J. Zhang, \href{https://hexagonmath.org/pdf/2612.01560v1}{\emph{A conditional proof of the transcendence of odd zeta values and rational approximations by polynomial division}}, preprint, 13 December 2026, Hexagon 2612.01560v1.
+\end{zrefs}
+\end{document}
