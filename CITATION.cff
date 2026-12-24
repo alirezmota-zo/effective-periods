@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the exact manuscript."
+title: "Prime elements and factorization in the ring of effective periods"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+repository-code: "https://github.com/alirezmota-zo/effective-periods"
+url: "https://github.com/alirezmota-zo/effective-periods"
+keywords:
+  - effective periods
+  - factorization
+  - motivic periods
+  - Mumford-Tate groups
+  - period conjecture
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Prime elements and factorization in the ring of effective periods"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 15 December 2026; verification, citation and exposition refresh 25 December 2026. Numerical mathematics conditional on stated geometric comparison inputs; AI assistance disclosed."
+  url: "https://github.com/alirezmota-zo/effective-periods"

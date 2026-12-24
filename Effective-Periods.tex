@@ -1,46 +1,28 @@
 % Prime elements and factorization in the ring of effective periods
-% Revised version, 17 December 2026.
-% Typeset with pdfLaTeX, two passes:  pdflatex Effective-Periods.tex
-% (XeLaTeX and LuaLaTeX also compile it, without the Unicode text layer set up below.)
-\documentclass[11pt,letterpaper]{amsart}
+% Revised version, 17 December 2026; verification and citation refresh, 25 December 2026.
+% Typeset with Tectonic/XeTeX using a locally cached KaTeX Fraktur font.
+% A full XeLaTeX distribution with AMS fonts may use ordinary mathfrak instead.
+\documentclass[11pt,letterpaper]{article}
 \usepackage{iftex}
 
-% --- text layer: every glyph gets a Unicode value in the Basic Multilingual
-% --- Plane, so that tau, zeta, etc. survive copy/paste, search and machine
-% --- reading of the PDF.  (Do not load cmap/mmap here: they map math italic to
-% --- plane-1 code points, which some extraction tools drop.)
-\ifPDFTeX
-\input{glyphtounicode}
-\pdfgentounicode=1
-\fi
-\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{accsupp}
-\ifPDFTeX
-\makeatletter
-\@for\msbmsize:=5,6,7,8,9,10\do{%
-  \pdfglyphtounicode{tfm:msbm\msbmsize/Q}{211A}\pdfglyphtounicode{tfm:msbm\msbmsize/C}{2102}%
-  \pdfglyphtounicode{tfm:msbm\msbmsize/R}{211D}\pdfglyphtounicode{tfm:msbm\msbmsize/N}{2115}%
-  \pdfglyphtounicode{tfm:msbm\msbmsize/Z}{2124}}
-% big operators, big delimiters and arrow pieces that the standard table omits
-\pdfglyphtounicode{summationdisplay}{2211}\pdfglyphtounicode{summationtext}{2211}
-\pdfglyphtounicode{productdisplay}{220F}\pdfglyphtounicode{producttext}{220F}
-\pdfglyphtounicode{integraldisplay}{222B}\pdfglyphtounicode{integraltext}{222B}
-\@for\delimsize:=big,Big,bigg,Bigg\do{%
-  \pdfglyphtounicode{parenleft\delimsize}{0028}\pdfglyphtounicode{parenright\delimsize}{0029}%
-  \pdfglyphtounicode{bracketleft\delimsize}{005B}\pdfglyphtounicode{bracketright\delimsize}{005D}%
-  \pdfglyphtounicode{braceleft\delimsize}{007B}\pdfglyphtounicode{braceright\delimsize}{007D}}
-\pdfglyphtounicode{arrowhookleft}{21AA}
-\pdfglyphtounicode{mapsto}{21A6}
-\makeatother
-\fi
-
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
 \usepackage[margin=1.15in]{geometry}
-\usepackage{etoolbox}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage{enumitem}
-\usepackage{booktabs,array}
+\usepackage{amsmath,amssymb,amsthm}
+
+\providecommand{\toprule}{\hline}
+\providecommand{\midrule}{\hline}
+\providecommand{\bottomrule}{\hline}
+\newcommand{\cachedfrak}[1]{\mathchoice{\hbox{\cachedfraktur #1}}{\hbox{\cachedfraktur #1}}{\hbox{\cachedfrakturscript #1}}{\hbox{\cachedfrakturscriptscript #1}}}
+\ifXeTeX
+\IfFileExists{KaTeX_Fraktur-Regular.ttf}{
+  \font\cachedfraktur="[KaTeX_Fraktur-Regular.ttf]" at 10.95pt
+  \font\cachedfrakturscript="[KaTeX_Fraktur-Regular.ttf]" at 8pt
+  \font\cachedfrakturscriptscript="[KaTeX_Fraktur-Regular.ttf]" at 6pt
+  \let\mathfrak\cachedfrak
+}{}
+\fi
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allcolors=blue!45!black,
   pdftitle={Prime elements and factorization in the ring of effective periods},
@@ -76,17 +58,17 @@
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\NN}{\mathbb{N}}
 \newcommand{\ZZ}{\mathbb{Z}}
-\newcommand{\Qbar}{{\BeginAccSupp{method=hex,unicode,ActualText=211A0305}\overline{\mathbb{Q}}\EndAccSupp{}}}% the bar is a rule; ActualText keeps it in the text layer
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}% algebraic closure
 \newcommand{\Gm}{\mathbb{G}_m}
 % --- elements of the completed word algebra (sans-serif)
-\newcommand{\sA}{\mathsf{A}}
-\newcommand{\sC}{\mathsf{C}}
-\newcommand{\sE}{\mathsf{E}}
-\newcommand{\sF}{\mathsf{F}}
-\newcommand{\sG}{\mathsf{G}}
-\newcommand{\sH}{\mathsf{H}}
-\newcommand{\sS}{\mathsf{S}}
-\newcommand{\sU}{\mathsf{U}}
+\newcommand{\sA}{\mbox{\normalfont\sffamily\normalsize A}}
+\newcommand{\sC}{\mbox{\normalfont\sffamily\normalsize C}}
+\newcommand{\sE}{\mbox{\normalfont\sffamily\normalsize E}}
+\newcommand{\sF}{\mbox{\normalfont\sffamily\normalsize F}}
+\newcommand{\sG}{\mbox{\normalfont\sffamily\normalsize G}}
+\newcommand{\sH}{\mbox{\normalfont\sffamily\normalsize H}}
+\newcommand{\sS}{\mbox{\normalfont\sffamily\normalsize S}}
+\newcommand{\sU}{\mbox{\normalfont\sffamily\normalsize U}}
 % --- miscellany
 \newcommand{\fp}{\mathfrak{p}}
 \newcommand{\fq}{\mathfrak{q}}
@@ -97,15 +79,8 @@
 \newcommand{\wst}{w_{*}}                 % the word x^4 y x^2 y
 \newcommand{\Pt}{\cP_{\tau}}             % P[1/tau]
 \newcommand{\dd}{\mathrm{d}}
-% composite arrows: give the text layer the single intended character
-\let\origmapsto\mapsto
-\renewcommand{\mapsto}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=21A6}\origmapsto\EndAccSupp{}}}
-\let\origlongmapsto\longmapsto
-\renewcommand{\longmapsto}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=27FC}\origlongmapsto\EndAccSupp{}}}
-\let\orighookrightarrow\hookrightarrow
-\renewcommand{\hookrightarrow}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=21AA}\orighookrightarrow\EndAccSupp{}}}
-\newcommand{\conj}[2]{{}^{#1}\!#2}       % Galois conjugate, written as a left superscript
-\newcommand{\lean}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\conj}[2]{{}^{#1}\!#2}
+\newcommand{\lean}[1]{\mbox{\normalfont\ttfamily\small\detokenize{#1}}}
 % file paths in typewriter type, breakable after each slash
 \makeatletter
 \def\pth#1{\begingroup\ttfamily\upshape\pth@split#1/\@nil\endgroup}
@@ -124,17 +99,11 @@
 
 \begin{document}
 
-\title[Factorization in the ring of effective periods]{Prime elements and factorization in the ring of effective periods}
-% post-nominals: a robust command, so the upper-case author line leaves their case alone
+\title{\vspace{-2em}Prime elements and factorization in the ring of effective periods}
 \author{Ali Reza Motavalli}
 \date{}
-\subjclass[2020]{Primary 11J81; Secondary 11M32, 13A05, 13F15, 14C30, 11G15, 68V20}
-\keywords{Effective periods, Kontsevich--Zagier periods, prime elements, bounded factorization domains, iterated integrals, multiple zeta values, Grothendieck's period conjecture, Mumford--Tate groups, complex multiplication}
-\makeatletter
-\apptocmd{\@setauthors}{\par\vskip 6pt
-  {\centering\footnotesize 15 December 2026; revised 17 December 2026\quad\textperiodcentered\quad Independent research preprint\par}}{}{}
-\makeatother
 
+\maketitle
 \begin{abstract}
 Let $\cP\subset\CC$ be the algebra of effective Kontsevich--Zagier periods over
 $\Qbar$, in which the Tate period $2\pi i$ is not inverted. Assuming the geometric
@@ -150,13 +119,13 @@ irreducible factorizations and the factors that can occur, with factors taken
 in $\cP$. A separate weight argument gives bounded factorization in $\cP$.
 All results are conditional on that assumption, whose main item is a
 Mumford--Tate form of Grothendieck's period conjecture; the series has not been
-refereed. A local Lean~4.34.1 build checks these results together with the
-upstream formal proofs of the assumption; it has not been independently
-reproduced, and the algebraic group proofs given here are a separate,
-unformalized exposition.
+refereed. The pinned Lean~4.34.1 proof has been independently rebuilt from
+source against the existing pinned Mathlib, and the selected comparison and
+final numerical theorem modules have passed separate kernel replay. The
+algebraic group proofs given here are a separate, unformalized exposition;
+the independent build is not specialist peer review of the upstream assumption.
+\par\smallskip\noindent{\small\textit{2020 Mathematics Subject Classification:} Primary 11J81; Secondary 11M32, 13A05, 13F15, 14C30, 11G15, 68V20.\par\noindent\textit{Keywords:} Effective periods, Kontsevich--Zagier periods, prime elements, bounded factorization domains, iterated integrals, multiple zeta values, Grothendieck's period conjecture, Mumford--Tate groups, complex multiplication.}
 \end{abstract}
-
-\maketitle
 \tableofcontents
 
 % ---------------------------------------------------------------- sec1
@@ -305,7 +274,8 @@ A=k[\tau,Y],\qquad \cP=R_A[Y]
 \]
 are polynomial presentations, with $\tau$ a variable in the first
 presentation. The choices for the two algebras may differ.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.6em]
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
 \item If $\fp$ is a prime ideal of $A$, then
 \[
 \fp\cP\ \text{is prime}\quad\Longleftrightarrow\quad \tau\notin\fp .
@@ -375,7 +345,12 @@ Proposition~\ref{prop:splitting}.
 
 For the multiplicative relations of CM periods modulo algebraic factors see
 Shimura \cite[Theorem~1]{Shimura}. Goel \cite[Theorem~4.3]{Goel} treats CM
-divisors of powers of $\tau$ and the units after localization. His Question~7.3
+divisors of powers of $\tau$ and the units after localization. The ordinary
+unit statement $\cP^\times=k^\times$ also appears in Zhang and Yang
+\cite[Proposition~7.1]{ZhangYang} and Goel \cite[Corollary~4.2]{Goel};
+Stander \cite[Theorem~2]{Stander} obtains the exclusion of $1/\pi$.
+Those results likewise use period-orbit or related comparison inputs.
+Goel's Question~7.3
 asks about atomicity and about irreducibility of $\log 2$ and $\zeta(3)$.
 Theorems~\ref{thm:variables} and~\ref{thm:bfd} answer both questions
 affirmatively and make $\cP$ a bounded factorization domain in the sense of
@@ -495,7 +470,9 @@ is the only way in which loci are used below.
 
 \begin{hypothesis}[Geometric inputs]\label{prop:inputs}
 The following statements hold for this class.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.6em,start=0]
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\setcounter{enumi}{-1}
 \item The class $\cH$ contains the unit and is closed under direct sums, tensor
 products, duals, and subquotients.
 \item For $V\in\cH$ the $k$-locus of $B_V$ in the general linear group, after
@@ -1129,7 +1106,7 @@ cutoff eight by
 \[
 f\longmapsto\bigl([\ew]f,\ -[\vst]f,\ -[\wst]f/5\bigr)^{\tr}.
 \]
-The empty input gives $(1,\zeta(3),-D/5)^{\tr}$. For the other columns put
+The second and third coordinates are the negatives of the indicated coefficients (the third also divided by five). The empty input gives $(1,\zeta(3),-D/5)^{\tr}$. For the other columns put
 $a_{pq}=[x^{p}yx^{q}]\sA$. Shuffling with $x$ gives
 \[
 (p+1)a_{p+1,q}+(q+1)a_{p,q+1}=0,\qquad
@@ -1313,8 +1290,7 @@ satisfy
 \]
 Distinct labels give distinct classes. For $0\ne a\in\cP$ and $r\ge0$,
 \[
-a\mid\tau^{r}\quad\Longleftrightarrow\quad a\sim\omega(n)\ \text{for some
-admissible balanced $n$ with }0\le n\le r .
+a\mid\tau^{r}\quad\Longleftrightarrow\quad a\sim\omega(n)\ \text{for some admissible balanced }n\text{ with }0\le n\le r .
 \]
 The irreducibles among all these divisors are precisely the classes of types.
 None of the divisors is prime.
@@ -1393,11 +1369,18 @@ Its Galois conjugates occur in that same rational representation.
 The pure piece has a rational polarization $Q$ with multiplier $\lambda^{w}$.
 Indeed the pairing takes values in $\QQ(-w)$ and the character identity for
 the pairing holds on the Hodge torus, hence on its rational closure. Any
-complex $G$-stable subspace $L_0$ has a stable complement given by the
-$Q$-annihilator of $\overline{L_0}$. Indeed let $C=h(i,-i)$ be the Weil
-operator. If $0\ne y\in L_0$ belongs to the right annihilator, then
-$\ell=C^{-1}y\in L_0$ and $Q(\bar\ell,C\ell)=0$, contradicting positivity.
-This splits the subquotients in question. For a nonzero eigenvector
+complex $G$-stable subspace $L_0$ has a stable complement: take the right
+$Q$-annihilator of the complex conjugate of $L_0$, namely
+\[
+L_1=\{y:Q(\bar x,y)=0\text{ for every }x\in L_0\}.
+\]
+The conjugate subspace is stable because $G$ is defined over $\QQ$; the
+similitude law for $Q$ makes $L_1$ stable as well. By nondegeneracy of $Q$,
+$\dim L_1=\dim V_w-\dim L_0$, where $V_w$ is the pure graded piece.
+Let $C=h(i,-i)$ be the Weil operator. If $0\ne y\in L_0\cap L_1$,
+then $\ell=C^{-1}y\in L_0$ and $Q(\bar\ell,C\ell)=0$, contradicting
+polarization positivity. Thus $L_0\oplus L_1=V_w$. This splits the
+subquotients in question. For a nonzero eigenvector
 $v_\gamma$ of character $\conj{\gamma}{\chi}$, the Weil operator is scalar on
 its line. Positivity gives $Q(\bar v_\gamma,v_\gamma)\ne0$. The vector
 $\bar v_\gamma$ has character $\conj{c\gamma}{\chi}$. The two characters must
@@ -1534,7 +1517,9 @@ Theorem~\ref{thm:tate}. Both belong to $R_A$ by polynomial degree. The map
 R_A[Y]\longrightarrow(\cP/\tau\cP)\otimes_kL,\qquad
 r\longmapsto(r\bmod\tau)\otimes1,\qquad y\longmapsto1\otimes\bar y
 \]
-kills $I$. Both factors survive since neither is in $\tau\cP$ by
+kills $I$: on $A=k[\tau,Y]$ it is $f\mapsto1\otimes\bar f$, because $\tau$
+and its image in $L$ both map to zero. Every element of $\fp$ therefore
+maps to zero, as does the ideal $I=\fp\cP$ it generates. Both factors survive since neither is in $\tau\cP$ by
 cancellation, and tensoring with $L$ over $k$ preserves nonzero vectors. Their
 product belongs to $I$. This excludes primality.
 \end{proof}
@@ -1565,13 +1550,13 @@ with constant term independent of that coordinate. The element $\tau$ has
 distinct factorizations of length two, for instance those given by the two
 complementary pairs of types obtained from $\QQ(i)$ and $\QQ(\sqrt{-2})$ in the
 proof of Theorem~\ref{thm:tate}. The length formula concerns elements of
-$\cA$ and $\cB$ factored in the ambient ring. The uniform bound of
+$\cA$ and $\cB$ factored in the ambient ring. The elementwise bound of
 Theorem~\ref{thm:bfd} for a fixed element does not imply equality of lengths
 throughout $\cP$.
 \end{remark}
 
 % ---------------------------------------------------------------- back
-\appendix
+\clearpage\appendix
 
 \section{Geometric sources}\label{app:sources}
 \enlargethispage{28pt}% two lines: keeps the table with its heading
@@ -1642,10 +1627,10 @@ taken directly from the pinned Lean sources at revision
 supplied by the first, \lean{MumfordTate.ArchTheorem.assembled}.
 The numerical theorem therefore depends on the upstream proofs of these
 declarations; authors and referees should check this dependency directly
-against the pinned repository when checking the upstream build. The build
-described in Appendix~\ref{app:formal} is a local verification record. It is
-not a separate clean rebuild of all dependencies, a Comparator certificate
-for~\eqref{eq:torsor}, or external peer review.
+against the pinned repository when checking the upstream build. The independent rebuild described in Appendix~\ref{app:formal}
+checks the selected upstream and local sources using already compiled pinned
+Mathlib dependencies. It is not a Comparator certificate
+for~\eqref{eq:torsor}, a rebuild of Mathlib itself, or external peer review.
 
 \section{Formalization and scope}\label{app:formal}
 
@@ -1737,8 +1722,9 @@ The original \lean{Target} includes both numerical laws, the CM classification
 of Tate divisors, primality of $\log2,\zeta(3),D$, and
 Corollary~\ref{cor:example}. The theorem \lean{paper} adds the prescribed
 family $\cS$, extension of prime ideals from $k[\cS]$, and a degree on $\cP$
-additive on nonzero products that bounds the number of nonunit factors. The
-stronger \lean{conclusions} also records the evaluation maps. For each
+additive on nonzero products that bounds the number of nonunit factors; this
+implies Theorem~\ref{thm:bfd}. Section~\ref{ss:bound} gives the separate written
+elementwise bound $b(a)=ed$. The stronger \lean{conclusions} also records the evaluation maps. For each
 presentation the map takes $C(r)$ to the given coefficient $r$ and $X_j$ to
 the chosen variable. Both presentations use the same CM system. The last row
 extracts atomicity and the two irreducibility assertions of
@@ -1756,11 +1742,29 @@ changes and the source hashes. It is the file
 \href{https://github.com/alirezmota-zo/effective-periods}{\lean{github.com/alirezmota-zo/effective-periods}},
 fixed at revision
 \href{https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7}{\lean{0d267905}};
-its SHA-256 digest is listed in the file \lean{SHA256SUMS} there.
+its SHA-256 digest is listed in the file \lean{SHA256SUMS} at that original
+revision. The supplemental replay receipts below are from the later refresh,
+not from that immutable original revision.
 
-The local modules passed kernel replay. The axiom reports for the five rows
-contain only propositional extensionality, classical choice, and quotient
-soundness. The formal proof uses finite comparison matrices, gradings, and
+The original local modules passed kernel replay. On 25 December 2026 a
+separate clean source build reproduced all 3,061 selected upstream modules
+and all 500 local modules (the 497 selected modules and three inspection
+modules: \lean{PeriodOrbit}, \lean{EffectivePeriods}, and \lean{EffectiveProof}),
+with the documented nine upstream elaboration edits and the existing
+pinned Mathlib, without reusing the original upstream or local compiled objects.
+Nine separate native kernel replays covered \lean{SelectedAssemblies},
+\lean{Assemble}, \lean{PeriodOrbit}, \lean{FiniteConclusion},
+\lean{FullConclusion}, \lean{PaperClosed}, \lean{ExactClosed},
+\lean{EffectivePeriods}, and \lean{EffectiveProof}. The supplemental
+\lean{Independent-Fresh-Replay-20261225.zip} contains the source-check and
+build receipts, module hashes, direct axiom report and final replay logs; see
+\href{https://github.com/alirezmota-zo/effective-periods/blob/main/INDEPENDENT-VERIFICATION.md}{\lean{INDEPENDENT-VERIFICATION.md}}.
+The new run does not recompile Mathlib itself or separately native-replay all
+upstream modules. The fresh compiler axiom reports for the five rows contain only propositional
+extensionality, classical choice, and quotient soundness. A separate direct
+report additionally checks the assembled archimedean theorem, the inverse-locus
+comparison, the finite source, and the numerical conclusions
+\lean{PeriodQuestion.full} and \lean{PeriodQuestion.answer}, with the same three axioms. The formal proof uses finite comparison matrices, gradings, and
 derivations. The algebraic group arguments in Sections~\ref{sec:splitting}
 to~\ref{sec:tate} give a separate exposition of the numerical results. The
 verification applies to the Lean statements.
@@ -1776,12 +1780,14 @@ replay.
 
 \section*{Contributions}
 
-Ali Reza Motavalli proposed the research programme, suggested avenues of
-investigation, and examined the relevance of existing results to the proof.
-OpenAI's ChatGPT developed the arguments, prepared the Lean formalization, and
-drafted the manuscript. The exposition of the revised version preserves the
-theorems, proofs, and formalization of the first version, and states their
-dependence on the unrefereed upstream series as an explicit hypothesis.
+Ali Reza Motavalli selected the research problems, interrogated intermediate
+arguments and directed solution pathways. OpenAI's ChatGPT assisted with
+mathematical development, Lean formalization, computation and drafting.
+Google Gemini assisted with critical review of this refresh. This independent research preprint is unrefereed. The present verification
+and citation refresh leaves the mathematical theorem statements and original Lean proof archive
+unchanged, clarifies the written polarization and ideal-extension arguments,
+and retains the dependence on the unrefereed upstream series
+stated as an explicit hypothesis.
 
 \begin{thebibliography}{99}
 
@@ -1856,6 +1862,16 @@ G.~Shimura, \emph{The periods of abelian varieties with complex multiplication
 and the special values of certain zeta functions}, M\'em. Soc. Math. France
 (N.S.) \textbf{2} (1980), 103--106.
 \href{https://doi.org/10.24033/msmf.286}{doi:10.24033/msmf.286}.
+
+\bibitem{Stander}
+M.~Stander, \emph{Gamma values and the ring of ordinary periods},
+preprint, December 2026,
+\href{https://hexagonmath.org/pdf/2612.01784v1}{Hexagon 2612.01784v1}.
+
+\bibitem{ZhangYang}
+Y.~Zhang and Y.~Yang, \emph{Gamma values and the ring of periods},
+preprint, December 2026,
+\href{https://hexagonmath.org/pdf/2612.01737v1}{Hexagon 2612.01737v1}.
 
 \bibitem{Zhang}
 J.~Zhang, \emph{A conditional proof of the transcendence of odd zeta values and

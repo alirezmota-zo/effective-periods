@@ -2,11 +2,11 @@
 
 **Ali Reza Motavalli** · Independent research preprint
 
-A later, separate paper, *Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods* ([Zenodo](https://doi.org/10.5281/zenodo.25316954), [GitHub](https://github.com/alirezmota-zo/motivic-periods-factorization)), proves corresponding statements for motivic periods from published results and cites this preprint as [17].
+A later, separate paper, *Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods* ([GitHub](https://github.com/alirezmota-zo/motivic-periods-factorization)), proves corresponding statements for motivic periods from published results and cites this preprint as [17].
 
-**Prime elements and factorization in the ring of effective periods** · 15 December 2026, revised 17 December 2026
+**Prime elements and factorization in the ring of effective periods** · 15 December 2026, revised 17 December 2026; verification refresh 25 December 2026
 
-[Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Zenodo record, version 3](https://doi.org/10.5281/zenodo.25311899) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
+[Read the paper](./Effective-Periods.pdf) · [LaTeX source](./Effective-Periods.tex) · [Download the Lean archive](https://github.com/alirezmota-zo/effective-periods/raw/0d267905b359914634e987a6f85da9341eaf33d7/Effective-Periods-Lean.zip)
 
 The numerical theorem concerns the ring of effective Kontsevich–Zagier periods inside the complex numbers, before inverting the Tate period. It gives an element-wise bound on factorization lengths and proves primality of the prime logarithms, odd zeta values from ζ(3) onwards and the double zeta value $\sum_{0<r<s}r^{-3}s^{-5}$. The two presentations give prime-ideal and factorization laws for the algebras described in the paper. The paper states these results as conditional on its Hypothesis 2.1, the geometric inputs quoted from the unrefereed arithmetic tensor geometry series; the main item is a Mumford–Tate form of Grothendieck's period conjecture.
 
@@ -21,10 +21,10 @@ The full statement is `PeriodQuestion.numericalResults` and its proof is `Period
 
 The proof uses Lean 4.34.1 and the [pinned arithmetic tensor geometry development](https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c). The central input identifies a period locus with a Mumford–Tate torsor for a specified class of systems. The selected build uses 299 assembly declarations extracted from the upstream sources and nine documented edits. The archive contains source code, patches, checks and build records. External dependencies and compiled objects are excluded.
 
-Kernel replay covered the local modules with compiled imports. This is a local verification record. It does not establish a separate clean rebuild of the entire dependency graph, Comparator verification of the monodromy theorem or external peer review. The group arguments in Sections 4–6 are a separate exposition of results reached by a matrix argument in Lean.
+The original records covered local modules with compiled imports. On 25 December 2026 a separate clean selected source rebuild of all 3,061 upstream and 500 local modules (497 selected plus three inspection modules) passed using the pinned existing Mathlib; nine final native-kernel replays, including the actual comparison and numerical theorem, also passed. [Independent verification scope](INDEPENDENT-VERIFICATION.md) · [Exact supplemental replay receipts](Independent-Fresh-Replay-20261225.zip). The original Lean proof archive and mathematical statements are unchanged. The refresh clarifies the conjugate-space polarization argument and the ideal-extension map. This does not establish separate Comparator verification of the monodromy theorem, independent human peer review, or a fresh source rebuild of Mathlib itself. The group arguments in Sections 4–6 are a separate exposition of results reached by a matrix argument in Lean.
 
-The [proof revision](https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7) records the source, archive and upstream diff. To typeset the article, run `pdflatex Effective-Periods.tex` twice.
+The [proof revision](https://github.com/alirezmota-zo/effective-periods/tree/0d267905b359914634e987a6f85da9341eaf33d7) records the source, archive and upstream diff. To typeset the refreshed article, run `xelatex Effective-Periods.tex` twice with a standard AMS and Latin Modern TeX distribution. The independent cached-only Tectonic rendering optionally used a local KaTeX Fraktur font (not distributed here); the source defaults to ordinary AMS Fraktur where that optional font is absent. The mathematical symbols, numbering and statements are unchanged.
 
 ### Contributions
 
-Ali Reza Motavalli proposed the research programme, suggested avenues of investigation and examined the relevance of existing results to the proof. OpenAI’s ChatGPT developed the arguments, prepared the formalization and drafted the manuscript. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
+Ali Reza Motavalli selected the research problems, interrogated intermediate arguments and directed solution pathways. OpenAI's ChatGPT assisted with mathematical development, Lean formalization, computation and drafting. Google Gemini assisted with critical review of this refresh. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
