@@ -31,8 +31,8 @@ The [proof revision](https://github.com/alirezmota-zo/effective-periods/tree/0d2
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-**AI assistance.**  OpenAI's ChatGPT assisted with mathematical development, Lean formalization, computation and drafting. Google Gemini assisted with critical review of this refresh. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
+**AI assistance.**  OpenAI's ChatGPT assisted with mathematical development, Lean formalization, computation and drafting. Google Gemini assisted with critical review of the 25 December 2026 verification and citation update. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
 
 ## Revision record
 
-OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
+OpenAI Codex assisted with citation review, editing and typesetting for the 26 December 2026 editorial revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
