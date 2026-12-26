@@ -1,5 +1,7 @@
 # Prime elements and factorization in the ring of effective periods
 
+**Revision of 26 December 2026.** The byline, dedication and contribution statement have been standardized. The statements, assumptions and proof arguments are unchanged. The [motivic companion](https://github.com/alirezmota-zo/motivic-periods-factorization) treats the motivic ring. The numerical conclusions here retain the full hypotheses of Hypothesis 2.1.
+
 **Ali Reza Motavalli** · Independent research preprint
 
 A later, separate paper, *Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods* ([GitHub](https://github.com/alirezmota-zo/motivic-periods-factorization)), proves corresponding statements for motivic periods from published results and cites this preprint as [17].
@@ -27,4 +29,10 @@ The [proof revision](https://github.com/alirezmota-zo/effective-periods/tree/0d2
 
 ### Contributions
 
-Ali Reza Motavalli selected the research problems, interrogated intermediate arguments and directed solution pathways. OpenAI's ChatGPT assisted with mathematical development, Lean formalization, computation and drafting. Google Gemini assisted with critical review of this refresh. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI's ChatGPT assisted with mathematical development, Lean formalization, computation and drafting. Google Gemini assisted with critical review of this refresh. This independent work carries no institutional endorsement. See the [third-party source notices](./proof/reproduction/THIRD-PARTY.md).
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.

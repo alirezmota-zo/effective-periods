@@ -5,7 +5,7 @@ authors:
   - family-names: Motavalli
     given-names: Ali Reza
     orcid: "https://orcid.org/0009-0002-7640-125X"
-date-released: 2026-12-25
+date-released: 2026-12-26
 repository-code: "https://github.com/alirezmota-zo/effective-periods"
 url: "https://github.com/alirezmota-zo/effective-periods"
 keywords:
@@ -23,5 +23,5 @@ preferred-citation:
       given-names: Ali Reza
       orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
-  notes: "Unrefereed preprint, 15 December 2026; verification, citation and exposition refresh 25 December 2026. Numerical mathematics conditional on stated geometric comparison inputs; AI assistance disclosed."
+  notes: "Unrefereed preprint, 15 December 2026; verification, citation and exposition refresh 25 December 2026. Editorial revision 26 December 2026. Numerical mathematics conditional on stated geometric comparison inputs; AI assistance disclosed."
   url: "https://github.com/alirezmota-zo/effective-periods"
